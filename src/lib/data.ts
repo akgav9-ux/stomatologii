@@ -107,7 +107,7 @@ const STATIC_CITY_DEFS = [
   { id: 12, name: "Уфа", slug: "ufa", region: "Республика Башкортостан" },
 ] as const;
 
-const staticCityBySlug = new Map(STATIC_CITY_DEFS.map((city) => [city.slug, city]));
+const staticCityBySlug = new Map<string, (typeof STATIC_CITY_DEFS)[number]>(STATIC_CITY_DEFS.map((city) => [city.slug, city]));
 const staticDistrictByKey = new Map<string, { id: number; cityId: number; name: string; slug: string }>();
 let nextDistrictId = 1;
 
