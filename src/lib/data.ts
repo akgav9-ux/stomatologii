@@ -1,0 +1,336 @@
+
+import { cache } from "react";
+import { asc, count, desc, eq, sql } from "drizzle-orm";
+import { db } from "@/db";
+import { cities, clinics, districts, reviews, services } from "@/db/schema";
+
+export type CityWithCount = {
+  id: number;
+  name: string;
+  slug: string;
+  region: string;
+  image: string | null;
+  isPopular: boolean;
+  clinicsCount: number;
+  districtsCount: number;
+};
+
+export type ServiceWithCount = {
+  id: number;
+  name: string;
+  slug: string;
+  icon: string;
+  priceFrom: number;
+  description: string | null;
+  clinicsCount: number;
+};
+
+export type DistrictWithCount = {
+  id: number;
+  name: string;
+  slug: string;
+  clinicsCount: number;
+};
+
+export type ClinicCardData = {
+  id: number;
+  name: string;
+  address: string;
+  metro: string | null;
+  phone: string;
+  rating: number;
+  reviewsCount: number;
+  priceFrom: number;
+  hours: string;
+  is24: boolean;
+  services: string[];
+  cityName: string;
+  citySlug: string;
+  districtName: string;
+  districtSlug: string;
+};
+
+const clinicCardSelect = {
+  id: clinics.id,
+  name: clinics.name,
+  address: clinics.address,
+  metro: clinics.metro,
+  phone: clinics.phone,
+  rating: clinics.rating,
+  reviewsCount: clinics.reviewsCount,
+  priceFrom: clinics.priceFrom,
+  hours: clinics.hours,
+  is24: clinics.is24,
+  services: clinics.services,
+  cityName: cities.name,
+  citySlug: cities.slug,
+  districtName: districts.name,
+  districtSlug: districts.slug,
+};
+
+type ClinicRow = {
+  id: number;
+  name: string;
+  address: string;
+  metro: string | null;
+  phone: string;
+  rating: string;
+  reviewsCount: number;
+  priceFrom: number;
+  hours: string;
+  is24: boolean;
+  services: string[];
+  cityName: string;
+  citySlug: string;
+  districtName: string;
+  districtSlug: string;
+};
+
+function toCard(r: ClinicRow): ClinicCardData {
+  return { ...r, rating: Number(r.rating) };
+}
+
+// Услуги
+export const getServices = cache(async () => {
+  if (!db) return [];
+  return db.select().from(services).orderBy(asc(services.id));
+});
+
+export const getServiceNameMap = cache(async () => {
+  const list = await getServices();
+  return Object.fromEntries(
+    list.map((s) => [s.slug, s.name])
+  ) as Record<string, string>;
+});
+
+export const getServicesWithCounts = cache(
+  async (): Promise<ServiceWithCount[]> => {
+    if (!db) return [];
+
+    const list = await getServices();
+    const arrays = await db.select({ s: clinics.services }).from(clinics);
+
+    const counts = new Map<string, number>();
+
+    for (const { s } of arrays) {
+      for (const slug of s) {
+        counts.set(slug, (counts.get(slug) ?? 0) + 1);
+      }
+    }
+
+    return list.map((s) => ({
+      ...s,
+      clinicsCount: counts.get(s.slug) ?? 0,
+    }));
+  }
+);
+
+// Города
+export const getCitiesWithCounts = cache(
+  async (): Promise<CityWithCount[]> => {
+    if (!db) return [];
+
+    const cityRows = await db
+      .select({
+        id: cities.id,
+        name: cities.name,
+        slug: cities.slug,
+        region: cities.region,
+        image: cities.image,
+        isPopular: cities.isPopular,
+        clinicsCount: count(clinics.id),
+      })
+      .from(cities)
+      .leftJoin(clinics, eq(clinics.cityId, cities.id))
+      .groupBy(cities.id)
+      .orderBy(asc(cities.sortOrder));
+
+    const dCounts = await db
+      .select({
+        cityId: districts.cityId,
+        value: count(),
+      })
+      .from(districts)
+      .groupBy(districts.cityId);
+
+    const dMap = new Map(
+      dCounts.map((d) => [d.cityId, d.value])
+    );
+
+    return cityRows.map((r) => ({
+      ...r,
+      districtsCount: dMap.get(r.id) ?? 0,
+    }));
+  }
+);
+
+export const getCityBySlug = cache(async (slug: string) => {
+  if (!db) return null;
+
+  const rows = await db
+    .select()
+    .from(cities)
+    .where(eq(cities.slug, slug))
+    .limit(1);
+
+  return rows[0] ?? null;
+});
+
+export const getServiceBySlug = cache(async (slug: string) => {
+  if (!db) return null;
+
+  const rows = await db
+    .select()
+    .from(services)
+    .where(eq(services.slug, slug))
+    .limit(1);
+
+  return rows[0] ?? null;
+});
+
+// Районы
+export const getDistrictsWithCounts = cache(
+  async (cityId: number): Promise<DistrictWithCount[]> => {
+    if (!db) return [];
+
+    return db
+      .select({
+        id: districts.id,
+        name: districts.name,
+        slug: districts.slug,
+        clinicsCount: count(clinics.id),
+      })
+      .from(districts)
+      .leftJoin(clinics, eq(clinics.districtId, districts.id))
+      .where(eq(districts.cityId, cityId))
+      .groupBy(districts.id)
+      .orderBy(desc(count(clinics.id)), asc(districts.name));
+  }
+);
+
+export const getDistrictBySlug = cache(
+  async (cityId: number, slug: string) => {
+    if (!db) return null;
+
+    const rows = await db
+      .select()
+      .from(districts)
+      .where(eq(districts.cityId, cityId))
+      .limit(100);
+
+    return rows.find((d) => d.slug === slug) ?? null;
+  }
+);
+
+// Статистика
+export const getStats = cache(async () => {
+  if (!db) {
+    return {
+      clinics: 0,
+      avgRating: 0,
+      reviews: 0,
+      cities: 0,
+      regions: 0,
+    };
+  }
+
+  const result = await db.execute(
+    sql`select count(*)::int as total,
+               round(avg(rating::numeric), 1)::float as avg_rating,
+               coalesce(sum(reviews_count), 0)::int as reviews
+        from clinics`
+  );
+
+  const row = (result.rows?.[0] ?? {}) as {
+    total?: number;
+    avg_rating?: number;
+    reviews?: number;
+  };
+
+  const cityRows = await db
+    .select({ value: count() })
+    .from(cities);
+
+  const regionRows = await db.execute(
+    sql`select count(distinct region)::int as regions from cities`
+  );
+
+  const regions =
+    ((regionRows.rows?.[0] ?? {}) as { regions?: number }).regions ?? 0;
+
+  return {
+    clinics: row.total ?? 0,
+    avgRating: row.avg_rating ?? 0,
+    reviews: row.reviews ?? 0,
+    cities: cityRows[0]?.value ?? 0,
+    regions,
+  };
+});
+
+// Лучшие клиники
+export const getTopClinics = cache(
+  async (limit = 8): Promise<ClinicCardData[]> => {
+    if (!db) return [];
+
+    const rows = await db
+      .select(clinicCardSelect)
+      .from(clinics)
+      .innerJoin(cities, eq(clinics.cityId, cities.id))
+      .innerJoin(districts, eq(clinics.districtId, districts.id))
+      .orderBy(
+        desc(clinics.rating),
+        desc(clinics.reviewsCount)
+      )
+      .limit(limit);
+
+    return (rows as ClinicRow[]).map(toCard);
+  }
+);
+
+// Клиника по ID
+export const getClinicById = cache(async (id: number) => {
+  if (!db) return null;
+
+  const rows = await db
+    .select({
+      clinic: clinics,
+      cityName: cities.name,
+      citySlug: cities.slug,
+      cityRegion: cities.region,
+      districtName: districts.name,
+      districtSlug: districts.slug,
+    })
+    .from(clinics)
+    .innerJoin(cities, eq(clinics.cityId, cities.id))
+    .innerJoin(districts, eq(clinics.districtId, districts.id))
+    .where(eq(clinics.id, id))
+    .limit(1);
+
+  const r = rows[0];
+
+  if (!r) return null;
+
+  return {
+    ...r.clinic,
+    rating: Number(r.clinic.rating),
+    cityName: r.cityName,
+    citySlug: r.citySlug,
+    cityRegion: r.cityRegion,
+    districtName: r.districtName,
+    districtSlug: r.districtSlug,
+  };
+});
+
+// Отзывы
+export const getClinicReviews = cache(
+  async (clinicId: number) => {
+    if (!db) return [];
+
+    return db
+      .select()
+      .from(reviews)
+      .where(eq(reviews.clinicId, clinicId))
+      .orderBy(desc(reviews.id))
+      .limit(8);
+  }
+);
