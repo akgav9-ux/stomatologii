@@ -63,6 +63,15 @@ export default async function HomePage() {
   ]);
 
   const popular = cities.filter((c) => c.isPopular);
+
+  const regionGroups = Array.from(
+    cities.reduce((groups, city) => {
+      const group = groups.get(city.region) ?? [];
+      group.push(city);
+      groups.set(city.region, group);
+      return groups;
+    }, new Map<string, typeof cities>())
+  ).sort(([a], [b]) => a.localeCompare(b, "ru"));
   const visibleServices = servicesList.filter((s) => s.clinicsCount > 0);
   const implant = visibleServices.find((s) => s.slug === "implantaciya");
 
@@ -262,6 +271,49 @@ export default async function HomePage() {
             </div>
           </aside>
         </div>
+      </section>
+
+      {/* ---------- REGIONS ---------- */}
+      <section id="regions" className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+        <SectionTitle icon={<MapPin className="h-5 w-5" />}>
+          Стоматологии по регионам России
+        </SectionTitle>
+        <p className="mb-6 max-w-2xl text-sm font-medium leading-relaxed text-mist">
+          Выберите регион, чтобы посмотреть города и найти стоматологические клиники.
+        </p>
+        {regionGroups.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {regionGroups.map(([region, regionCities]) => (
+              <details key={region} className="group rounded-2xl border border-line bg-white p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-ink marker:hidden">
+                  <span>{region}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-mist">
+                    {regionCities.length} {plural(regionCities.length, ["город", "города", "городов"])}
+                    <span className="text-aqua-600 transition group-open:rotate-180">⌄</span>
+                  </span>
+                </summary>
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
+                  {regionCities
+                    .slice()
+                    .sort((a, b) => a.name.localeCompare(b.name, "ru"))
+                    .map((city) => (
+                      <Link
+                        key={city.slug}
+                        href={`/goroda/${city.slug}`}
+                        className="rounded-full bg-frost px-3 py-1.5 text-xs font-semibold text-ink-2 transition hover:bg-aqua-50 hover:text-aqua-700"
+                      >
+                        {city.name}
+                      </Link>
+                    ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-2xl border border-line bg-white p-5 text-sm text-mist">
+            Города и регионы появятся здесь после загрузки географического каталога.
+          </p>
+        )}
       </section>
 
       {/* ---------- TOP CLINICS ---------- */}
