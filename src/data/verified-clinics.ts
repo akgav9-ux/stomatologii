@@ -253,4 +253,4 @@ export const VERIFIED_CLINICS: VerifiedClinicImport[] = [
   {city:"Екатеринбург",citySlug:"ekaterinburg",region:"Свердловская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Объединение Стоматология",address:"ул. Белореченская, 26",phone:"+7 (343) 233-71-31",sourceUrl:"https://orq.me/telefony-stomatologii-ekaterinburg"},
   {city:"Екатеринбург",citySlug:"ekaterinburg",region:"Свердловская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Стоматологическая поликлиника №1",address:"ул. Пушкина, 1",phone:"+7 (343) 227-02-02",sourceUrl:"https://orq.me/telefony-stomatologii-ekaterinburg"},
   {city:"Екатеринбург",citySlug:"ekaterinburg",region:"Свердловская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Центр семейной стоматологии Елены Захаровой",address:"ул. Готвальда, 21/3",phone:"+7 (343) 356-65-65",sourceUrl:"https://orq.me/telefony-stomatologii-ekaterinburg"},
-];\n
+]];
