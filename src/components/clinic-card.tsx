@@ -60,7 +60,7 @@ export default function ClinicCard({
         <div className="mt-auto flex items-end justify-between pt-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wide text-mist">Телефон</p>
-            <a href={`tel:${clinic.phone.replace(/[^+\\d]/g, "")}`} className="text-[14px] font-bold text-ink">{clinic.phone}</a>
+            <a href={`tel:${clinic.phone.replace(/[^+\d]/g, "")}`} className="text-[14px] font-bold text-ink">{clinic.phone}</a>
           </div>
           <Link
             href={`/klinika/${clinic.id}`}
@@ -130,10 +130,10 @@ export default function ClinicCard({
         <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-line pt-4 lg:w-48 lg:flex-col lg:items-end lg:border-0 lg:pt-0">
           <div className="lg:text-right">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-mist">Телефон</p>
-            <a href={`tel:${clinic.phone.replace(/[^+\\d]/g, "")}`} className="text-[15px] font-extrabold text-ink">{clinic.phone}</a>
+            <a href={`tel:${clinic.phone.replace(/[^+\d]/g, "")}`} className="text-[15px] font-extrabold text-ink">{clinic.phone}</a>
           </div>
           <a
-            href={`tel:${clinic.phone.replace(/[^+\\d]/g, "")}`}
+            href={`tel:${clinic.phone.replace(/[^+\d]/g, "")}`}
             className="btn-aqua inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white"
           >
             Позвонить
