@@ -327,4 +327,11 @@ export const VERIFIED_CLINICS: VerifiedClinicImport[] = [
   {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Арта",address:"Академгородок, Российская ул., 21",phone:"+7 (800) 300-64-37",sourceUrl:"https://ruregion.com/rubrika/stomatologicheskaya-klinika"},
   {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Доступная стоматология",address:"ул. Богдана Хмельницкого, 15",phone:"+7 (923) 109-25-25",sourceUrl:"https://ruregion.com/rubrika/stomatologicheskaya-klinika"},
   {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Dune Ego",address:"ул. Ермака, 4",phone:"+7 (383) 201-85-55",sourceUrl:"https://ruregion.com/rubrika/stomatologicheskaya-klinika"},
+
+  // Москва — дополнительные филиалы сети «Менделеев» с официального сайта
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Тверской",districtSlug:"tverskoy",name:"Менделеев на Менделеевской",address:"ул. Новослободская, 36/1, стр. 1",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Басманный",districtSlug:"basmannyy",name:"Менделеев на Курской",address:"Подсосенский переулок, 28, стр. 2",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Хорошёвский",districtSlug:"khoroshyovsky",name:"Менделеев на Полежаевской",address:"Хорошёвское шоссе, 17",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Гагаринский",districtSlug:"gagarinsky",name:"Менделеев на Ленинском проспекте",address:"ул. Вавилова, 17",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Менделеев на Аминьевской",address:"ул. Янковского, 1, корп. 3",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
 ];
