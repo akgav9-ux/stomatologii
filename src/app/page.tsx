@@ -61,6 +61,7 @@ export default async function HomePage() {
     getStats(),
     getTopClinics(8),
     getServiceNameMap(),
+    getDistrictsForSearch(),
   ]);
 
   const popular = cities.filter((c) => c.isPopular);
@@ -105,6 +106,7 @@ export default async function HomePage() {
                 cities={cities.map((c) => ({ name: c.name, slug: c.slug, region: c.region }))}
                 popular={popular.map((c) => ({ name: c.name, slug: c.slug }))}
                 services={servicesList.map((s) => ({ name: s.name, slug: s.slug }))}
+                districts={districts.map((d) => ({ citySlug: d.citySlug, name: d.name, slug: d.slug }))}
               />
             </div>
           </div>
