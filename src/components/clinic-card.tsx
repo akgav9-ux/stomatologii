@@ -24,14 +24,16 @@ export default function ClinicCard({
   const shownServices = clinic.services.slice(0, 3);
   const extra = clinic.services.length - shownServices.length;
 
-  const ratingBlock = (
+  const ratingBlock = clinic.rating > 0 || clinic.reviewsCount > 0 ? (
     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-aqua-50 px-2.5 py-1 text-[13px] font-extrabold text-aqua-700">
       <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-      {clinic.rating.toFixed(1)}
+      {clinic.rating > 0 ? clinic.rating.toFixed(1) : "—"}
       <span className="font-medium text-mist">
         · {formatNumber(clinic.reviewsCount)} {plural(clinic.reviewsCount, ["отзыв", "отзыва", "отзывов"])}
       </span>
     </span>
+  ) : (
+    <span className="inline-flex rounded-full bg-frost px-2.5 py-1 text-[12px] font-semibold text-mist">Рейтинг не указан</span>
   );
 
   if (layout === "grid") {
@@ -57,8 +59,8 @@ export default function ClinicCard({
         </p>
         <div className="mt-auto flex items-end justify-between pt-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-mist">Приём от</p>
-            <p className="text-[17px] font-extrabold text-ink">{formatPrice(clinic.priceFrom)}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-mist">{clinic.priceFrom > 0 ? "Приём от" : "Стоимость"}</p>
+            <p className="text-[14px] font-bold text-ink">{clinic.priceFrom > 0 ? formatPrice(clinic.priceFrom) : "Уточняйте"}</p>
           </div>
           <Link
             href={`/klinika/${clinic.id}`}
@@ -127,8 +129,8 @@ export default function ClinicCard({
 
         <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-line pt-4 lg:w-48 lg:flex-col lg:items-end lg:border-0 lg:pt-0">
           <div className="lg:text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-mist">Приём от</p>
-            <p className="text-[20px] font-extrabold text-ink">{formatPrice(clinic.priceFrom)}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-mist">{clinic.priceFrom > 0 ? "Приём от" : "Стоимость"}</p>
+            <p className="text-[17px] font-extrabold text-ink">{clinic.priceFrom > 0 ? formatPrice(clinic.priceFrom) : "Уточняйте"}</p>
           </div>
           <Link
             href={`/klinika/${clinic.id}#booking`}
