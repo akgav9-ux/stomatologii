@@ -103,6 +103,7 @@ export default async function HomePage() {
               <HeroSearch
                 cities={cities.map((c) => ({ name: c.name, slug: c.slug, region: c.region }))}
                 popular={popular.map((c) => ({ name: c.name, slug: c.slug }))}
+                services={servicesList.map((s) => ({ name: s.name, slug: s.slug }))}
               />
             </div>
           </div>
