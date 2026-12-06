@@ -221,7 +221,25 @@ export const getServicesWithCounts = cache(
 // Города
 export const getCitiesWithCounts = cache(
   async (): Promise<CityWithCount[]> => {
-    if (!db) return [];
+    if (!db) {
+      const clinicCounts = new Map<number, number>();
+      const districtCounts = new Map<number, Set<number>>();
+      for (const clinic of staticClinics) {
+        clinicCounts.set(clinic.cityId, (clinicCounts.get(clinic.cityId) ?? 0) + 1);
+        if (clinic.districtSlug !== "raion-ne-ukazan") {
+          const set = districtCounts.get(clinic.cityId) ?? new Set<number>();
+          set.add(clinic.districtId);
+          districtCounts.set(clinic.cityId, set);
+        }
+      }
+      return STATIC_CITY_DEFS.map((city) => ({
+        ...city,
+        image: null,
+        isPopular: true,
+        clinicsCount: clinicCounts.get(city.id) ?? 0,
+        districtsCount: districtCounts.get(city.id)?.size ?? 0,
+      }));
+    }
 
     const cityRows = await db
       .select({
@@ -265,7 +283,7 @@ export const getCitiesWithCounts = cache(
 );
 
 export const getCityBySlug = cache(async (slug: string) => {
-  if (!db) return null;
+  if (!db) return staticCityBySlug.get(slug) ?? null;
 
   const rows = await db
     .select()
@@ -291,7 +309,18 @@ export const getServiceBySlug = cache(async (slug: string) => {
 // Районы
 export const getDistrictsWithCounts = cache(
   async (cityId: number): Promise<DistrictWithCount[]> => {
-    if (!db) return [];
+    if (!db) {
+      const counts = new Map<number, number>();
+      for (const clinic of staticClinics) {
+        if (clinic.cityId === cityId && clinic.districtSlug !== "raion-ne-ukazan") {
+          counts.set(clinic.districtId, (counts.get(clinic.districtId) ?? 0) + 1);
+        }
+      }
+      return [...staticDistrictByKey.values()]
+        .filter((district) => district.cityId === cityId && district.slug !== "raion-ne-ukazan")
+        .map((district) => ({ id: district.id, name: district.name, slug: district.slug, clinicsCount: counts.get(district.id) ?? 0 }))
+        .sort((a, b) => b.clinicsCount - a.clinicsCount || a.name.localeCompare(b.name, "ru"));
+    }
 
     return db
       .select({
@@ -310,7 +339,7 @@ export const getDistrictsWithCounts = cache(
 
 export const getDistrictBySlug = cache(
   async (cityId: number, slug: string) => {
-    if (!db) return null;
+    if (!db) return [...staticDistrictByKey.values()].find((district) => district.cityId === cityId && district.slug === slug) ?? null;
 
     const rows = await db
       .select()
@@ -326,11 +355,11 @@ export const getDistrictBySlug = cache(
 export const getStats = cache(async () => {
   if (!db) {
     return {
-      clinics: 0,
+      clinics: staticClinics.length,
       avgRating: 0,
       reviews: 0,
-      cities: 0,
-      regions: 0,
+      cities: STATIC_CITY_DEFS.length,
+      regions: STATIC_CITY_DEFS.length,
     };
   }
 
@@ -374,7 +403,7 @@ export const getStats = cache(async () => {
 // Лучшие клиники
 export const getTopClinics = cache(
   async (limit = 8): Promise<ClinicCardData[]> => {
-    if (!db) return [];
+    if (!db) return searchStaticClinics({ sort: "name", limit, offset: 0 }).items;
 
     const rows = await db
       .select(clinicCardSelect)
@@ -394,7 +423,12 @@ export const getTopClinics = cache(
 
 // Клиника по ID
 export const getClinicById = cache(async (id: number) => {
-  if (!db) return null;
+  if (!db) {
+    const clinic = staticClinics.find((item) => item.id === id);
+    if (!clinic) return null;
+    const { cityId, districtId, ...details } = clinic;
+    return details;
+  }
 
   const rows = await db
     .select({
