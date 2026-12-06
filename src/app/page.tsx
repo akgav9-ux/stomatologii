@@ -11,7 +11,8 @@ import {
   Star,
 } from "lucide-react";
 import {
-  getCitiesWithCounts,\n  getDistrictsForSearch,
+  getCitiesWithCounts,
+  getDistrictsForSearch,
   getServiceNameMap,
   getServicesWithCounts,
   getStats,
