@@ -73,7 +73,7 @@ export default async function HomePage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-white/80 px-4 py-1.5 text-[12.5px] font-bold text-aqua-700">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              Каталог №1 по стоматологиям России
+              Справочник стоматологий России
             </span>
             <h1 className="mt-5 text-[36px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[48px] lg:text-[56px]">
               Каталог стоматологий{" "}
@@ -85,8 +85,8 @@ export default async function HomePage() {
               </span>
             </h1>
             <p className="mt-6 max-w-lg text-[17px] font-medium leading-relaxed text-ink-2">
-              Найдите лучшие стоматологии в вашем городе:
-              <br className="hidden sm:block" /> рейтинги, отзывы, цены и запись онлайн
+              Найдите стоматологические клиники в своём городе:
+              <br className="hidden sm:block" /> адреса, телефоны и контакты клиник
             </p>
 
             <div className="mt-8 max-w-2xl">
@@ -126,9 +126,9 @@ export default async function HomePage() {
             <div className="animate-floaty absolute -left-3 bottom-8 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-lift backdrop-blur sm:-left-8">
               <p className="flex items-center gap-1.5 text-[22px] font-extrabold leading-none text-ink">
                 <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
-                {stats.avgRating.toFixed(1)}
+                {stats.avgRating > 0 ? stats.avgRating.toFixed(1) : "—"}
               </p>
-              <p className="mt-1 text-[11.5px] font-semibold text-mist">средняя оценка пациентов</p>
+              <p className="mt-1 text-[11.5px] font-semibold text-mist">рейтинг появится после проверки данных</p>
             </div>
 
             <div className="absolute -bottom-2 right-6 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-lift backdrop-blur">
@@ -265,13 +265,19 @@ export default async function HomePage() {
       {/* ---------- TOP CLINICS ---------- */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
         <SectionTitle icon={<Star className="h-5 w-5" />} link={{ href: "/goroda", label: "Смотреть все" }}>
-          Лучшие стоматологии
+          Стоматологии в каталоге
         </SectionTitle>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {topClinics.map((c) => (
-            <ClinicCard key={c.id} clinic={c} serviceNames={serviceNames} layout="grid" />
-          ))}
-        </div>
+        {topClinics.length > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {topClinics.map((c) => (
+              <ClinicCard key={c.id} clinic={c} serviceNames={serviceNames} layout="grid" />
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-3xl border border-line bg-white p-6 text-sm font-medium text-mist">
+            Карточки клиник появятся здесь после загрузки и проверки контактных данных.
+          </p>
+        )}
       </section>
 
       {/* ---------- HOW IT WORKS ---------- */}
@@ -279,8 +285,8 @@ export default async function HomePage() {
         <div className="grid gap-4 sm:grid-cols-3">
           {[
             { icon: Search, title: "Выберите город и район", text: "Каталог охватывает города, области и районы — найдите клинику рядом с домом" },
-            { icon: MousePointerClick, title: "Сравните клиники", text: "Изучите рейтинги, честные отзывы пациентов, цены и график работы" },
-            { icon: CalendarCheck, title: "Запишитесь онлайн", text: "Оставьте заявку на сайте — администратор клиники перезвонит за 15 минут" },
+            { icon: MousePointerClick, title: "Сравните клиники", text: "Сравните адреса и контактные данные; рейтинги добавим после проверки" },
+            { icon: CalendarCheck, title: "Свяжитесь с клиникой", text: "Свяжитесь с клиникой по опубликованному телефону и уточните свободное время" },
           ].map((step, i) => (
             <div key={step.title} className="card-hover relative overflow-hidden rounded-3xl border border-line bg-white p-6">
               <span className="absolute -right-2 -top-4 text-[88px] font-black leading-none text-frost">{i + 1}</span>
@@ -305,7 +311,7 @@ export default async function HomePage() {
                 Вы представляете клинику?
               </h2>
               <p className="mt-3 text-[15px] font-medium leading-relaxed text-white/65">
-                Добавьте свою стоматологию в каталог и получайте новых пациентов каждый день.
+                Добавьте свою стоматологию в каталог, чтобы пациентам было проще найти ваши контакты.
                 Размещение бесплатное — заполнение карточки займёт 5 минут.
               </p>
             </div>
