@@ -1,4 +1,5 @@
 import {
+  bigint,
   boolean,
   integer,
   numeric,
@@ -8,14 +9,21 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 
+export const regions = pgTable("regions", {
+  id: bigint("id", { mode: "number" }).primaryKey(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull(),
+  regionType: text("region_type"),
+  createdAt: timestamp("created_at", { withTimezone: true }),
+});
+
 export const cities = pgTable("cities", {
   id: serial("id").primaryKey(),
+  regionId: bigint("region_id", { mode: "number" }).notNull().references(() => regions.id),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
-  region: text("region").notNull(),
-  image: text("image"),
-  isPopular: boolean("is_popular").notNull().default(false),
-  sortOrder: integer("sort_order").notNull().default(0),
+  population: numeric("population"),
+  createdAt: timestamp("created_at", { withTimezone: true }),
 });
 
 export const districts = pgTable("districts", {
