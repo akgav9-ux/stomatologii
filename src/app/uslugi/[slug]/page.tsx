@@ -106,7 +106,7 @@ export default async function ServicePage({
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <ClinicExplorer
-          services={servicesList.map((s) => ({ slug: s.slug, name: s.name, icon: s.icon }))}
+          services={[]}
           serviceNames={serviceNames}
           lockedService={{ slug: service.slug, name: service.name }}
         />
