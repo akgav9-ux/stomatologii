@@ -11,7 +11,7 @@ import {
   Star,
 } from "lucide-react";
 import {
-  getCitiesWithCounts,
+  getCitiesWithCounts,\n  getDistrictsForSearch,
   getServiceNameMap,
   getServicesWithCounts,
   getStats,
@@ -54,7 +54,7 @@ function SectionTitle({
 }
 
 export default async function HomePage() {
-  const [cities, servicesList, stats, topClinics, serviceNames] = await Promise.all([
+  const [cities, servicesList, stats, topClinics, serviceNames, districts] = await Promise.all([
     getCitiesWithCounts(),
     getServicesWithCounts(),
     getStats(),
