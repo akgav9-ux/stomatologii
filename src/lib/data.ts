@@ -141,7 +141,7 @@ export const getCitiesWithCounts = cache(
         clinicsCount: count(clinics.id),
       })
       .from(cities)
-      .leftJoin(clinics, eq(clinics.cityId, cities.id))
+      .leftJoin(clinics, and(eq(clinics.cityId, cities.id), ilike(clinics.description, "%Источник сведений:%")))
       .groupBy(cities.id)
       .orderBy(asc(cities.sortOrder));
 
@@ -201,7 +201,7 @@ export const getDistrictsWithCounts = cache(
         clinicsCount: count(clinics.id),
       })
       .from(districts)
-      .leftJoin(clinics, eq(clinics.districtId, districts.id))
+      .leftJoin(clinics, and(eq(clinics.districtId, districts.id), ilike(clinics.description, "%Источник сведений:%")))
       .where(eq(districts.cityId, cityId))
       .groupBy(districts.id)
       .orderBy(desc(count(clinics.id)), asc(districts.name));
@@ -277,6 +277,7 @@ export const getTopClinics = cache(
       .from(clinics)
       .innerJoin(cities, eq(clinics.cityId, cities.id))
       .innerJoin(districts, eq(clinics.districtId, districts.id))
+      .where(ilike(clinics.description, "%Источник сведений:%"))
       .orderBy(
         desc(clinics.rating),
         desc(clinics.reviewsCount)
