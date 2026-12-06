@@ -48,7 +48,7 @@ export default function ClinicCard({
               {clinic.name}
             </Link>
             <p className="mt-0.5 truncate text-[12.5px] font-medium text-mist">
-              {clinic.cityName} · {clinic.districtName} район
+              {clinic.cityName} · {clinic.districtName === "Район не указан" ? "район уточняется" : `${clinic.districtName === "Район не указан" ? "Район уточняется" : `${clinic.districtName} район`}`}
             </p>
           </div>
         </div>
