@@ -148,9 +148,10 @@ export const getCitiesWithCounts = cache(
     const dCounts = await db
       .select({
         cityId: districts.cityId,
-        value: count(),
+        value: count(sql`distinct ${districts.id}`),
       })
       .from(districts)
+      .innerJoin(clinics, and(eq(clinics.districtId, districts.id), ilike(clinics.description, "%Источник сведений:%")))
       .groupBy(districts.cityId);
 
     const dMap = new Map(
@@ -248,11 +249,15 @@ export const getStats = cache(async () => {
   };
 
   const cityRows = await db
-    .select({ value: count() })
-    .from(cities);
+    .select({ value: count(sql`distinct ${clinics.cityId}`) })
+    .from(clinics)
+    .where(ilike(clinics.description, "%Источник сведений:%"));
 
   const regionRows = await db.execute(
-    sql`select count(distinct region)::int as regions from cities`
+    sql`select count(distinct c.region)::int as regions
+        from clinics cl
+        join cities c on c.id = cl.city_id
+        where cl.description ilike '%Источник сведений:%'`
   );
 
   const regions =
