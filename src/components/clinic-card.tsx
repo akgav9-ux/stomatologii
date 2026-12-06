@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarCheck, Clock, MapPin, Navigation, Star } from "lucide-react";
+import { Clock, MapPin, Navigation, Star } from "lucide-react";
 import type { ClinicCardData } from "@/lib/data";
 import { formatNumber, formatPrice, plural } from "@/lib/format";
 import { ToothIcon } from "@/components/icons";
@@ -133,11 +133,10 @@ export default function ClinicCard({
             <p className="text-[17px] font-extrabold text-ink">{clinic.priceFrom > 0 ? formatPrice(clinic.priceFrom) : "Уточняйте"}</p>
           </div>
           <Link
-            href={`/klinika/${clinic.id}#booking`}
+            href={`/klinika/${clinic.id}`}
             className="btn-aqua inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white"
           >
-            <CalendarCheck className="h-4 w-4" />
-            Записаться
+            Контакты
           </Link>
         </div>
       </div>
