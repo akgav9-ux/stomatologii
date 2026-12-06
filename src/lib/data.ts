@@ -2,6 +2,7 @@
 import { cache } from "react";
 import { and, asc, count, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
+import { VERIFIED_CLINICS } from "@/data/verified-clinics";
 import { cities, clinics, districts, reviews, services } from "@/db/schema";
 
 export type CityWithCount = {
@@ -86,8 +87,100 @@ type ClinicRow = {
   districtSlug: string;
 };
 
+
 function toCard(r: ClinicRow): ClinicCardData {
   return { ...r, rating: Number(r.rating) };
+}
+
+const STATIC_CITY_DEFS = [
+  { id: 1, name: "Москва", slug: "moskva", region: "Москва" },
+  { id: 2, name: "Санкт-Петербург", slug: "sankt-peterburg", region: "Санкт-Петербург" },
+  { id: 3, name: "Краснодар", slug: "krasnodar", region: "Краснодарский край" },
+  { id: 4, name: "Екатеринбург", slug: "ekaterinburg", region: "Свердловская область" },
+  { id: 5, name: "Казань", slug: "kazan", region: "Республика Татарстан" },
+  { id: 6, name: "Новосибирск", slug: "novosibirsk", region: "Новосибирская область" },
+  { id: 7, name: "Красноярск", slug: "krasnoyarsk", region: "Красноярский край" },
+  { id: 8, name: "Ростов-на-Дону", slug: "rostov-na-donu", region: "Ростовская область" },
+  { id: 9, name: "Нижний Новгород", slug: "nizhny-novgorod", region: "Нижегородская область" },
+  { id: 10, name: "Пермь", slug: "perm", region: "Пермский край" },
+  { id: 11, name: "Махачкала", slug: "mahachkala", region: "Республика Дагестан" },
+  { id: 12, name: "Уфа", slug: "ufa", region: "Республика Башкортостан" },
+] as const;
+
+const staticCityBySlug = new Map(STATIC_CITY_DEFS.map((city) => [city.slug, city]));
+const staticDistrictByKey = new Map<string, { id: number; cityId: number; name: string; slug: string }>();
+let nextDistrictId = 1;
+
+for (const item of VERIFIED_CLINICS) {
+  const city = staticCityBySlug.get(item.citySlug);
+  if (!city) continue;
+  const key = `${item.citySlug}:${item.districtSlug}`;
+  if (!staticDistrictByKey.has(key)) {
+    staticDistrictByKey.set(key, {
+      id: nextDistrictId++,
+      cityId: city.id,
+      name: item.district,
+      slug: item.districtSlug,
+    });
+  }
+}
+
+const staticClinics = VERIFIED_CLINICS.map((item, index) => {
+  const city = staticCityBySlug.get(item.citySlug)!;
+  const district = staticDistrictByKey.get(`${item.citySlug}:${item.districtSlug}`)!;
+  const description = [
+    item.website ? `Официальный сайт: ${item.website}` : "",
+    `Источник сведений: ${item.sourceUrl}`,
+    "Телефон и адрес приведены по открытой карточке источника; перед визитом уточните актуальность.",
+  ].filter(Boolean).join("\n");
+
+  return {
+    id: index + 1,
+    cityId: city.id,
+    districtId: district.id,
+    name: item.name,
+    address: item.address,
+    metro: null,
+    phone: item.phone,
+    rating: 0,
+    reviewsCount: 0,
+    priceFrom: 0,
+    hours: "Уточняйте у клиники",
+    is24: false,
+    services: [] as string[],
+    cityName: city.name,
+    citySlug: city.slug,
+    cityRegion: city.region,
+    districtName: district.name,
+    districtSlug: district.slug,
+    description,
+  };
+});
+
+export function searchStaticClinics(filters: {
+  city?: string | null;
+  district?: string | null;
+  service?: string | null;
+  q?: string | null;
+  sort?: string | null;
+  limit?: number;
+  offset?: number;
+}) {
+  const q = filters.q?.trim().toLocaleLowerCase("ru") ?? "";
+  let rows = staticClinics.filter((clinic) => {
+    if (filters.city && clinic.citySlug !== filters.city) return false;
+    if (filters.district && clinic.districtSlug !== filters.district) return false;
+    if (filters.service) return false;
+    if (q && !`${clinic.name} ${clinic.address} ${clinic.phone}`.toLocaleLowerCase("ru").includes(q)) return false;
+    return true;
+  });
+
+  if (filters.sort === "address") rows = [...rows].sort((a, b) => a.address.localeCompare(b.address, "ru"));
+  else rows = [...rows].sort((a, b) => a.name.localeCompare(b.name, "ru") || a.address.localeCompare(b.address, "ru"));
+
+  const offset = Math.max(0, filters.offset ?? 0);
+  const limit = Math.min(50, Math.max(1, filters.limit ?? 10));
+  return { items: rows.slice(offset, offset + limit).map(({ cityRegion, cityId, districtId, ...card }) => card), total: rows.length };
 }
 
 // Услуги
