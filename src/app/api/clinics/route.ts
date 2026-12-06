@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
   const limit = Math.min(Math.max(parseInt(p.get("limit") ?? "10", 10) || 10, 1), 50);
   const offset = Math.max(parseInt(p.get("offset") ?? "0", 10) || 0, 0);
 
-  const conds = [];
+  const conds = [ilike(clinics.description, "%Источник сведений:%")];
   if (city) conds.push(eq(cities.slug, city));
   if (district) conds.push(eq(districts.slug, district));
   if (service) conds.push(arrayContains(clinics.services, [service]));
