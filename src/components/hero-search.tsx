@@ -106,11 +106,6 @@ export default function HeroSearch({
         </div>
       </form>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="text-[13.5px] font-semibold text-ink-2">Популярные города:</span>
-        {popular.map((c) => <Link key={c.slug} href={`/goroda/${c.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-ink-2 shadow-chip transition hover:border-aqua-400 hover:text-aqua-700">{c.name}</Link>)}
-        <Link href="/goroda" aria-label="Все города" className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-2 shadow-chip transition hover:border-aqua-400 hover:text-aqua-700"><ChevronRight className="h-4 w-4" /></Link>
-      </div>
     </div>
   );
 }
