@@ -3,7 +3,7 @@ import { cache } from "react";
 import { and, asc, count, desc, eq, ilike, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { VERIFIED_CLINICS } from "@/data/verified-clinics";
-import { cities, clinics, districts, reviews, services } from "@/db/schema";
+import { cities, regions, clinics, districts, reviews, services } from "@/db/schema";
 
 export type CityWithCount = {
   id: number;
@@ -246,15 +246,14 @@ export const getCitiesWithCounts = cache(
         id: cities.id,
         name: cities.name,
         slug: cities.slug,
-        region: cities.region,
-        image: cities.image,
-        isPopular: cities.isPopular,
+        region: regions.name,
         clinicsCount: count(clinics.id),
       })
       .from(cities)
+      .innerJoin(regions, eq(cities.regionId, regions.id))
       .leftJoin(clinics, and(eq(clinics.cityId, cities.id), ilike(clinics.description, "%Источник сведений:%")))
-      .groupBy(cities.id)
-      .orderBy(asc(cities.sortOrder));
+      .groupBy(cities.id, regions.id)
+      .orderBy(desc(cities.population), asc(cities.name));
 
     const dCounts = await db
       .select({
@@ -270,8 +269,11 @@ export const getCitiesWithCounts = cache(
       dCounts.map((d) => [d.cityId, d.value])
     );
 
+    const popularSlugs = new Set(["moskva", "sankt-peterburg", "krasnodar", "ekaterinburg", "kazan", "novosibirsk", "krasnoyarsk", "rostov-na-donu", "nizhny-novgorod", "perm", "mahachkala", "ufa"]);
     return cityRows.map((r) => ({
       ...r,
+      image: null,
+      isPopular: popularSlugs.has(r.slug),
       districtsCount: dMap.get(r.id) ?? 0,
     }));
   }
@@ -281,8 +283,17 @@ export const getCityBySlug = cache(async (slug: string) => {
   if (!db) return staticCityBySlug.get(slug) ?? null;
 
   const rows = await db
-    .select()
+    .select({
+      id: cities.id,
+      regionId: cities.regionId,
+      name: cities.name,
+      slug: cities.slug,
+      population: cities.population,
+      createdAt: cities.createdAt,
+      region: regions.name,
+    })
     .from(cities)
+    .innerJoin(regions, eq(cities.regionId, regions.id))
     .where(eq(cities.slug, slug))
     .limit(1);
 
@@ -377,7 +388,7 @@ export const getStats = cache(async () => {
     .where(ilike(clinics.description, "%Источник сведений:%"));
 
   const regionRows = await db.execute(
-    sql`select count(distinct c.region)::int as regions
+    sql`select count(distinct c.region_id)::int as regions
         from clinics cl
         join cities c on c.id = cl.city_id
         where cl.description ilike '%Источник сведений:%'`
@@ -430,12 +441,13 @@ export const getClinicById = cache(async (id: number) => {
       clinic: clinics,
       cityName: cities.name,
       citySlug: cities.slug,
-      cityRegion: cities.region,
+      cityRegion: regions.name,
       districtName: districts.name,
       districtSlug: districts.slug,
     })
     .from(clinics)
     .innerJoin(cities, eq(clinics.cityId, cities.id))
+    .innerJoin(regions, eq(cities.regionId, regions.id))
     .innerJoin(districts, eq(clinics.districtId, districts.id))
     .where(and(eq(clinics.id, id), ilike(clinics.description, "%Источник сведений:%")))
     .limit(1);
