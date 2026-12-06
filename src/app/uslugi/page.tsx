@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getServicesWithCounts } from "@/lib/data";
-import { clinicWord, formatPrice } from "@/lib/format";
+import { clinicWord } from "@/lib/format";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { ServiceIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Все услуги — Стоматологии России",
-  description: "Стоматологические услуги: лечение кариеса, имплантация, брекеты, протезирование, отбеливание и другие. Цены и клиники по всей России.",
+  description: "Основные направления стоматологической помощи. Смотрите клиники и контактные данные в каталоге.",
 };
 
 export default async function ServicesPage() {
@@ -21,7 +21,7 @@ export default async function ServicesPage() {
         Стоматологические услуги
       </h1>
       <p className="mt-2 max-w-xl text-[15px] font-medium text-ink-2">
-        Выберите услугу — покажем лучшие клиники с ценами, рейтингами и отзывами пациентов
+        Выберите направление, чтобы посмотреть доступные карточки клиник и контактные данные
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -35,9 +35,7 @@ export default async function ServicesPage() {
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600 transition group-hover:bg-gradient-to-br group-hover:from-aqua-400 group-hover:to-aqua-600 group-hover:text-white">
                 <ServiceIcon icon={s.icon} className="h-7 w-7" />
               </span>
-              <span className="rounded-full bg-frost px-3 py-1.5 text-[12.5px] font-bold text-ink-2">
-                от {formatPrice(s.priceFrom)}
-              </span>
+
             </div>
             <h2 className="mt-4 text-[17px] font-extrabold text-ink">{s.name}</h2>
             <p className="mt-2 flex-1 text-[13.5px] font-medium leading-relaxed text-mist">
