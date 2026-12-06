@@ -48,7 +48,7 @@ export default function ClinicCard({
               {clinic.name}
             </Link>
             <p className="mt-0.5 truncate text-[12.5px] font-medium text-mist">
-              {clinic.cityName} · {clinic.districtName === "Район не указан" ? "район уточняется" : `${clinic.districtName === "Район не указан" ? "Район уточняется" : `${clinic.districtName} район`}`}
+              {clinic.cityName} · {clinic.districtName === "Район не указан" ? "район уточняется" : clinic.districtName + " район"}
             </p>
           </div>
         </div>
@@ -105,7 +105,7 @@ export default function ClinicCard({
               )}
               <span className="inline-flex items-center gap-1.5">
                 <Navigation className="h-3.5 w-3.5 text-aqua-500" />
-                {clinic.districtName} район
+                {clinic.districtName === "Район не указан" ? "Район уточняется" : clinic.districtName + " район"}
               </span>
             </div>
             <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-mist">
