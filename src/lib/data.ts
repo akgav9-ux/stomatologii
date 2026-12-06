@@ -1,6 +1,6 @@
 
 import { cache } from "react";
-import { and, asc, count, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { VERIFIED_CLINICS } from "@/data/verified-clinics";
 import { cities, clinics, districts, reviews, services } from "@/db/schema";
@@ -253,11 +253,6 @@ export const getCitiesWithCounts = cache(
       })
       .from(cities)
       .leftJoin(clinics, and(eq(clinics.cityId, cities.id), ilike(clinics.description, "%Источник сведений:%")))
-      .where(inArray(cities.slug, [
-        "moskva", "sankt-peterburg", "krasnodar", "ekaterinburg",
-        "kazan", "novosibirsk", "krasnoyarsk", "rostov-na-donu",
-        "nizhny-novgorod", "perm", "mahachkala", "ufa",
-      ]))
       .groupBy(cities.id)
       .orderBy(asc(cities.sortOrder));
 
