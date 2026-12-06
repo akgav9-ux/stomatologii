@@ -6,7 +6,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "import:verified": "tsx src/db/import-verified.ts",
+    "seed": "tsx src/db/import-verified.ts"
   },
   "dependencies": {
     "dotenv": "17.3.1",
