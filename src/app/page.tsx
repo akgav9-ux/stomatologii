@@ -83,10 +83,6 @@ export default async function HomePage() {
       <section className="hero-bg overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pt-14">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-white/80 px-4 py-1.5 text-[12.5px] font-bold text-aqua-700">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              Справочник стоматологий России
-            </span>
             <h1 className="mt-5 text-[36px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[48px] lg:text-[56px]">
               Каталог стоматологий{" "}
               <span className="relative whitespace-nowrap">
