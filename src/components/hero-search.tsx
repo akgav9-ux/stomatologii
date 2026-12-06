@@ -48,7 +48,8 @@ export default function HeroSearch({
   const [region, setRegion] = useState<string | null>(null);
   const [city, setCity] = useState<CityOption | null>(null);
   const [service, setService] = useState<ServiceOption | null>(null);
-  const [district, setDistrict] = useState<DistrictOption | null>(null);\n  const filteredDistricts = districts.filter((d) => d.citySlug === city?.slug);
+  const [district, setDistrict] = useState<DistrictOption | null>(null);
+  const filteredDistricts = districts.filter((d) => d.citySlug === city?.slug);
   const filteredCities = cities.filter((c) => !region || c.region === region);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
