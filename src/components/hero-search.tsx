@@ -76,7 +76,7 @@ export default function HeroSearch({
 
         <Field icon={<MapPin className="h-5 w-5" />} label="Город" valueLabel={city?.name ?? null} placeholder="Выберите город" open={openField === "city"} onToggle={() => setOpenField(openField === "city" ? null : "city")}>
           <div className="border-b border-line p-2">
-            <input value={cityQuery} onChange={(e) => setCityQuery(e.target.value)} placeholder="Найти город…" className="w-full rounded-xl bg-frost px-3.5 py-2.5 text-[14px] font-medium text-ink outline-none placeholder:text-mist focus:ring-2 focus:ring-aqua-300" />
+            <input autoFocus value={cityQuery} onChange={(e) => setCityQuery(e.target.value)} placeholder="Начните вводить название города…" className="w-full rounded-xl bg-frost px-3.5 py-2.5 text-[14px] font-medium text-ink outline-none placeholder:text-mist focus:ring-2 focus:ring-aqua-300" />
           </div>
           <div className="max-h-64 overflow-y-auto p-2">
             {filteredCities.map((c) => <button key={c.slug} type="button" onClick={() => { setCity(c); setRegion(c.region); setOpenField(null); setCityQuery(""); }} className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${city?.slug === c.slug ? "text-aqua-700" : "text-ink-2"}`}>{c.name}<span className="ml-2 text-xs text-mist">{c.region}</span></button>)}
