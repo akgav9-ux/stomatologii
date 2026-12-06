@@ -7,6 +7,7 @@ import { ChevronDown, ChevronRight, MapPin, Search, Layers3, Stethoscope } from 
 
 type CityOption = { name: string; slug: string; region: string };
 type ServiceOption = { name: string; slug: string };
+type DistrictOption = { citySlug: string; name: string; slug: string };
 
 function Field({
   icon, label, valueLabel, placeholder, open, onToggle, children,
@@ -33,7 +34,7 @@ function Field({
 }
 
 export default function HeroSearch({
-  cities, popular, services,
+  cities, popular, services, districts,
 }: {
   cities: CityOption[];
   popular: { name: string; slug: string }[];
@@ -41,11 +42,11 @@ export default function HeroSearch({
 }) {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [openField, setOpenField] = useState<"region" | "city" | "service" | null>(null);
+  const [openField, setOpenField] = useState<"region" | "city" | "district" | "service" | null>(null);
   const regions = Array.from(new Set(cities.map((c) => c.region).filter(Boolean))).sort((a, b) => a.localeCompare(b, "ru"));
   const [region, setRegion] = useState<string | null>(null);
   const [city, setCity] = useState<CityOption | null>(null);
-  const [service, setService] = useState<ServiceOption | null>(null);
+  const [service, setService] = useState<ServiceOption | null>(null);\n  const [district, setDistrict] = useState<DistrictOption | null>(null);\n  const filteredDistricts = districts.filter((d) => d.citySlug === city?.slug);
   const filteredCities = cities.filter((c) => !region || c.region === region);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,8 +76,17 @@ export default function HeroSearch({
 
         <Field icon={<MapPin className="h-5 w-5" />} label="Город" valueLabel={city?.name ?? null} placeholder="Выберите город" open={openField === "city"} onToggle={() => setOpenField(openField === "city" ? null : "city")}>
           <div className="max-h-64 overflow-y-auto p-2">
-            {filteredCities.map((c) => <button key={c.slug} type="button" onClick={() => { setCity(c); setRegion(c.region); setOpenField(null); }} className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${city?.slug === c.slug ? "text-aqua-700" : "text-ink-2"}`}>{c.name}<span className="ml-2 text-xs text-mist">{c.region}</span></button>)}
+            {filteredCities.map((c) => <button key={c.slug} type="button" onClick={() => { setCity(c); setRegion(c.region); setDistrict(null); setOpenField(null); }} className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${city?.slug === c.slug ? "text-aqua-700" : "text-ink-2"}`}>{c.name}<span className="ml-2 text-xs text-mist">{c.region}</span></button>)}
             {filteredCities.length === 0 && <p className="px-3 py-6 text-center text-[13px] text-mist">Город не найден</p>}
+          </div>
+        </Field>
+
+        <Field icon={<MapPin className="h-5 w-5" />} label="Район города" valueLabel={district?.name ?? null} placeholder={city ? "Выберите район или пропустите" : "Сначала выберите город"} open={openField === "district"} onToggle={() => setOpenField(openField === "district" ? null : "district")}>
+          <div className="max-h-64 overflow-y-auto p-2">
+            <button type="button" onClick={() => { setDistrict(null); setOpenField(null); }} className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-2 hover:bg-aqua-50">Все районы города</button>
+            {city && filteredDistricts.map((d) => <button key={d.slug} type="button" onClick={() => { setDistrict(d); setOpenField(null); }} className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${district?.slug === d.slug ? "text-aqua-700" : "text-ink-2"}`}>{d.name}</button>)}
+            {!city && <p className="px-3 py-5 text-center text-sm text-mist">Сначала выберите город</p>}
+            {city && filteredDistricts.length === 0 && <p className="px-3 py-5 text-center text-sm text-mist">Список районов пока загружается</p>}
           </div>
         </Field>
 
