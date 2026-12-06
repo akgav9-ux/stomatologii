@@ -63,7 +63,8 @@ export default async function HomePage() {
   ]);
 
   const popular = cities.filter((c) => c.isPopular);
-  const implant = servicesList.find((s) => s.slug === "implantaciya");
+  const visibleServices = servicesList.filter((s) => s.clinicsCount > 0);
+  const implant = visibleServices.find((s) => s.slug === "implantaciya");
 
   return (
     <>
@@ -139,13 +140,14 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- SERVICES ---------- */}
+      {visibleServices.length > 0 && (
       <section id="uslugi" className="mx-auto mt-16 max-w-7xl scroll-mt-24 px-4 sm:px-6">
         <SectionTitle icon={<Gem className="h-5 w-5" />} link={{ href: "/uslugi", label: "Все услуги" }}>
           Категории услуг
         </SectionTitle>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-8 lg:grid-rows-2">
-          {servicesList.slice(0, 6).map((s) => (
+          {visibleServices.slice(0, 6).map((s) => (
             <Link
               key={s.slug}
               href={`/uslugi/${s.slug}`}
@@ -188,7 +190,7 @@ export default async function HomePage() {
             </div>
           )}
 
-          {servicesList.slice(6).map((s) => (
+          {visibleServices.slice(6).map((s) => (
             <Link
               key={s.slug}
               href={`/uslugi/${s.slug}`}
@@ -214,6 +216,7 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+      )}
 
       {/* ---------- CITIES + STATS ---------- */}
       <section id="stats" className="mx-auto mt-16 max-w-7xl scroll-mt-24 px-4 sm:px-6">
