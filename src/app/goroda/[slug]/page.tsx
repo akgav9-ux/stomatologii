@@ -22,8 +22,8 @@ export async function generateMetadata({
   const city = await getCityBySlug(slug);
   if (!city) return {};
   return {
-    title: `Стоматологии в ${cityLoc(city.slug, city.name)} — рейтинги, цены, отзывы`,
-    description: `Лучшие стоматологические клиники: ${city.name}. Выберите район, сравните рейтинги и цены, запишитесь онлайн.`,
+    title: `Стоматологии в ${cityLoc(city.slug, city.name)} — адреса и телефоны`,
+    description: `Адреса и телефоны стоматологических клиник города ${city.name}. Выберите район и найдите контактные данные.`,
   };
 }
 
