@@ -215,6 +215,10 @@ const REVIEW_DATES = [
 ];
 
 async function main() {
+  if (!db) {
+    throw new Error("DATABASE_URL не задан. Заполнение базы отменено.");
+  }
+
   console.log("Очистка таблиц...");
   await db.delete(reviews);
   await db.delete(clinics);
