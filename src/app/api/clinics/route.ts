@@ -28,11 +28,15 @@ export async function GET(req: NextRequest) {
   const where = conds.length ? and(...conds) : undefined;
 
   const orderBy =
-    sort === "reviews"
-      ? [desc(clinics.reviewsCount)]
-      : sort === "price"
-        ? [asc(clinics.priceFrom)]
-        : [desc(clinics.rating), desc(clinics.reviewsCount)];
+    sort === "address"
+      ? [asc(clinics.address)]
+      : sort === "name"
+        ? [asc(clinics.name)]
+        : sort === "reviews"
+          ? [desc(clinics.reviewsCount)]
+          : sort === "price"
+            ? [asc(clinics.priceFrom)]
+            : [desc(clinics.rating), desc(clinics.reviewsCount)];
 
   const rows = await db
     .select({
