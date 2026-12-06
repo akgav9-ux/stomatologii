@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { getCitiesWithCounts, getServices } from "@/lib/data";
 import { LogoMark } from "@/components/icons";
 
@@ -19,8 +19,7 @@ export default async function Footer() {
               </div>
             </div>
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/60">
-              Независимый каталог стоматологических клиник: честные рейтинги,
-              проверенные отзывы пациентов и актуальные цены по всей России.
+              Справочник контактных данных стоматологических клиник. Сведения собираются из открытых источников; перед визитом уточняйте актуальность телефона и адреса.
             </p>
           </div>
 
@@ -56,18 +55,13 @@ export default async function Footer() {
           </div>
 
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-widest text-white/40">Контакты</p>
-            <ul className="mt-4 space-y-3 text-[14px] text-white/70">
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-aqua-400" /> 8 800 555-32-32
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-aqua-400" /> privet@stomatorii.ru
-              </li>
-              <li className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-aqua-400" /> Москва, ул. Зубовская, 7
-              </li>
-            </ul>
+            <p className="text-[12px] font-bold uppercase tracking-widest text-white/40">Источники данных</p>
+            <p className="mt-4 text-[13px] leading-relaxed text-white/65">
+              Контактная информация берётся из открытых справочников и официальных страниц клиник. Рейтинги и отзывы не добавляются без отдельного подтверждения.
+            </p>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-aqua-300 hover:text-aqua-200">
+              © OpenStreetMap contributors · ODbL <ExternalLink className="h-3.5 w-3.5" />
+            </a>
             <Link
               href="/#for-clinics"
               className="mt-6 inline-block rounded-full bg-white/10 px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-white/20"
