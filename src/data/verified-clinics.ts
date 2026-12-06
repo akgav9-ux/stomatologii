@@ -286,4 +286,4 @@ export const VERIFIED_CLINICS: VerifiedClinicImport[] = [
   {city:"Пермь",citySlug:"perm",region:"Пермский край",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Альфред",address:"ул. 9 Мая, 16",phone:"+7 (342) 279-77-96",sourceUrl:"https://topzub.ru/lecheniye/perm/"},
   {city:"Пермь",citySlug:"perm",region:"Пермский край",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Pronto",address:"ул. Сибирская, 9, оф. 220",phone:"+7 (342) 212-37-37",sourceUrl:"https://topzub.ru/lecheniye/perm/"},
   {city:"Пермь",citySlug:"perm",region:"Пермский край",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Евромед-Плюс",address:"ул. Комиссара Пожарского, 19",phone:"+7 (342) 298-94-11",sourceUrl:"https://topzub.ru/lecheniye/perm/"},
-];\n
+];
