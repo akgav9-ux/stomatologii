@@ -2,7 +2,7 @@ import "dotenv/config";
 import { and, eq } from "drizzle-orm";
 import { db } from "./index";
 import { cities, clinics, districts } from "./schema";
-import { VERIFIED_CLINICS } from "@/data/verified-clinics";
+import { VERIFIED_CLINICS } from "../data/verified-clinics";
 
 const CITY_CATALOG = [
   { name: "Москва", slug: "moskva", region: "Москва", popular: true },
