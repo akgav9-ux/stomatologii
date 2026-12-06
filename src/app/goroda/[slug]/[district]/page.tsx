@@ -24,7 +24,7 @@ export async function generateMetadata({
   if (!d) return {};
   return {
     title: `Стоматологии — ${d.name} район, ${city.name}`,
-    description: `Все стоматологические клиники в районе ${d.name} города ${city.name}: рейтинги, отзывы, цены и онлайн-запись.`,
+    description: `Адреса и телефоны стоматологических клиник района ${d.name} города ${city.name}.`,
   };
 }
 
