@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Heart, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { LogoMark } from "@/components/icons";
 
 type NavCity = { name: string; slug: string };
@@ -16,7 +16,6 @@ export default function Header({
   services: NavService[];
 }) {
   const [open, setOpen] = useState(false);
-  const [liked, setLiked] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/85 backdrop-blur-xl">
@@ -41,6 +40,7 @@ export default function Header({
             Каталог клиник
           </Link>
 
+          {services.length > 0 && (
           <div className="group relative">
             <button className="flex items-center gap-1 rounded-full px-4 py-2.5 text-[14px] font-semibold text-ink-2 transition hover:bg-aqua-50 hover:text-aqua-700">
               Услуги
@@ -61,7 +61,7 @@ export default function Header({
               </div>
             </div>
           </div>
-
+          )}
           <div className="group relative">
             <button className="flex items-center gap-1 rounded-full px-4 py-2.5 text-[14px] font-semibold text-ink-2 transition hover:bg-aqua-50 hover:text-aqua-700">
               Города
@@ -98,13 +98,6 @@ export default function Header({
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <button
-            onClick={() => setLiked((v) => !v)}
-            aria-label="Избранное"
-            className="hidden h-11 w-11 items-center justify-center rounded-full border border-line text-ink-2 transition hover:border-aqua-300 hover:text-aqua-600 sm:flex"
-          >
-            <Heart className={`h-5 w-5 transition ${liked ? "fill-rose-400 text-rose-400" : ""}`} />
-          </button>
           <Link
             href="/#for-clinics"
             className="hidden rounded-full border-2 border-aqua-500 px-5 py-2.5 text-[14px] font-bold text-aqua-700 transition hover:bg-aqua-50 sm:block"
@@ -135,6 +128,7 @@ export default function Header({
                 </Link>
               ))}
             </div>
+            {services.length > 0 && (
             <p className="mt-2 px-3 text-[11px] font-bold uppercase tracking-wider text-mist">Услуги</p>
             <div className="grid grid-cols-2 gap-1">
               {services.map((s) => (
@@ -143,6 +137,8 @@ export default function Header({
                 </Link>
               ))}
             </div>
+
+            )}
           </div>
         </div>
       )}
