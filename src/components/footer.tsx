@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { getCitiesWithCounts, getServices } from "@/lib/data";
+import { getCitiesWithCounts } from "@/lib/data";
 import { LogoMark } from "@/components/icons";
 
 export default async function Footer() {
-  const [cities, services] = await Promise.all([getCitiesWithCounts(), getServices()]);
+  const cities = await getCitiesWithCounts();
 
   return (
     <footer className="mt-20 bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
               <LogoMark className="h-11 w-11" />
@@ -42,19 +42,6 @@ export default async function Footer() {
           </div>
 
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-widest text-white/40">Услуги</p>
-            <ul className="mt-4 space-y-2.5">
-              {services.slice(0, 6).map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/uslugi/${s.slug}`} className="text-[14px] text-white/70 transition hover:text-aqua-300">
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
             <p className="text-[12px] font-bold uppercase tracking-widest text-white/40">Источники данных</p>
             <p className="mt-4 text-[13px] leading-relaxed text-white/65">
               Контактная информация берётся из открытых справочников и официальных страниц клиник. Рейтинги и отзывы не добавляются без отдельного подтверждения.
@@ -72,7 +59,7 @@ export default async function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[13px] text-white/40 sm:flex-row">
-          <p>© 2026 Стоматологии России. Все права защищены.</p>
+          <p>© 2026 Справочник стоматологий. Часть данных опубликована со ссылками на источники.</p>
           <p>Информация на сайте не является публичной офертой</p>
         </div>
       </div>
