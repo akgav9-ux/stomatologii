@@ -4,10 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight, MapPin, Search } from "lucide-react";
-import { ToothIcon } from "@/components/icons";
 
 type CityOption = { name: string; slug: string; region: string };
-type ServiceOption = { name: string; slug: string };
 
 function Field({
   icon,
@@ -53,18 +51,15 @@ function Field({
 
 export default function HeroSearch({
   cities,
-  services,
   popular,
 }: {
   cities: CityOption[];
-  services: ServiceOption[];
   popular: { name: string; slug: string }[];
 }) {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [openField, setOpenField] = useState<"city" | "service" | null>(null);
+  const [openField, setOpenField] = useState<"city" | null>(null);
   const [city, setCity] = useState<CityOption | null>(cities[0] ?? null);
-  const [service, setService] = useState<ServiceOption | null>(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -90,7 +85,7 @@ export default function HeroSearch({
       router.push("/goroda");
       return;
     }
-    router.push(`/goroda/${city.slug}${service ? `?service=${service.slug}` : ""}`);
+    router.push(`/goroda/${city.slug}`);
   };
 
   return (
@@ -143,42 +138,6 @@ export default function HeroSearch({
           </div>
         </Field>
 
-        <Field
-          icon={<ToothIcon className="h-6 w-6" />}
-          label="Услуга"
-          valueLabel={service?.name ?? null}
-          placeholder="Например: имплантация"
-          open={openField === "service"}
-          onToggle={() => setOpenField(openField === "service" ? null : "service")}
-        >
-          <div className="max-h-72 overflow-y-auto p-2">
-            <button
-              type="button"
-              onClick={() => {
-                setService(null);
-                setOpenField(null);
-              }}
-              className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold transition hover:bg-aqua-50 ${!service ? "text-aqua-700" : "text-ink-2"}`}
-            >
-              Любая услуга
-              {!service && <span className="h-2 w-2 rounded-full bg-aqua-500" />}
-            </button>
-            {services.map((s) => (
-              <button
-                key={s.slug}
-                type="button"
-                onClick={() => {
-                  setService(s);
-                  setOpenField(null);
-                }}
-                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold transition hover:bg-aqua-50 ${service?.slug === s.slug ? "text-aqua-700" : "text-ink-2"}`}
-              >
-                {s.name}
-                {service?.slug === s.slug && <span className="h-2 w-2 rounded-full bg-aqua-500" />}
-              </button>
-            ))}
-          </div>
-        </Field>
 
         <div className="flex items-stretch p-1 sm:pl-2">
           <button
