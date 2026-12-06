@@ -78,7 +78,7 @@ export default async function HomePage() {
             <h1 className="mt-5 text-[36px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[48px] lg:text-[56px]">
               Каталог стоматологий{" "}
               <span className="relative whitespace-nowrap">
-                <span className="text-gradient">по всей России</span>
+                <span className="text-gradient">в городах России</span>
                 <svg viewBox="0 0 220 12" className="absolute -bottom-2 left-0 w-full text-aqua-400" fill="none">
                   <path d="M3 8.5C50 3 120 2 217 7.5" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
                 </svg>
@@ -233,8 +233,8 @@ export default async function HomePage() {
                   <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
                 </span>
                 <div>
-                  <p className="text-[22px] font-extrabold leading-none text-ink">{stats.avgRating.toFixed(1)}</p>
-                  <p className="mt-1.5 text-[12px] font-semibold leading-tight text-mist">Средняя оценка пациентов</p>
+                  <p className="text-[22px] font-extrabold leading-none text-ink">{stats.avgRating > 0 ? stats.avgRating.toFixed(1) : "—"}</p>
+                  <p className="mt-1.5 text-[12px] font-semibold leading-tight text-mist">Рейтинг после проверки отзывов</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -284,7 +284,7 @@ export default async function HomePage() {
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            { icon: Search, title: "Выберите город и район", text: "Каталог охватывает города, области и районы — найдите клинику рядом с домом" },
+            { icon: Search, title: "Выберите город и район", text: "Выберите один из 12 городов и доступный район, чтобы найти контакты клиник" },
             { icon: MousePointerClick, title: "Сравните клиники", text: "Сравните адреса и контактные данные; рейтинги добавим после проверки" },
             { icon: CalendarCheck, title: "Свяжитесь с клиникой", text: "Свяжитесь с клиникой по опубликованному телефону и уточните свободное время" },
           ].map((step, i) => (
@@ -311,20 +311,15 @@ export default async function HomePage() {
                 Вы представляете клинику?
               </h2>
               <p className="mt-3 text-[15px] font-medium leading-relaxed text-white/65">
-                Добавьте свою стоматологию в каталог, чтобы пациентам было проще найти ваши контакты.
-                Размещение бесплатное — заполнение карточки займёт 5 минут.
+                Мы постепенно расширяем справочник и проверяем адреса и телефоны. Форма добавления клиник появится после запуска кабинета владельца.
               </p>
             </div>
             <div className="flex flex-col items-start gap-3 sm:flex-row">
-              <Link
-                href="mailto:privet@stomatorii.ru"
-                className="btn-aqua inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-bold text-white"
-              >
-                Добавить клинику
-                <ArrowRight className="h-4 w-4" />
-              </Link>
               <span className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-[14px] font-semibold text-white/70">
-                {formatNumber(stats.clinics)}+ {plural(stats.clinics, ["клиника", "клиники", "клиник"])} уже с нами
+                Кабинет клиники готовится
+              </span>
+              <span className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-[14px] font-semibold text-white/70">
+                {formatNumber(stats.clinics)}+ карточек в каталоге
               </span>
             </div>
           </div>
