@@ -342,4 +342,13 @@ export const VERIFIED_CLINICS: VerifiedClinicImport[] = [
   {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"А-классик медицина",address:"ул. Мичурина, 37",phone:"+7 (383) 291-76-58",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
   {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"АРТА",address:"ул. Иванова, 4, офис 401",phone:"+7 (383) 332-78-52",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
   {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Аванта, стоматологический кабинет",address:"ул. Римского-Корсакова, 4",phone:"+7 (383) 263-31-28",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
+
+  // Санкт-Петербург — дополнительный адресный филиал из OSM
+  {city:"Санкт-Петербург",citySlug:"sankt-peterburg",region:"Санкт-Петербург",district:"Красносельский",districtSlug:"krasnoselsky",name:"Айсберг на Доблести",address:"ул. Доблести, 26, корп. 1",phone:"+7 (812) 467-80-89",sourceUrl:"https://orq.me/telefony-stomatologii-sankt-peterburg"},
+  // Краснодар — адресные карточки из открытых данных OpenStreetMap
+  {city:"Краснодар",citySlug:"krasnodar",region:"Краснодарский край",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Апрель",address:"ул. Дзержинского, 22",phone:"+7 (861) 224-94-98",sourceUrl:"https://orq.me/telefony-stomatologii-krasnodar"},
+  {city:"Краснодар",citySlug:"krasnodar",region:"Краснодарский край",district:"Центральный",districtSlug:"centralny",name:"Дентал Лофт",address:"ул. Ставропольская, 45",phone:"+7 (861) 217-93-27",sourceUrl:"https://orq.me/telefony-stomatologii-krasnodar"},
+  {city:"Краснодар",citySlug:"krasnodar",region:"Краснодарский край",district:"Центральный",districtSlug:"centralny",name:"Ортодонт&Я",address:"ул. Карасунская, 98",phone:"+7 (861) 201-88-79",sourceUrl:"https://orq.me/telefony-stomatologii-krasnodar"},
+  {city:"Краснодар",citySlug:"krasnodar",region:"Краснодарский край",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Росс-Дент",address:"ул. Братьев Игнатовых, 120",phone:"+7 (800) 700-03-97",sourceUrl:"https://orq.me/telefony-stomatologii-krasnodar"},
+  {city:"Краснодар",citySlug:"krasnodar",region:"Краснодарский край",district:"Юбилейный",districtSlug:"yubileyny",name:"Стоматология Доктор Хан",address:"просп. Чекистов, 24",phone:"+7 (918) 343-22-06",sourceUrl:"https://orq.me/telefony-stomatologii-krasnodar"},
 ];
