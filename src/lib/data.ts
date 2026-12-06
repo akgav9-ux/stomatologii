@@ -1,6 +1,6 @@
 
 import { cache } from "react";
-import { asc, count, desc, eq, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { cities, clinics, districts, reviews, services } from "@/db/schema";
 
@@ -108,7 +108,7 @@ export const getServicesWithCounts = cache(
     if (!db) return [];
 
     const list = await getServices();
-    const arrays = await db.select({ s: clinics.services }).from(clinics);
+    const arrays = await db.select({ s: clinics.services }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%"));
 
     const counts = new Map<string, number>();
 
