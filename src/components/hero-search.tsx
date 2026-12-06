@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ChevronRight, MapPin, Search, Layers3, Stethoscope } from "lucide-react";
+import { ChevronDown, MapPin, Search, Layers3, Stethoscope } from "lucide-react";
 
 type CityOption = { name: string; slug: string; region: string };
 type ServiceOption = { name: string; slug: string };
@@ -34,10 +33,9 @@ function Field({
 }
 
 export default function HeroSearch({
-  cities, popular, services, districts,
+  cities, services, districts,
 }: {
   cities: CityOption[];
-  popular: { name: string; slug: string }[];
   services: ServiceOption[];
   districts: DistrictOption[];
 }) {
