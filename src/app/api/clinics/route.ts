@@ -4,6 +4,10 @@ import { db } from "@/db";
 import { cities, clinics, districts } from "@/db/schema";
 
 export async function GET(req: NextRequest) {
+  if (!db) {
+    return NextResponse.json({ error: "База данных не настроена" }, { status: 503 });
+  }
+
   const p = req.nextUrl.searchParams;
   const city = p.get("city");
   const district = p.get("district");
