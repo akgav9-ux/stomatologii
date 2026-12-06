@@ -357,6 +357,46 @@ export const getDistrictBySlug = cache(
   }
 );
 
+export type DistrictSearchOption = {
+  cityId: number;
+  cityName: string;
+  citySlug: string;
+  region: string;
+  name: string;
+  slug: string;
+};
+
+export const getDistrictsForSearch = cache(async (): Promise<DistrictSearchOption[]> => {
+  if (!db) {
+    return [...staticDistrictByKey.values()].flatMap((district) => {
+      const city = STATIC_CITY_DEFS.find((item) => item.id === district.cityId);
+      return city ? [{
+        cityId: city.id,
+        cityName: city.name,
+        citySlug: city.slug,
+        region: city.region,
+        name: district.name,
+        slug: district.slug,
+      }] : [];
+    });
+  }
+
+  return db
+    .select({
+      cityId: cities.id,
+      cityName: cities.name,
+      citySlug: cities.slug,
+      region: regions.name,
+      name: districts.name,
+      slug: districts.slug,
+    })
+    .from(districts)
+    .innerJoin(cities, eq(districts.cityId, cities.id))
+    .innerJoin(regions, eq(cities.regionId, regions.id))
+    .where(ne(districts.slug, "raion-ne-ukazan"))
+    .orderBy(asc(regions.name), asc(cities.name), asc(districts.name));
+});
+
 // Статистика
 export const getStats = cache(async () => {
   if (!db) {
