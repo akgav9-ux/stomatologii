@@ -10,7 +10,7 @@ import {
   getServicesWithCounts,
 } from "@/lib/data";
 import { cityLoc } from "@/lib/city-forms";
-import { clinicWord, formatPrice } from "@/lib/format";
+import { clinicWord } from "@/lib/format";
 import Breadcrumbs from "@/components/breadcrumbs";
 import ClinicExplorer from "@/components/clinic-explorer";
 import { ServiceIcon } from "@/components/icons";
@@ -24,7 +24,7 @@ export async function generateMetadata({
   const service = await getServiceBySlug(slug);
   if (!service) return {};
   return {
-    title: `${service.name} — цены, клиники и отзывы | Стоматологии России`,
+    title: `${service.name} — клиники и контакты | Стоматологии России`,
     description: service.description ?? undefined,
   };
 }
@@ -70,9 +70,6 @@ export default async function ServicePage({
                 {service.description}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-gradient-to-r from-aqua-500 to-aqua-600 px-4 py-2 text-[13px] font-extrabold text-white">
-                  от {formatPrice(service.priceFrom)}
-                </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-ink-2">
                   <Building2 className="h-4 w-4 text-aqua-500" />
                   {clinicWord(count)} по России
