@@ -3,6 +3,10 @@ import { db } from "@/db";
 import { leads } from "@/db/schema";
 
 export async function POST(req: NextRequest) {
+  if (!db) {
+    return NextResponse.json({ error: "База данных не настроена" }, { status: 503 });
+  }
+
   try {
     const body = await req.json().catch(() => null);
     if (!body) return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
