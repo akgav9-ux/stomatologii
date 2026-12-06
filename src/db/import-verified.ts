@@ -76,7 +76,7 @@ async function main() {
       item.website ? `Официальный сайт: ${item.website}` : "",
       `Источник сведений: ${item.sourceUrl}`,
       "Телефон и адрес приведены по открытой карточке источника; актуальность рекомендуется перепроверить.",
-    ].filter(Boolean).join("\\n");
+    ].filter(Boolean).join("\n");
 
     await db.insert(clinics).values({
       cityId,
