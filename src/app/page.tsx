@@ -17,7 +17,7 @@ import {
   getStats,
   getTopClinics,
 } from "@/lib/data";
-import { formatNumber, formatPrice, plural } from "@/lib/format";
+import { formatNumber, plural } from "@/lib/format";
 import HeroSearch from "@/components/hero-search";
 import CityCarousel from "@/components/city-carousel";
 import ClinicCard from "@/components/clinic-card";
@@ -163,7 +163,7 @@ export default async function HomePage() {
           {implant && (
             <div className="relative col-span-2 row-span-1 overflow-hidden rounded-3xl bg-[#D9F2FB] p-6 sm:col-span-3 lg:col-span-2 lg:row-span-2">
               <span className="inline-block rounded-full bg-gradient-to-r from-aqua-500 to-aqua-600 px-3.5 py-1.5 text-[13px] font-extrabold text-white">
-                от {formatPrice(implant.priceFrom)}
+                Раздел каталога
               </span>
               <h3 className="mt-4 text-[22px] font-extrabold leading-tight text-ink">
                 Имплантация
@@ -171,7 +171,7 @@ export default async function HomePage() {
                 зубов
               </h3>
               <p className="mt-2 max-w-[180px] text-[13px] font-medium leading-snug text-ink-2">
-                Современные технологии и опытные врачи
+                Клиники и контактные данные по этому направлению
               </p>
               <Link
                 href="/uslugi/implantaciya"
