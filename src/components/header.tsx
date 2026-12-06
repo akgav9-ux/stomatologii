@@ -129,6 +129,7 @@ export default function Header({
               ))}
             </div>
             {services.length > 0 && (
+            <>
             <p className="mt-2 px-3 text-[11px] font-bold uppercase tracking-wider text-mist">Услуги</p>
             <div className="grid grid-cols-2 gap-1">
               {services.map((s) => (
@@ -137,7 +138,7 @@ export default function Header({
                 </Link>
               ))}
             </div>
-
+            </>
             )}
           </div>
         </div>
