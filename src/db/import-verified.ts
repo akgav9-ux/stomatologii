@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { and, eq } from "drizzle-orm";
 import { db } from "./index";
-import { cities, clinics, districts } from "./schema";
+import { cities, clinics, districts, regions } from "./schema";
 import { VERIFIED_CLINICS } from "../data/verified-clinics";
 
 const CITY_CATALOG = [
@@ -23,26 +23,27 @@ async function main() {
   if (!db) throw new Error("DATABASE_URL не задан. Импорт остановлен.");
 
   const cityIds = new Map<string, number>();
-  for (let i = 0; i < CITY_CATALOG.length; i++) {
-    const item = CITY_CATALOG[i];
-    const found = await db.select({ id: cities.id }).from(cities).where(eq(cities.slug, item.slug)).limit(1);
+  for (const item of CITY_CATALOG) {
+    const regionRows = await db.select({ id: regions.id }).from(regions)
+      .where(eq(regions.name, item.region)).limit(1);
+    const regionId = regionRows[0]?.id;
+    if (!regionId) throw new Error(`Не найден регион в таблице regions: ${item.region}`);
+
+    const found = await db.select({ id: cities.id }).from(cities)
+      .where(eq(cities.slug, item.slug)).limit(1);
     let cityId = found[0]?.id;
 
     if (!cityId) {
       const inserted = await db.insert(cities).values({
         name: item.name,
         slug: item.slug,
-        region: item.region,
-        isPopular: true,
-        sortOrder: i + 1,
+        regionId,
       }).returning({ id: cities.id });
       cityId = inserted[0].id;
     } else {
       await db.update(cities).set({
         name: item.name,
-        region: item.region,
-        isPopular: true,
-        sortOrder: i + 1,
+        regionId,
       }).where(eq(cities.id, cityId));
     }
 
@@ -73,7 +74,7 @@ async function main() {
       item.website ? `Официальный сайт: ${item.website}` : "",
       `Источник сведений: ${item.sourceUrl}`,
       "Телефон и адрес приведены по открытой карточке источника; перед визитом уточните актуальность.",
-    ].filter(Boolean).join("\n");
+    ].filter(Boolean).join("\\n");
 
     const values = {
       cityId,
