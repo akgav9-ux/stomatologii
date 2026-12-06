@@ -78,7 +78,7 @@ export default async function DistrictPage({
         <ClinicExplorer
           citySlug={city.slug}
           districts={districtsList}
-          services={servicesList.map((s) => ({ slug: s.slug, name: s.name, icon: s.icon }))}
+          services={[]}
           serviceNames={serviceNames}
           lockedDistrict={{ slug: district.slug, name: district.name }}
         />
