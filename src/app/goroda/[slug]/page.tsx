@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Building2, MapPin } from "lucide-react";
 import {
   getCityBySlug,
+  getCitiesWithCounts,
   getDistrictsWithCounts,
   getServiceNameMap,
   getServices,
@@ -39,13 +40,15 @@ export default async function CityPage({
   const city = await getCityBySlug(slug);
   if (!city) notFound();
 
-  const [districtsList, servicesList, serviceNames] = await Promise.all([
+  const [districtsList, servicesList, serviceNames, cityStats] = await Promise.all([
     getDistrictsWithCounts(city.id),
     getServices(),
     getServiceNameMap(),
+    getCitiesWithCounts(),
   ]);
 
-  const total = districtsList.reduce((s, d) => s + d.clinicsCount, 0);
+  const total = cityStats.find((item) => item.slug === city.slug)?.clinicsCount
+    ?? districtsList.reduce((s, d) => s + d.clinicsCount, 0);
   const initialService =
     sp.service && servicesList.some((s) => s.slug === sp.service) ? sp.service : null;
 
