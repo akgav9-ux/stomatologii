@@ -5,18 +5,18 @@ import { cities, clinics, districts } from "./schema";
 import { VERIFIED_CLINICS } from "../data/verified-clinics";
 
 const CITY_CATALOG = [
-  { name: "Москва", slug: "moskva", region: "Москва", popular: true },
-  { name: "Санкт-Петербург", slug: "sankt-peterburg", region: "Санкт-Петербург", popular: true },
-  { name: "Краснодар", slug: "krasnodar", region: "Краснодарский край", popular: true },
-  { name: "Екатеринбург", slug: "ekaterinburg", region: "Свердловская область", popular: true },
-  { name: "Казань", slug: "kazan", region: "Республика Татарстан", popular: true },
-  { name: "Новосибирск", slug: "novosibirsk", region: "Новосибирская область", popular: true },
-  { name: "Красноярск", slug: "krasnoyarsk", region: "Красноярский край", popular: true },
-  { name: "Ростов-на-Дону", slug: "rostov-na-donu", region: "Ростовская область", popular: true },
-  { name: "Нижний Новгород", slug: "nizhny-novgorod", region: "Нижегородская область", popular: true },
-  { name: "Пермь", slug: "perm", region: "Пермский край", popular: true },
-  { name: "Махачкала", slug: "mahachkala", region: "Республика Дагестан", popular: true },
-  { name: "Уфа", slug: "ufa", region: "Республика Башкортостан", popular: true },
+  { name: "Москва", slug: "moskva", region: "Москва" },
+  { name: "Санкт-Петербург", slug: "sankt-peterburg", region: "Санкт-Петербург" },
+  { name: "Краснодар", slug: "krasnodar", region: "Краснодарский край" },
+  { name: "Екатеринбург", slug: "ekaterinburg", region: "Свердловская область" },
+  { name: "Казань", slug: "kazan", region: "Республика Татарстан" },
+  { name: "Новосибирск", slug: "novosibirsk", region: "Новосибирская область" },
+  { name: "Красноярск", slug: "krasnoyarsk", region: "Красноярский край" },
+  { name: "Ростов-на-Дону", slug: "rostov-na-donu", region: "Ростовская область" },
+  { name: "Нижний Новгород", slug: "nizhny-novgorod", region: "Нижегородская область" },
+  { name: "Пермь", slug: "perm", region: "Пермский край" },
+  { name: "Махачкала", slug: "mahachkala", region: "Республика Дагестан" },
+  { name: "Уфа", slug: "ufa", region: "Республика Башкортостан" },
 ] as const;
 
 async function main() {
@@ -26,8 +26,9 @@ async function main() {
   for (let i = 0; i < CITY_CATALOG.length; i++) {
     const item = CITY_CATALOG[i];
     const found = await db.select({ id: cities.id }).from(cities).where(eq(cities.slug, item.slug)).limit(1);
-    let id = found[0]?.id;
-    if (!id) {
+    let cityId = found[0]?.id;
+
+    if (!cityId) {
       const inserted = await db.insert(cities).values({
         name: item.name,
         slug: item.slug,
@@ -35,26 +36,27 @@ async function main() {
         isPopular: true,
         sortOrder: i + 1,
       }).returning({ id: cities.id });
-      id = inserted[0].id;
+      cityId = inserted[0].id;
     } else {
       await db.update(cities).set({
         name: item.name,
         region: item.region,
-        isPopular: item.popular,
+        isPopular: true,
         sortOrder: i + 1,
-      }).where(eq(cities.id, id));
+      }).where(eq(cities.id, cityId));
     }
-    cityIds.set(item.slug, id);
+
+    cityIds.set(item.slug, cityId);
   }
 
   let insertedCount = 0;
-  let skippedCount = 0;
+  let updatedCount = 0;
 
   for (const item of VERIFIED_CLINICS) {
     const cityId = cityIds.get(item.citySlug);
-    if (!cityId) throw new Error(`Город не найден в каталоге импорта: ${item.citySlug}`);
+    if (!cityId) throw new Error(`Не найден город: ${item.citySlug}`);
 
-    let districtRows = await db.select({ id: districts.id }).from(districts)
+    const districtRows = await db.select({ id: districts.id }).from(districts)
       .where(and(eq(districts.cityId, cityId), eq(districts.slug, item.districtSlug))).limit(1);
     let districtId = districtRows[0]?.id;
 
@@ -67,25 +69,13 @@ async function main() {
       districtId = insertedDistrict[0].id;
     }
 
-    const existing = await db.select({ id: clinics.id }).from(clinics)
-      .where(and(
-        eq(clinics.cityId, cityId),
-        eq(clinics.name, item.name),
-        eq(clinics.address, item.address),
-      )).limit(1);
-
-    if (existing.length) {
-      skippedCount++;
-      continue;
-    }
-
     const details = [
       item.website ? `Официальный сайт: ${item.website}` : "",
       `Источник сведений: ${item.sourceUrl}`,
-      "Телефон и адрес приведены по открытой карточке источника; актуальность рекомендуется перепроверить.",
+      "Телефон и адрес приведены по открытой карточке источника; перед визитом уточните актуальность.",
     ].filter(Boolean).join("\n");
 
-    await db.insert(clinics).values({
+    const values = {
       cityId,
       districtId,
       name: item.name,
@@ -96,13 +86,27 @@ async function main() {
       priceFrom: 0,
       hours: "Уточняйте у клиники",
       is24: false,
-      services: [],
+      services: [] as string[],
       description: details,
-    });
-    insertedCount++;
+    };
+
+    const existing = await db.select({ id: clinics.id }).from(clinics)
+      .where(and(
+        eq(clinics.cityId, cityId),
+        eq(clinics.name, item.name),
+        eq(clinics.address, item.address),
+      )).limit(1);
+
+    if (existing[0]) {
+      await db.update(clinics).set(values).where(eq(clinics.id, existing[0].id));
+      updatedCount++;
+    } else {
+      await db.insert(clinics).values(values);
+      insertedCount++;
+    }
   }
 
-  console.log(`Импорт завершён. Добавлено: ${insertedCount}; уже существовало: ${skippedCount}; городов в каталоге: ${CITY_CATALOG.length}.`);
+  console.log(`Импорт завершён. Добавлено: ${insertedCount}; обновлено: ${updatedCount}; всего записей источника: ${VERIFIED_CLINICS.length}; городов: ${CITY_CATALOG.length}.`);
   await db.$client.end();
 }
 
