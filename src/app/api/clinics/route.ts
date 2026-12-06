@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, arrayContains, asc, count, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "@/db";
+import { searchStaticClinics } from "@/lib/data";
 import { cities, clinics, districts } from "@/db/schema";
 
 export async function GET(req: NextRequest) {
-  if (!db) {
-    return NextResponse.json({ error: "База данных не настроена" }, { status: 503 });
-  }
-
   const p = req.nextUrl.searchParams;
   const city = p.get("city");
   const district = p.get("district");
@@ -16,6 +13,10 @@ export async function GET(req: NextRequest) {
   const sort = p.get("sort") ?? "rating";
   const limit = Math.min(Math.max(parseInt(p.get("limit") ?? "10", 10) || 10, 1), 50);
   const offset = Math.max(parseInt(p.get("offset") ?? "0", 10) || 0, 0);
+
+  if (!db) {
+    return NextResponse.json(searchStaticClinics({ city, district, service, q, sort, limit, offset }));
+  }
 
   const conds = [ilike(clinics.description, "%Источник сведений:%")];
   if (city) conds.push(eq(cities.slug, city));
