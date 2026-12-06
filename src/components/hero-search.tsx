@@ -39,6 +39,7 @@ export default function HeroSearch({
   cities: CityOption[];
   popular: { name: string; slug: string }[];
   services: ServiceOption[];
+  districts: DistrictOption[];
 }) {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -46,11 +47,13 @@ export default function HeroSearch({
   const regions = Array.from(new Set(cities.map((c) => c.region).filter(Boolean))).sort((a, b) => a.localeCompare(b, "ru"));
   const [region, setRegion] = useState<string | null>(null);
   const [city, setCity] = useState<CityOption | null>(null);
-  const [service, setService] = useState<ServiceOption | null>(null);\n  const [district, setDistrict] = useState<DistrictOption | null>(null);\n  const filteredDistricts = districts.filter((d) => d.citySlug === city?.slug);
+  const [service, setService] = useState<ServiceOption | null>(null);
+  const [district, setDistrict] = useState<DistrictOption | null>(null);\n  const filteredDistricts = districts.filter((d) => d.citySlug === city?.slug);
   const filteredCities = cities.filter((c) => !region || c.region === region);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!city) { router.push("/goroda"); return; }
+    if (district) { router.push(`/goroda/${city.slug}/${district.slug}`); return; }
     const params = new URLSearchParams();
     if (service) params.set("service", service.slug);
     router.push(`/goroda/${city.slug}${params.size ? `?${params.toString()}` : ""}`);
