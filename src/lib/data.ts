@@ -238,7 +238,7 @@ export const getStats = cache(async () => {
     sql`select count(*)::int as total,
                round(avg(rating::numeric), 1)::float as avg_rating,
                coalesce(sum(reviews_count), 0)::int as reviews
-        from clinics`
+        from clinics where description ilike '%Источник сведений:%'`
   );
 
   const row = (result.rows?.[0] ?? {}) as {
