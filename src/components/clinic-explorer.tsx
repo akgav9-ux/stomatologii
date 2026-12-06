@@ -31,7 +31,7 @@ export default function ClinicExplorer({
 }) {
   const [district, setDistrict] = useState<string | null>(lockedDistrict?.slug ?? null);
   const [service, setService] = useState<string | null>(lockedService?.slug ?? initialService ?? null);
-  const [sort, setSort] = useState("rating");
+  const [sort, setSort] = useState("name");
   const [q, setQ] = useState("");
   const [debouncedQ, setDebouncedQ] = useState("");
   const [items, setItems] = useState<ClinicCardData[]>([]);
@@ -214,9 +214,8 @@ export default function ClinicExplorer({
             onChange={(e) => setSort(e.target.value)}
             className="cursor-pointer rounded-2xl bg-frost px-4 py-2.5 text-[13.5px] font-bold text-ink-2 outline-none focus:ring-2 focus:ring-aqua-300"
           >
-            <option value="rating">Сначала с высоким рейтингом</option>
-            <option value="reviews">Сначала обсуждаемые</option>
-            <option value="price">Сначала недорогие</option>
+            <option value="name">По названию</option>
+            <option value="address">По адресу</option>
           </select>
           <p className="hidden px-2 text-[13px] font-semibold text-mist md:block">
             {loading ? "Ищем…" : `Найдено: ${clinicWord(total)}`}
@@ -235,7 +234,7 @@ export default function ClinicExplorer({
               </span>
               <p className="mt-4 text-[17px] font-extrabold text-ink">Ничего не найдено</p>
               <p className="mt-1.5 max-w-sm text-[13.5px] font-medium text-mist">
-                Попробуйте выбрать другой район или сбросить фильтры — в каталоге точно есть подходящая клиника
+                В выбранной части каталога пока нет опубликованных карточек. Попробуйте выбрать другой район или сбросить фильтры.
               </p>
               <button
                 onClick={() => {
