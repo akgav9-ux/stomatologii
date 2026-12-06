@@ -1,6 +1,6 @@
 
 import { cache } from "react";
-import { and, asc, count, desc, eq, ilike, inArray, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { cities, clinics, districts, reviews, services } from "@/db/schema";
 
@@ -157,6 +157,7 @@ export const getCitiesWithCounts = cache(
       })
       .from(districts)
       .innerJoin(clinics, and(eq(clinics.districtId, districts.id), ilike(clinics.description, "%Источник сведений:%")))
+      .where(ne(districts.slug, "raion-ne-ukazan"))
       .groupBy(districts.cityId);
 
     const dMap = new Map(
@@ -208,7 +209,7 @@ export const getDistrictsWithCounts = cache(
       })
       .from(districts)
       .leftJoin(clinics, and(eq(clinics.districtId, districts.id), ilike(clinics.description, "%Источник сведений:%")))
-      .where(eq(districts.cityId, cityId))
+      .where(and(eq(districts.cityId, cityId), ne(districts.slug, "raion-ne-ukazan")))
       .groupBy(districts.id)
       .orderBy(desc(count(clinics.id)), asc(districts.name));
   }
