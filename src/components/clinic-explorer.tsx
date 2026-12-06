@@ -142,6 +142,7 @@ export default function ClinicExplorer({
         </div>
       )}
 
+      {services.length > 0 && (
       <div className="rounded-3xl border border-line bg-white p-3">
         <p className="px-2 pb-2 pt-1 text-[11px] font-bold uppercase tracking-widest text-mist">Услуга</p>
         {lockedService ? (
@@ -180,6 +181,7 @@ export default function ClinicExplorer({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 
