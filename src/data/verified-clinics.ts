@@ -334,4 +334,12 @@ export const VERIFIED_CLINICS: VerifiedClinicImport[] = [
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Хорошёвский",districtSlug:"khoroshyovsky",name:"Менделеев на Полежаевской",address:"Хорошёвское шоссе, 17",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Гагаринский",districtSlug:"gagarinsky",name:"Менделеев на Ленинском проспекте",address:"ул. Вавилова, 17",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Менделеев на Аминьевской",address:"ул. Янковского, 1, корп. 3",phone:"+7 (495) 545-45-48",website:"https://me-dent.ru",sourceUrl:"https://me-dent.ru/adresa-klinik"},
+
+  // Новосибирск — дополнительные стоматологические кабинеты и клиники
+  {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"РЕАдент",address:"ул. Блюхера, 20",phone:"+7 (383) 346-82-12",website:"https://azali.ru",sourceUrl:"https://medorginfo.ru/clinic/novosibk"},
+  {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"32",address:"ул. Гоголя, 15",phone:"+7 (383) 217-45-32",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
+  {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Art Family",address:"мкр. Зелёный Бор, 1",phone:"+7 (383) 269-95-27",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
+  {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"А-классик медицина",address:"ул. Мичурина, 37",phone:"+7 (383) 291-76-58",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
+  {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"АРТА",address:"ул. Иванова, 4, офис 401",phone:"+7 (383) 332-78-52",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
+  {city:"Новосибирск",citySlug:"novosibirsk",region:"Новосибирская область",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Аванта, стоматологический кабинет",address:"ул. Римского-Корсакова, 4",phone:"+7 (383) 263-31-28",sourceUrl:"https://sgk-nsk.ru/catid3440.php"},
 ];
