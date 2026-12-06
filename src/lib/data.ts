@@ -304,7 +304,7 @@ export const getClinicById = cache(async (id: number) => {
     .from(clinics)
     .innerJoin(cities, eq(clinics.cityId, cities.id))
     .innerJoin(districts, eq(clinics.districtId, districts.id))
-    .where(eq(clinics.id, id))
+    .where(and(eq(clinics.id, id), ilike(clinics.description, "%Источник сведений:%")))
     .limit(1);
 
   const r = rows[0];
