@@ -36,6 +36,13 @@ async function main() {
         sortOrder: i + 1,
       }).returning({ id: cities.id });
       id = inserted[0].id;
+    } else {
+      await db.update(cities).set({
+        name: item.name,
+        region: item.region,
+        isPopular: item.popular,
+        sortOrder: i + 1,
+      }).where(eq(cities.id, id));
     }
     cityIds.set(item.slug, id);
   }
