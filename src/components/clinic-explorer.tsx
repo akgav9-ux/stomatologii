@@ -64,7 +64,7 @@ export default function ClinicExplorer({
     let cancelled = false;
     setLoading(true);
     fetch(buildUrl(0))
-      .then((r) => r.json())
+      .then((r) => { if (!r.ok) throw new Error("Не удалось загрузить клиники"); return r.json(); })
       .then((data) => {
         if (cancelled) return;
         setItems(data.items);
@@ -80,8 +80,12 @@ export default function ClinicExplorer({
   const loadMore = async () => {
     setLoadingMore(true);
     try {
-      const data = await fetch(buildUrl(items.length)).then((r) => r.json());
+      const response = await fetch(buildUrl(items.length));
+      if (!response.ok) throw new Error("Не удалось загрузить следующую страницу");
+      const data = await response.json();
       setItems((prev) => [...prev, ...data.items]);
+    } catch {
+      // Keep the already loaded clinic cards visible if pagination fails.
     } finally {
       setLoadingMore(false);
     }
