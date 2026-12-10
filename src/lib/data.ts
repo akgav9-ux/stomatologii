@@ -108,11 +108,48 @@ const STATIC_CITY_DEFS = [
   { id: 12, name: "Уфа", slug: "ufa", region: "Республика Башкортостан" },
 ] as const;
 
-const staticCityBySlug = new Map<string, (typeof STATIC_CITY_DEFS)[number]>(STATIC_CITY_DEFS.map((city) => [city.slug, city]));
+
+const EXTRA_CITY_DEFS = [
+  ["Астрахань","astrakhan","Астраханская область"],["Барнаул","barnaul","Алтайский край"],["Белгород","belgorod","Белгородская область"],["Владивосток","vladivostok","Приморский край"],["Владикавказ","vladikavkaz","Республика Северная Осетия — Алания"],["Владимир","vladimir","Владимирская область"],["Волгоград","volgograd","Волгоградская область"],["Воронеж","voronezh","Воронежская область"],["Донецк","donetsk","Донецкая Народная Республика"],["Запорожье","zaporozhye","Запорожская область"],["Ижевск","izhevsk","Удмуртская Республика"],["Иркутск","irkutsk","Иркутская область"],["Калининград","kaliningrad","Калининградская область"],["Кемерово","kemerovo","Кемеровская область — Кузбасс"],["Киров","kirov","Кировская область"],["Красноярск","krasnoyarsk","Красноярский край"],["Курск","kursk","Курская область"],["Липецк","lipetsk","Липецкая область"],["Москва","moskva","Москва"],["Новокузнецк","novokuznetsk","Кемеровская область — Кузбасс"],["Омск","omsk","Омская область"],["Оренбург","orenburg","Оренбургская область"],["Пенза","penza","Пензенская область"],["Ростов-на-Дону","rostov-na-donu","Ростовская область"],["Рязань","ryazan","Рязанская область"],["Санкт-Петербург","sankt-peterburg","Санкт-Петербург"],["Саратов","saratov","Саратовская область"],["Севастополь","sevastopol","Севастополь"],["Симферополь","simferopol","Республика Крым"],["Сочи","sochi","Краснодарский край"],["Ставрополь","stavropol","Ставропольский край"],["Сургут","surgut","Ханты-Мансийский автономный округ — Югра"],["Тверь","tver","Тверская область"],["Тольятти","tolyatti","Самарская область"],["Томск","tomsk","Томская область"],["Тюмень","tyumen","Тюменская область"],["Ульяновск","ulyanovsk","Ульяновская область"],["Хабаровск","khabarovsk","Хабаровский край"],["Чебоксары","cheboksary","Чувашская Республика"],["Челябинск","chelyabinsk","Челябинская область"],["Ярославль","yaroslavl","Ярославская область"],
+] as const;
+
+const CATALOG_SERVICE_DEFS = [
+  ["Брекеты","brekety","align","Исправление прикуса с помощью брекет-систем."],
+  ["Виниры","viniry","smile","Эстетическая коррекция формы и цвета зубов."],
+  ["Гигиена полости рта","gigiena-polosti-rta","sparkles","Профессиональный уход и профилактика заболеваний полости рта."],
+  ["Детская стоматология","detskaya-stomatologiya","baby","Стоматологическая помощь детям."],
+  ["Имплантация зубов","implantatsiya-zubov","plus","Восстановление зубов с помощью имплантов."],
+  ["Коронки","koronki","crown","Восстановление формы и функции повреждённых зубов."],
+  ["Лечение кариеса","lechenie-kariesa","tooth","Диагностика и лечение кариеса."],
+  ["Ортодонтия","ortodontiya","align","Исправление положения зубов и прикуса."],
+  ["Отбеливание зубов","otbelivanie-zubov","sparkles","Процедуры осветления эмали зубов."],
+  ["Пародонтология","parodontologiya","heart-pulse","Лечение заболеваний дёсен и тканей пародонта."],
+  ["Протезирование зубов","protezirovanie-zubov","tooth","Восстановление утраченных и разрушенных зубов."],
+  ["Профессиональная чистка","professionalnaya-chistka","sparkles","Удаление зубных отложений и профессиональная чистка."],
+  ["Рентгенография","rentgenografiya","scan","Рентгенологическая диагностика в стоматологии."],
+  ["Стоматологическая клиника","stomatologicheskaya-klinika","building-2","Стоматологические клиники и общая стоматологическая помощь."],
+  ["Удаление зубов","udalenie-zubov","activity","Хирургическое удаление зубов."],
+  ["Хирургическая стоматология","khirurgicheskaya-stomatologiya","scissors","Хирургические стоматологические процедуры."],
+  ["Эндодонтия","endodontiya","activity","Лечение корневых каналов зубов."],
+  ["Эстетическая стоматология","esteticheskaya-stomatologiya","smile","Эстетические процедуры для здоровья и внешнего вида улыбки."],
+] as const;
+
+const ALL_CITY_DEFS = [
+  ...STATIC_CITY_DEFS,
+  ...EXTRA_CITY_DEFS.map(([name, slug, region], index) => ({
+    id: 1000 + index, name, slug, region,
+  })),
+].filter((city, index, all) => all.findIndex((item) => item.slug === city.slug) === index);
+
+const CATALOG_SERVICES = CATALOG_SERVICE_DEFS.map(([name, slug, icon, description], index) => ({
+  id: -100 - index, name, slug, icon, priceFrom: 0, description,
+}));
+
+const staticCityBySlug = new Map<string, (typeof ALL_CITY_DEFS)[number]>(ALL_CITY_DEFS.map((city) => [city.slug, city]));
 const staticDistrictByKey = new Map<string, { id: number; cityId: number; name: string; slug: string }>();
 let nextDistrictId = 1;
 
-for (const city of STATIC_CITY_DEFS) {
+for (const city of ALL_CITY_DEFS) {
   for (const district of CITY_DISTRICTS[city.slug] ?? []) {
     const key = `${city.slug}:${district.slug}`;
     if (!staticDistrictByKey.has(key)) {
@@ -241,7 +278,7 @@ export const getCitiesWithCounts = cache(
       for (const clinic of staticClinics) {
         clinicCounts.set(clinic.cityId, (clinicCounts.get(clinic.cityId) ?? 0) + 1);
       }
-      return STATIC_CITY_DEFS.map((city) => ({
+      return ALL_CITY_DEFS.map((city) => ({
         ...city,
         image: null,
         isPopular: true,
