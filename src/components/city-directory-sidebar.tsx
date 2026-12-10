@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CityWithCount, ServiceWithCount } from "@/lib/data";
+type CurrentCity = { name: string; slug: string; region: string; clinicsCount: number };
 
 export default function CityDirectorySidebar({
   city,
@@ -8,7 +9,7 @@ export default function CityDirectorySidebar({
   allCities,
   services,
 }: {
-  city: CityWithCount | { name: string; slug: string };
+  city: CurrentCity;
   regionCities: CityWithCount[];
   allCities: CityWithCount[];
   services: ServiceWithCount[];
@@ -22,12 +23,12 @@ export default function CityDirectorySidebar({
   return (
     <aside className="space-y-4">
       <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
-        <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">{city && "region" in city ? city.region : "Города региона"}</h2>
+        <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">{city.region}</h2>
         <ul className="mt-2 divide-y divide-line">
           <li>
             <Link href={`/goroda/${city.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs font-bold text-aqua-800">
               <span className="min-w-0 truncate">{city.name}</span>
-              <span className="shrink-0 text-mist">{("clinicsCount" in city ? city.clinicsCount : 0).toLocaleString("ru-RU")}</span>
+              <span className="shrink-0 text-mist">{city.clinicsCount.toLocaleString("ru-RU")}</span>
             </Link>
           </li>
           {otherCities.map((item) => (
