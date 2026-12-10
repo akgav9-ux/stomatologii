@@ -93,9 +93,7 @@ export default async function ServicePage({
                   className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-ink-2 shadow-chip transition hover:border-aqua-400 hover:text-aqua-700"
                 >
                   в {cityLoc(c.slug, c.name)}
-                  <span className="rounded-full bg-frost px-1.5 text-[11px] font-bold text-mist">
-                    {c.clinicsCount}
-                  </span>
+
                 </Link>
               ))}
             </div>
