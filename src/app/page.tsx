@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, Gem, LayoutGrid, MapPin, Search } from "lucide-react";
+import { ArrowRight, MapPin, Search } from "lucide-react";
 import {
   getCitiesWithCounts,
   getDistrictsForSearch,
   getServicesWithCounts,
   getStats,
 } from "@/lib/data";
-import { formatNumber, plural } from "@/lib/format";
+import { formatNumber } from "@/lib/format";
 import HeroSearch from "@/components/hero-search";
-import { ServiceIcon } from "@/components/icons";
+import RegionCityGroup from "@/components/region-city-group";
+import HomeServiceCategories from "@/components/home-service-categories";
 
 export default async function HomePage() {
   const [cities, servicesList, stats, districts] = await Promise.all([
@@ -74,49 +75,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {visibleServices.length > 0 && (
-        <section id="uslugi" className="mx-auto mt-12 max-w-7xl scroll-mt-24 px-4 sm:mt-16 sm:px-6">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <h2 className="flex items-center gap-3 text-[22px] font-extrabold tracking-tight text-ink sm:text-[26px]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white shadow-lift">
-                <Gem className="h-5 w-5" />
-              </span>
-              Категории услуг
-            </h2>
-            <Link href="/uslugi" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-aqua-700 transition hover:border-aqua-300">
-              Все услуги <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {visibleServices.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/uslugi/${s.slug}`}
-                className="card-hover flex min-h-[112px] items-center gap-3 rounded-2xl border border-line bg-white p-4"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-aqua-50 text-aqua-600">
-                  <ServiceIcon icon={s.icon} className="h-5 w-5" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[13px] font-bold leading-snug text-ink sm:text-sm">{s.name}</span>
-                  <span className="mt-1 block text-xs font-medium text-mist">{formatNumber(s.clinicsCount)} клиник</span>
-                </span>
-              </Link>
-            ))}
-            <Link
-              href="/uslugi"
-              className="card-hover flex min-h-[112px] items-center justify-center gap-3 rounded-2xl border border-dashed border-aqua-300 bg-aqua-50/50 p-4 text-aqua-700"
-            >
-              <LayoutGrid className="h-5 w-5" />
-              <span className="text-sm font-extrabold">Все услуги</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
-      )}
-
-      <section id="regions" className="mx-auto mt-14 max-w-7xl px-4 sm:mt-16 sm:px-6">
+      <section id="regions" className="mx-auto mt-10 max-w-7xl px-4 sm:mt-16 sm:px-6">
         <div className="mb-6 flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white shadow-lift">
             <MapPin className="h-5 w-5" />
@@ -131,27 +90,12 @@ export default async function HomePage() {
           <>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {regionGroups.map(([region, regionCities]) => (
-                <details key={region} className="group rounded-2xl border border-line bg-white p-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-ink marker:hidden">
-                    <span>{region}</span>
-                    <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-mist">
-                      {regionCities.length} {plural(regionCities.length, ["город", "города", "городов"])}
-                      <span className="text-aqua-600 transition group-open:rotate-180">⌄</span>
-                    </span>
-                  </summary>
-                  <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
-                    {regionCities.slice().sort((a, b) => a.name.localeCompare(b.name, "ru")).map((city) => (
-                      <Link key={city.slug} href={`/goroda/${city.slug}`} className="rounded-full bg-frost px-3 py-1.5 text-xs font-semibold text-ink-2 transition hover:bg-aqua-50 hover:text-aqua-700">
-                        {city.name}
-                      </Link>
-                    ))}
-                  </div>
-                </details>
+                <RegionCityGroup key={region} region={region} cities={regionCities.map((city) => ({ name: city.name, slug: city.slug, clinicsCount: city.clinicsCount }))} />
               ))}
             </div>
             <div className="mt-6 text-center">
               <Link href="/goroda" className="inline-flex items-center gap-2 rounded-full bg-aqua-600 px-7 py-3 text-sm font-extrabold text-white shadow-lift transition hover:bg-aqua-700">
-                Все города России <ArrowRight className="h-4 w-4" />
+                Все города <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </>
@@ -161,6 +105,8 @@ export default async function HomePage() {
           </p>
         )}
       </section>
+
+      {visibleServices.length > 0 && <HomeServiceCategories services={visibleServices.map((s) => ({ name: s.name, slug: s.slug, icon: s.icon, clinicsCount: s.clinicsCount }))} />}
 
       <section className="mx-auto mt-12 max-w-7xl px-4 sm:mt-16 sm:px-6">
         <div className="grid gap-3 rounded-3xl border border-line bg-white p-5 sm:grid-cols-2 sm:p-7">
