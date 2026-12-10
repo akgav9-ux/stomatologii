@@ -89,7 +89,7 @@ export default async function CitiesPage({ searchParams }: CitiesPageProps) {
               {popularServices.map((service) => (
                 <Link key={service.slug} href={`/uslugi/${service.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs transition hover:text-aqua-700">
                   <span className="truncate">{service.name}</span>
-                  <span className="shrink-0 text-[11px] tabular-nums text-mist">{formatNumber(service.clinicsCount)}</span>
+                  <span className="shrink-0 text-[11px] tabular-nums text-mist">{service.clinicsCount > 0 ? formatNumber(service.clinicsCount) : "нет данных"}</span>
                 </Link>
               ))}
             </div>
