@@ -314,12 +314,13 @@ export const getCitiesWithCounts = cache(
     );
 
     const popularSlugs = new Set(["moskva", "sankt-peterburg", "krasnodar", "ekaterinburg", "kazan", "novosibirsk", "krasnoyarsk", "rostov-na-donu", "nizhny-novgorod", "perm", "mahachkala", "ufa"]);
-    return cityRows.map((r) => ({
-      ...r,
-      image: null,
-      isPopular: popularSlugs.has(r.slug),
-      districtsCount: dMap.get(r.id) ?? 0,
-    }));
+    const dbMap = new Map(cityRows.map((r) => [r.slug, r]));
+    return ALL_CITY_DEFS.map((city) => {
+      const row = dbMap.get(city.slug);
+      return row
+        ? { ...row, image: null, isPopular: popularSlugs.has(city.slug), districtsCount: dMap.get(row.id) ?? 0 }
+        : { ...city, image: null, isPopular: false, clinicsCount: 0, districtsCount: 0 };
+    }).sort((a, b) => b.clinicsCount - a.clinicsCount || a.name.localeCompare(b.name, "ru"));
   }
 );
 
