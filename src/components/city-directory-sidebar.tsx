@@ -33,7 +33,7 @@ export default function CityDirectorySidebar({
           </li>
           {districts.map((district) => (
             <li key={district.slug}>
-              <Link href={`/goroda/${city.slug}/${district.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs text-ink-2 transition hover:text-aqua-700">
+              <Link href={`/goroda/${city.slug}/${district.slug}`} className="flex items-center justify-between gap-2 py-2 text-sm text-ink-2 transition hover:text-aqua-700">
                 <span className="min-w-0 truncate">{district.name}</span>
                 <span className="shrink-0 text-mist">{district.clinicsCount.toLocaleString("ru-RU")}</span>
               </Link>
@@ -47,14 +47,14 @@ export default function CityDirectorySidebar({
         <ul className="mt-2 divide-y divide-line">
           {topCities.map((item) => (
             <li key={item.slug}>
-              <Link href={`/goroda/${item.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs text-ink-2 transition hover:text-aqua-700">
+              <Link href={`/goroda/${item.slug}`} className="flex items-center justify-between gap-2 py-2 text-sm text-ink-2 transition hover:text-aqua-700">
                 <span className="min-w-0 truncate">{item.name}</span>
                 <span className="shrink-0 text-mist">{item.clinicsCount.toLocaleString("ru-RU")}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/goroda" className="mt-3 flex items-center justify-center gap-1 text-xs font-semibold text-aqua-700 hover:text-aqua-900">Все города <ArrowRight className="h-3 w-3" /></Link>
+        <Link href="/goroda" className="mt-3 flex items-center justify-center gap-1 text-sm font-semibold text-aqua-700 hover:text-aqua-900">Все города <ArrowRight className="h-3 w-3" /></Link>
       </section>
 
       <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
@@ -63,7 +63,7 @@ export default function CityDirectorySidebar({
           <ul className="mt-2 divide-y divide-line">
             {services.slice(0, 8).map((service) => (
               <li key={service.slug}>
-                <Link href={`/goroda/${city.slug}?service=${service.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs text-ink-2 transition hover:text-aqua-700">
+                <Link href={`/goroda/${city.slug}?service=${service.slug}`} className="flex items-center justify-between gap-2 py-2 text-sm text-ink-2 transition hover:text-aqua-700">
                   <span className="min-w-0 truncate">{service.name}</span>
                   <span className="shrink-0 text-mist">{service.clinicsCount}</span>
                 </Link>
