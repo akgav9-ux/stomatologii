@@ -9,6 +9,7 @@ import { ServiceIcon } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Все услуги — Стоматологии России",
   description: "Основные направления стоматологической помощи. Смотрите клиники и контактные данные в каталоге.",
+  alternates: { canonical: "/uslugi" },
 };
 
 export default async function ServicesPage() {
