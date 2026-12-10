@@ -269,6 +269,19 @@ export const getServicesWithCounts = cache(
   }
 );
 
+export const getServicesWithCountsForCity = cache(async (cityId: number): Promise<ServiceWithCount[]> => {
+  const list = await getServices();
+  const rows = db
+    ? await db.select({ s: clinics.services }).from(clinics)
+        .where(and(eq(clinics.cityId, cityId), ilike(clinics.description, "%Источник сведений:%")))
+    : staticClinics.filter((clinic) => clinic.cityId === cityId).map((clinic) => ({ s: clinic.services }));
+  const counts = new Map<string, number>();
+  for (const row of rows) for (const slug of row.s) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  return list.map((service) => ({ ...service, clinicsCount: counts.get(service.slug) ?? 0 }))
+    .filter((service) => service.clinicsCount > 0)
+    .sort((a, b) => b.clinicsCount - a.clinicsCount || a.name.localeCompare(b.name, "ru"));
+});
+
 // Города
 export const getCitiesWithCounts = cache(
   async (): Promise<CityWithCount[]> => {
