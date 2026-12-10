@@ -8,7 +8,7 @@ import {
 } from "@/lib/data";
 import { formatNumber } from "@/lib/format";
 import HeroSearch from "@/components/hero-search";
-import RegionCityGroup from "@/components/region-city-group";
+import HomeRegionDirectory from "@/components/home-region-directory";
 import HomeServiceCategories from "@/components/home-service-categories";
 
 export default async function HomePage() {
@@ -88,16 +88,7 @@ export default async function HomePage() {
 
         {regionGroups.length > 0 ? (
           <>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {regionGroups.map(([region, regionCities]) => (
-                <RegionCityGroup key={region} region={region} cities={regionCities.map((city) => ({ name: city.name, slug: city.slug, clinicsCount: city.clinicsCount }))} />
-              ))}
-            </div>
-            <div className="mt-6 text-center">
-              <Link href="/goroda" className="inline-flex items-center gap-2 rounded-full bg-aqua-600 px-7 py-3 text-sm font-extrabold text-white shadow-lift transition hover:bg-aqua-700">
-                Все города <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            <HomeRegionDirectory regions={regionGroups.map(([name, regionCities]) => ({ name, cities: regionCities.map((city) => ({ name: city.name, slug: city.slug, clinicsCount: city.clinicsCount })) }))} />
           </>
         ) : (
           <p className="rounded-2xl border border-line bg-white p-5 text-sm text-mist">
