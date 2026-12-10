@@ -23,10 +23,10 @@ export default function CityDirectorySidebar({
   return (
     <aside className="space-y-4">
       <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
-        <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">{city.name}</h2>
+        <h2 className="border-b-2 border-aqua-500 pb-2 text-base font-extrabold text-ink">{city.name}</h2>
         <ul className="mt-2 divide-y divide-line">
           <li>
-            <Link href={`/goroda/${city.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs font-bold text-aqua-800">
+            <Link href={`/goroda/${city.slug}`} className="flex items-center justify-between gap-2 py-2 text-sm font-bold text-aqua-800">
               <span className="min-w-0 truncate">Все районы</span>
               <span className="shrink-0 text-mist">{districtsTotal.toLocaleString("ru-RU")}</span>
             </Link>
@@ -71,7 +71,7 @@ export default function CityDirectorySidebar({
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-xs leading-5 text-mist">Услуги появятся здесь, когда клиники города будут размечены по направлениям.</p>
+          <p className="mt-3 text-sm leading-6 text-mist">Услуги появятся здесь, когда клиники города будут размечены по направлениям.</p>
         )}
       </section>
     </aside>
