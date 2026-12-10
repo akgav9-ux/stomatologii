@@ -6,7 +6,6 @@ import {
   getDistrictBySlug,
   getDistrictsWithCounts,
   getServiceNameMap,
-  getServices,
 } from "@/lib/data";
 import { clinicWord } from "@/lib/format";
 import Breadcrumbs from "@/components/breadcrumbs";
@@ -41,9 +40,8 @@ export default async function DistrictPage({
   const district = await getDistrictBySlug(city.id, districtSlug);
   if (!district) notFound();
 
-  const [districtsList, servicesList, serviceNames] = await Promise.all([
+  const [districtsList, serviceNames] = await Promise.all([
     getDistrictsWithCounts(city.id),
-    getServices(),
     getServiceNameMap(),
   ]);
   const districtCount = districtsList.find((d) => d.slug === districtSlug)?.clinicsCount ?? 0;
