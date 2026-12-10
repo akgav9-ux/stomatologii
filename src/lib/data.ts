@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { and, asc, count, desc, eq, ilike, isNotNull, ne, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, isNotNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { VERIFIED_CLINICS } from "@/data/verified-clinics";
 import { CITY_DISTRICTS } from "@/data/city-districts";
