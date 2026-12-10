@@ -25,7 +25,7 @@ export async function generateMetadata({
   const city = await getCityBySlug(slug);
   if (!city) return {};
   return {
-    title: `Все стоматологии в ${cityLoc(city.slug, city.name)}: адреса, телефоны и отзывы`,
+    title: `Все стоматологии в ${cityLoc(city.slug, city.name)}: адреса, телефоны и услуги`,
     description: `Каталог стоматологических клиник ${city.name}: адреса, телефоны, районы, услуги и карта,`
   };
 }
@@ -67,7 +67,7 @@ export default async function CityPage({
             { label: city.name },
           ]} />
           <h1 className="mt-5 max-w-4xl text-[28px] font-extrabold tracking-tight text-ink sm:text-[38px]">
-            Все стоматологии в {cityLoc(city.slug, city.name)}: адреса, отзывы, фото и цены
+            Все стоматологии в {cityLoc(city.slug, city.name)}: адреса, телефоны и услуги
           </h1>
           <p className="mt-3 max-w-3xl text-[15px] leading-7 text-ink-2">
             Каталог стоматологических клиник города {city.name}. Сравнивайте адреса, контакты и доступные направления лечения.
@@ -113,7 +113,7 @@ export default async function CityPage({
                 <div><h2 className="font-extrabold text-ink">Карта стоматологий</h2><p className="text-xs text-mist">Поиск стоматологий в Яндекс Картах</p></div>
                 <a href={`https://yandex.ru/maps/?text=${mapSearch}`} target="_blank" rel="noreferrer" className="rounded-full bg-aqua-50 px-4 py-2 text-xs font-bold text-aqua-800 hover:bg-aqua-100">Открыть Яндекс Карты</a>
               </div>
-              <iframe title={`Стоматологии на карте — ${city.name}`} src={`https://yandex.ru/map-widget/v1/?text=${mapSearch}`}
+              <iframe title={`Стоматологии на карте — ${city.name}`} src={`https://yandex.ru/map-widget/v1/?mode=search&text=${mapSearch}`}
                 className="h-[360px] w-full border-0 sm:h-[440px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               <p className="border-t border-line px-4 py-2 text-[11px] leading-5 text-mist">Карта показывает результаты поиска Яндекс Карт. Это отдельный источник и он может отличаться от списка клиник нашего каталога.</p>
             </div>
