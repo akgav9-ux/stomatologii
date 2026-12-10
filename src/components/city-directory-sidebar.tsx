@@ -5,18 +5,15 @@ type CurrentCity = { name: string; slug: string; region: string; clinicsCount: n
 
 export default function CityDirectorySidebar({
   city,
-  regionCities,
   allCities,
   services,
   districts,
 }: {
   city: CurrentCity;
-  regionCities: CityWithCount[];
   allCities: CityWithCount[];
   services: ServiceWithCount[];
   districts: DistrictWithCount[];
 }) {
-  const otherCities = regionCities.filter((item) => item.slug !== city.slug);
   const districtsTotal = districts.reduce((sum, item) => sum + item.clinicsCount, 0);
   const topCities = [...allCities]
     .filter((item) => item.slug !== city.slug)
