@@ -1,96 +1,88 @@
 import {
   bigint,
-  boolean,
   integer,
   numeric,
   pgTable,
-  serial,
   text,
   timestamp,
+  unique,
+  index,
 } from "drizzle-orm/pg-core";
 
 export const regions = pgTable("regions", {
-  id: bigint("id", { mode: "number" }).primaryKey(),
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
   name: text("name").notNull(),
-  slug: text("slug").notNull(),
+  slug: text("slug").notNull().unique(),
   regionType: text("region_type"),
-  createdAt: timestamp("created_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
 export const cities = pgTable("cities", {
-  id: serial("id").primaryKey(),
-  regionId: bigint("region_id", { mode: "number" }).notNull().references(() => regions.id),
-  name: text("name").notNull(),
-  slug: text("slug").notNull().unique(),
-  population: numeric("population"),
-  createdAt: timestamp("created_at", { withTimezone: true }),
-});
-
-export const districts = pgTable("districts", {
-  id: serial("id").primaryKey(),
-  cityId: integer("city_id")
-    .notNull()
-    .references(() => cities.id, { onDelete: "cascade" }),
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  regionId: bigint("region_id", { mode: "number" }).references(() => regions.id),
   name: text("name").notNull(),
   slug: text("slug").notNull(),
-});
+  population: integer("population"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+}, (table) => [
+  unique("cities_region_id_slug_key").on(table.regionId, table.slug),
+  index("idx_cities_region").on(table.regionId),
+]);
 
-export const services = pgTable("services", {
-  id: serial("id").primaryKey(),
+export const districts = pgTable("districts", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  cityId: bigint("city_id", { mode: "number" }).notNull().references(() => cities.id),
   name: text("name").notNull(),
-  slug: text("slug").notNull().unique(),
-  icon: text("icon").notNull(),
-  priceFrom: integer("price_from").notNull().default(1000),
-  description: text("description"),
-});
+  slug: text("slug").notNull(),
+}, (table) => [
+  unique("districts_city_id_slug_key").on(table.cityId, table.slug),
+  index("idx_districts_city").on(table.cityId),
+]);
 
 export const clinics = pgTable("clinics", {
-  id: serial("id").primaryKey(),
-  cityId: integer("city_id")
-    .notNull()
-    .references(() => cities.id, { onDelete: "cascade" }),
-  districtId: integer("district_id")
-    .notNull()
-    .references(() => districts.id, { onDelete: "cascade" }),
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  cityId: bigint("city_id", { mode: "number" }).references(() => cities.id),
+  districtId: bigint("district_id", { mode: "number" }).references(() => districts.id),
   name: text("name").notNull(),
-  address: text("address").notNull(),
-  metro: text("metro"),
-  phone: text("phone").notNull(),
-  rating: numeric("rating", { precision: 2, scale: 1 }).notNull(),
-  reviewsCount: integer("reviews_count").notNull().default(0),
-  priceFrom: integer("price_from").notNull().default(1500),
-  hours: text("hours").notNull(),
-  is24: boolean("is_24").notNull().default(false),
-  services: text("services").array().notNull(),
+  address: text("address"),
+  phone: text("phone"),
+  website: text("website"),
+  latitude: numeric("latitude"),
+  longitude: numeric("longitude"),
   description: text("description"),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
+  source: text("source"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+}, (table) => [
+  index("idx_clinics_city").on(table.cityId),
+  index("idx_clinics_district").on(table.districtId),
+]);
+
+export const clinicServices = pgTable("clinic_services", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  clinicId: bigint("clinic_id", { mode: "number" }).notNull().references(() => clinics.id, { onDelete: "cascade" }),
+  serviceName: text("service_name").notNull(),
+}, (table) => [
+  index("idx_clinic_services_clinic").on(table.clinicId),
+]);
+
+export const citiesImport = pgTable("cities_import", {
+  city: text("city"),
+  population: integer("population"),
+  lat: numeric("lat"),
+  lon: numeric("lon"),
+  regionName: text("region_name"),
+  regionNameAo: text("region_name_ao"),
+  regionIsoCode: text("region_iso_code"),
+  federalDistrict: text("federal_district"),
+  okato: text("okato"),
+  oktmo: text("oktmo"),
+  kladrId: text("kladr_id"),
+  fiasId: text("fias_id"),
+  placeId: text("place_id"),
 });
 
-export const reviews = pgTable("reviews", {
-  id: serial("id").primaryKey(),
-  clinicId: integer("clinic_id")
-    .notNull()
-    .references(() => clinics.id, { onDelete: "cascade" }),
-  author: text("author").notNull(),
-  rating: integer("rating").notNull(),
-  text: text("text").notNull(),
-  date: text("date").notNull(),
-});
-
-export const leads = pgTable("leads", {
-  id: serial("id").primaryKey(),
-  clinicId: integer("clinic_id").references(() => clinics.id, {
-    onDelete: "set null",
-  }),
-  name: text("name").notNull(),
-  phone: text("phone").notNull(),
-  service: text("service"),
-  comment: text("comment"),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-});
-
+export type Region = typeof regions.$inferSelect;
 export type City = typeof cities.$inferSelect;
 export type District = typeof districts.$inferSelect;
-export type Service = typeof services.$inferSelect;
 export type Clinic = typeof clinics.$inferSelect;
-export type Review = typeof reviews.$inferSelect;
+export type ClinicService = typeof clinicServices.$inferSelect;
