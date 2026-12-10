@@ -33,7 +33,7 @@ export default async function CitiesPage({ searchParams }: CitiesPageProps) {
   const clinicTotal = cities.reduce((sum, city) => sum + city.clinicsCount, 0);
   const regionTotal = new Set(cities.map((city) => city.region)).size;
   const popularCities = [...cities].sort((a, b) => b.clinicsCount - a.clinicsCount).slice(0, 20);
-  const popularServices = [...services].sort((a, b) => b.clinicsCount - a.clinicsCount).slice(0, 12);
+  const popularServices = [...services].sort((a, b) => b.clinicsCount - a.clinicsCount);
 
   return (
     <div id="top" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
