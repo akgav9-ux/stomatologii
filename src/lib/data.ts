@@ -90,7 +90,11 @@ type ClinicRow = {
 
 
 function toCard(r: ClinicRow): ClinicCardData {
-  return { ...r, rating: Number(r.rating) };
+  return {
+    ...r,
+    rating: Number(r.rating),
+    services: r.services?.length ? r.services : ["stomatologicheskaya-klinika"],
+  };
 }
 
 const STATIC_CITY_DEFS = [
@@ -558,6 +562,7 @@ export const getClinicById = cache(async (id: number) => {
 
   return {
     ...r.clinic,
+    services: r.clinic.services?.length ? r.clinic.services : ["stomatologicheskaya-klinika"],
     rating: Number(r.clinic.rating),
     cityName: r.cityName,
     citySlug: r.citySlug,
