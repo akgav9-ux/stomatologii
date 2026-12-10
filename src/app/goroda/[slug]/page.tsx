@@ -28,7 +28,8 @@ export async function generateMetadata({
   return {
     title: `Все стоматологии в ${cityLoc(city.slug, city.name)}: адреса, телефоны и услуги`,
     description: `Каталог стоматологических клиник ${city.name}: адреса, телефоны, районы, услуги и карта.`,
-    robots: clinicCount > 0 ? { index: true, follow: true } : { index: false, follow: true }
+    robots: clinicCount > 0 ? { index: true, follow: true } : { index: false, follow: true },
+    alternates: { canonical: `/goroda/${slug}` }
   };
 }
 
