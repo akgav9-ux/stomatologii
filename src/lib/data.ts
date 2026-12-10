@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { and, asc, count, desc, eq, ilike, isNotNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, isNotNull, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { VERIFIED_CLINICS } from "@/data/verified-clinics";
 import { CITY_DISTRICTS } from "@/data/city-districts";
@@ -142,7 +142,7 @@ export const getCitiesWithCounts = cache(async (): Promise<CityWithCount[]> => {
   if (!db) {
     const counts = new Map<number, number>();
     for (const c of staticClinics) counts.set(c.cityId, (counts.get(c.cityId) ?? 0) + 1);
-    return ALL_CITY_DEFS.map((c) => ({ ...c, image: null, isPopular: true, clinicsCount: counts.get(c.id) ?? 0, districtsCount: [...districtByKey.values()].filter((d) => d.cityId === c.id).length }));
+    return ALL_CITY_DEFS.map((c) => ({ ...c, image: null, isPopular: true, clinicsCount: counts.get(c.id) ?? 0, districtsCount: [...districtByKey.values()].filter((d) => d.cityId === c.id && d.slug !== "raion-ne-ukazan").length }));
   }
   const rows = await db.select({
     id: cities.id, name: cities.name, slug: cities.slug,
@@ -150,10 +150,17 @@ export const getCitiesWithCounts = cache(async (): Promise<CityWithCount[]> => {
   }).from(cities).leftJoin(regions, eq(cities.regionId, regions.id))
     .leftJoin(clinics, and(eq(clinics.cityId, cities.id), isNotNull(clinics.source)))
     .groupBy(cities.id, regions.id).orderBy(asc(cities.name));
-  const dCounts = await db.select({ cityId: districts.cityId, value: count(districts.id) }).from(districts).groupBy(districts.cityId);
+  const dCounts = await db.select({ cityId: districts.cityId, value: count(districts.id) }).from(districts)
+    .where(ne(districts.slug, "raion-ne-ukazan")).groupBy(districts.cityId);
   const dMap = new Map(dCounts.map((d) => [d.cityId, d.value]));
   const popular = new Set(STATIC_CITY_DEFS.map((c) => c.slug));
-  return rows.map((r) => ({ ...r, region: r.region ?? "Регион не указан", image: null, isPopular: popular.has(r.slug), districtsCount: dMap.get(r.id) ?? 0 }));
+  const dbMap = new Map(rows.map((r) => [r.slug, r]));
+  return ALL_CITY_DEFS.map((city) => {
+    const row = dbMap.get(city.slug);
+    return row
+      ? { ...row, region: row.region ?? city.region, image: null, isPopular: popular.has(city.slug), districtsCount: dMap.get(row.id) ?? 0 }
+      : { ...city, id: -city.id, image: null, isPopular: false, clinicsCount: 0, districtsCount: 0 };
+  }).sort((a, b) => b.clinicsCount - a.clinicsCount || a.name.localeCompare(b.name, "ru"));
 });
 
 export const getCityBySlug = cache(async (slug: string) => {
@@ -161,7 +168,7 @@ export const getCityBySlug = cache(async (slug: string) => {
   const rows = await db.select({ id: cities.id, regionId: cities.regionId, name: cities.name, slug: cities.slug, population: cities.population, createdAt: cities.createdAt, region: regions.name })
     .from(cities).leftJoin(regions, eq(cities.regionId, regions.id)).where(eq(cities.slug, slug)).limit(1);
   const row = rows[0];
-  return row ? { ...row, region: row.region ?? "Регион не указан" } : cityBySlug.get(slug) ?? null;
+  return row ? { ...row, region: row.region ?? "Регион не указан" } : (() => { const fallback = cityBySlug.get(slug); return fallback ? { ...fallback, id: -fallback.id } : null; })();
 });
 export const getServiceBySlug = cache(async (slug: string) => CATALOG_SERVICES.find((s) => s.slug === slug) ?? null);
 
@@ -173,7 +180,7 @@ export const getDistrictsWithCounts = cache(async (cityId: number): Promise<Dist
   }
   return db.select({ id: districts.id, name: districts.name, slug: districts.slug, clinicsCount: count(clinics.id) })
     .from(districts).leftJoin(clinics, and(eq(clinics.districtId, districts.id), isNotNull(clinics.source)))
-    .where(eq(districts.cityId, cityId)).groupBy(districts.id).orderBy(desc(count(clinics.id)), asc(districts.name));
+    .where(and(eq(districts.cityId, cityId), ne(districts.slug, "raion-ne-ukazan"))).groupBy(districts.id).orderBy(desc(count(clinics.id)), asc(districts.name));
 });
 export const getDistrictBySlug = cache(async (cityId: number, slug: string) => {
   if (!db) return [...districtByKey.values()].find((d) => d.cityId === cityId && d.slug === slug) ?? null;
@@ -188,7 +195,7 @@ export const getDistrictsForSearch = cache(async (): Promise<DistrictSearchOptio
   });
   const rows = await db.select({ cityId: cities.id, cityName: cities.name, citySlug: cities.slug, region: regions.name, name: districts.name, slug: districts.slug })
     .from(districts).innerJoin(cities, eq(districts.cityId, cities.id)).leftJoin(regions, eq(cities.regionId, regions.id))
-    .orderBy(asc(regions.name), asc(cities.name), asc(districts.name));
+    .where(ne(districts.slug, "raion-ne-ukazan")).orderBy(asc(regions.name), asc(cities.name), asc(districts.name));
   return rows.map((r) => ({ ...r, region: r.region ?? "Регион не указан" }));
 });
 
