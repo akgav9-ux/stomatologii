@@ -119,6 +119,11 @@ export default async function CityPage({
                 className="h-[360px] w-full border-0 sm:h-[440px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               <p className="border-t border-line px-4 py-2 text-[11px] leading-5 text-mist">Карта показывает результаты поиска Яндекс Карт. Это отдельный источник и он может отличаться от списка клиник нашего каталога.</p>
             </div>
+            {initialService && (cityServiceCounts.get(initialService) ?? 0) === 0 && (
+              <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                Для этого направления пока нет клиник с подтверждённой услугой в нашем каталоге. Мы не приписываем услуги без проверки.
+              </div>
+            )}
             <ClinicExplorer citySlug={city.slug} districts={[]} services={[]} serviceNames={serviceNames} initialService={initialService} />
           </div>
           <CityDirectorySidebar city={{ name: city.name, slug: city.slug, region: city.region, clinicsCount: total }}
