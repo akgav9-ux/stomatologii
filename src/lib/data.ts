@@ -237,8 +237,9 @@ export function searchStaticClinics(filters: {
 
 // Услуги
 export const getServices = cache(async () => {
-  if (!db) return [];
-  return db.select().from(services).orderBy(asc(services.id));
+  const rows = db ? await db.select().from(services).orderBy(asc(services.id)) : [];
+  const existing = new Set(rows.map((item) => item.slug));
+  return [...rows, ...CATALOG_SERVICES.filter((item) => !existing.has(item.slug))];
 });
 
 export const getServiceNameMap = cache(async () => {
@@ -250,10 +251,8 @@ export const getServiceNameMap = cache(async () => {
 
 export const getServicesWithCounts = cache(
   async (): Promise<ServiceWithCount[]> => {
-    if (!db) return [];
-
     const list = await getServices();
-    const arrays = await db.select({ s: clinics.services }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%"));
+    const arrays = db ? await db.select({ s: clinics.services }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%")) : [];
 
     const counts = new Map<string, number>();
 
@@ -342,11 +341,11 @@ export const getCityBySlug = cache(async (slug: string) => {
     .where(eq(cities.slug, slug))
     .limit(1);
 
-  return rows[0] ?? null;
+  return rows[0] ?? staticCityBySlug.get(slug) ?? null;
 });
 
 export const getServiceBySlug = cache(async (slug: string) => {
-  if (!db) return null;
+  if (!db) return CATALOG_SERVICES.find((item) => item.slug === slug) ?? null;
 
   const rows = await db
     .select()
@@ -354,7 +353,7 @@ export const getServiceBySlug = cache(async (slug: string) => {
     .where(eq(services.slug, slug))
     .limit(1);
 
-  return rows[0] ?? null;
+  return rows[0] ?? CATALOG_SERVICES.find((item) => item.slug === slug) ?? null;
 });
 
 // Районы
