@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { and, arrayContains, asc, count, desc, eq, ilike, or } from "drizzle-orm";
+import { and, arrayContains, asc, count, desc, eq, ilike, inArray, or } from "drizzle-orm";
 import { db } from "@/db";
 import { searchStaticClinics } from "@/lib/data";
 import { cities, clinics, districts } from "@/db/schema";
+import { VERIFIED_CLINICS } from "@/data/verified-clinics";
 
 export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams;
@@ -21,7 +22,12 @@ export async function GET(req: NextRequest) {
   const conds = [ilike(clinics.description, "%Источник сведений:%")];
   if (city) conds.push(eq(cities.slug, city));
   if (district) conds.push(eq(districts.slug, district));
-  if (service && service !== "stomatologicheskaya-klinika") conds.push(arrayContains(clinics.services, [service]));
+  if (service && service !== "stomatologicheskaya-klinika") {
+    const verifiedNames = VERIFIED_CLINICS.filter((item) => item.services?.includes(service)).map((item) => item.name);
+    conds.push(verifiedNames.length
+      ? or(arrayContains(clinics.services, [service]), inArray(clinics.name, verifiedNames))!
+      : arrayContains(clinics.services, [service]));
+  }
   if (q) {
     const pattern = `%${q}%`;
     conds.push(or(ilike(clinics.name, pattern), ilike(clinics.address, pattern))!);
@@ -73,7 +79,7 @@ export async function GET(req: NextRequest) {
     .where(where);
 
   return NextResponse.json({
-    items: rows.map((r) => ({ ...r, rating: Number(r.rating), services: [...new Set(["stomatologicheskaya-klinika", ...(r.services ?? [])])] })),
+    items: rows.map((r) => ({ ...r, rating: Number(r.rating), services: [...new Set(["stomatologicheskaya-klinika", ...(r.services ?? []), ...(VERIFIED_CLINICS.find((item) => item.name === r.name)?.services ?? [])])] })),
     total: totalRows[0]?.value ?? 0,
   });
 }
