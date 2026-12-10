@@ -83,7 +83,7 @@ async function main() {
       }).returning({ id: cities.id });
       cityId = inserted[0].id;
     } else {
-      await db.update(cities).set({ name: item.name }).where(eq(cities.id, cityId));
+      await db.update(cities).set({ name: item.name, regionId: region.id }).where(eq(cities.id, cityId));
     }
     cityIds.set(item.slug, cityId);
   }
