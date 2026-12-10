@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { getCitiesWithCounts, getDistrictsWithCounts, getServicesWithCounts } from "@/lib/data";
+import { getCitiesWithCounts, getClinicIds, getDistrictsWithCounts, getServicesWithCounts } from "@/lib/data";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://stomatologii.vercel.app").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [cities, services] = await Promise.all([
+  const [cities, services, clinicIds] = await Promise.all([
     getCitiesWithCounts(),
     getServicesWithCounts(),
+    getClinicIds(),
   ]);
 
   const populatedCities = cities.filter((city) => city.clinicsCount > 0);
@@ -31,6 +32,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
+  const clinicEntries: MetadataRoute.Sitemap = clinicIds.map((id) => ({
+    url: `${siteUrl}/klinika/${id}`,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
   const serviceEntries: MetadataRoute.Sitemap = populatedServices.map((service) => ({
     url: `${siteUrl}/uslugi/${service.slug}`,
     changeFrequency: "weekly",
@@ -44,5 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cityEntries,
     ...districtGroups.flat(),
     ...serviceEntries,
+    ...clinicEntries,
   ];
 }
