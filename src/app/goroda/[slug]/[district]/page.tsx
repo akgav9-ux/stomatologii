@@ -26,6 +26,7 @@ export async function generateMetadata({
     title: `Стоматологии — ${d.name} район, ${city.name}`,
     description: `Адреса и телефоны стоматологических клиник района ${d.name} города ${city.name}.`,
     robots: districtCount > 0 ? { index: true, follow: true } : { index: false, follow: true },
+    alternates: { canonical: `/goroda/${slug}/${district}` },
   };
 }
 
