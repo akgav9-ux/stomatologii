@@ -531,6 +531,15 @@ export const getTopClinics = cache(
   }
 );
 
+// IDs карточек для sitemap.
+export const getClinicIds = cache(async (): Promise<number[]> => {
+  if (!db) return staticClinics.map((clinic) => clinic.id);
+  const rows = await db.select({ id: clinics.id }).from(clinics)
+    .where(ilike(clinics.description, "%Источник сведений:%"))
+    .orderBy(asc(clinics.id));
+  return rows.map((row) => row.id);
+});
+
 // Клиника по ID
 export const getClinicById = cache(async (id: number) => {
   if (!db) {
