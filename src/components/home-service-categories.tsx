@@ -29,7 +29,7 @@ export default function HomeServiceCategories({ services }: { services: Service[
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-frost text-aqua-700"><ServiceIcon icon={service.icon} className="h-4 w-4" /></span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-xs font-bold text-ink group-hover:text-aqua-800">{service.name}</span>
-              <span className="mt-0.5 block text-[10px] font-medium text-mist">{formatNumber(service.clinicsCount)} клиник</span>
+              <span className="mt-0.5 block text-[10px] font-medium text-mist">{service.clinicsCount > 0 ? `${formatNumber(service.clinicsCount)} клиник` : "Нет подтверждённых карточек"}</span>
             </span>
           </Link>
         ))}
