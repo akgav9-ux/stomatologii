@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { and, eq } from "drizzle-orm";
+import { and, eq, max } from "drizzle-orm";
 import { db } from "./index";
 import { cities, clinics, districts, regions } from "./schema";
 import { VERIFIED_CLINICS } from "../data/verified-clinics";
@@ -18,6 +18,43 @@ const CITY_CATALOG = [
   { name: "Пермь", slug: "perm", region: "Пермский край" },
   { name: "Махачкала", slug: "mahachkala", region: "Республика Дагестан" },
   { name: "Уфа", slug: "ufa", region: "Республика Башкортостан" },
+  { name: "Астрахань", slug: "astrakhan", region: "Астраханская область" },
+  { name: "Барнаул", slug: "barnaul", region: "Алтайский край" },
+  { name: "Белгород", slug: "belgorod", region: "Белгородская область" },
+  { name: "Владивосток", slug: "vladivostok", region: "Приморский край" },
+  { name: "Владикавказ", slug: "vladikavkaz", region: "Республика Северная Осетия — Алания" },
+  { name: "Владимир", slug: "vladimir", region: "Владимирская область" },
+  { name: "Волгоград", slug: "volgograd", region: "Волгоградская область" },
+  { name: "Воронеж", slug: "voronezh", region: "Воронежская область" },
+  { name: "Донецк", slug: "donetsk", region: "Донецкая Народная Республика" },
+  { name: "Запорожье", slug: "zaporozhye", region: "Запорожская область" },
+  { name: "Ижевск", slug: "izhevsk", region: "Удмуртская Республика" },
+  { name: "Иркутск", slug: "irkutsk", region: "Иркутская область" },
+  { name: "Калининград", slug: "kaliningrad", region: "Калининградская область" },
+  { name: "Кемерово", slug: "kemerovo", region: "Кемеровская область — Кузбасс" },
+  { name: "Киров", slug: "kirov", region: "Кировская область" },
+  { name: "Курск", slug: "kursk", region: "Курская область" },
+  { name: "Липецк", slug: "lipetsk", region: "Липецкая область" },
+  { name: "Новокузнецк", slug: "novokuznetsk", region: "Кемеровская область — Кузбасс" },
+  { name: "Омск", slug: "omsk", region: "Омская область" },
+  { name: "Оренбург", slug: "orenburg", region: "Оренбургская область" },
+  { name: "Пенза", slug: "penza", region: "Пензенская область" },
+  { name: "Рязань", slug: "ryazan", region: "Рязанская область" },
+  { name: "Саратов", slug: "saratov", region: "Саратовская область" },
+  { name: "Севастополь", slug: "sevastopol", region: "Севастополь" },
+  { name: "Симферополь", slug: "simferopol", region: "Республика Крым" },
+  { name: "Сочи", slug: "sochi", region: "Краснодарский край" },
+  { name: "Ставрополь", slug: "stavropol", region: "Ставропольский край" },
+  { name: "Сургут", slug: "surgut", region: "Ханты-Мансийский автономный округ — Югра" },
+  { name: "Тверь", slug: "tver", region: "Тверская область" },
+  { name: "Тольятти", slug: "tolyatti", region: "Самарская область" },
+  { name: "Томск", slug: "tomsk", region: "Томская область" },
+  { name: "Тюмень", slug: "tyumen", region: "Тюменская область" },
+  { name: "Ульяновск", slug: "ulyanovsk", region: "Ульяновская область" },
+  { name: "Хабаровск", slug: "khabarovsk", region: "Хабаровский край" },
+  { name: "Чебоксары", slug: "cheboksary", region: "Чувашская Республика" },
+  { name: "Челябинск", slug: "chelyabinsk", region: "Челябинская область" },
+  { name: "Ярославль", slug: "yaroslavl", region: "Ярославская область" },
 ] as const;
 
 async function main() {
@@ -27,8 +64,16 @@ async function main() {
   for (const item of CITY_CATALOG) {
     const regionRows = await db.select({ id: regions.id }).from(regions)
       .where(eq(regions.name, item.region)).limit(1);
-    const regionId = regionRows[0]?.id;
-    if (!regionId) throw new Error(`Не найден регион в таблице regions: ${item.region}`);
+    let regionId = regionRows[0]?.id;
+    if (!regionId) {
+      const maxRegionRows = await db.select({ value: max(regions.id) }).from(regions);
+      regionId = (maxRegionRows[0]?.value ?? 0) + 1;
+      await db.insert(regions).values({
+        id: regionId,
+        name: item.region,
+        slug: `region-${regionId}`,
+      });
+    }
 
     const found = await db.select({ id: cities.id }).from(cities)
       .where(eq(cities.slug, item.slug)).limit(1);
