@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
     .where(where);
 
   return NextResponse.json({
-    items: rows.map((r) => ({ ...r, rating: Number(r.rating) })),
+    items: rows.map((r) => ({ ...r, rating: Number(r.rating), services: r.services?.length ? r.services : ["stomatologicheskaya-klinika"] })),
     total: totalRows[0]?.value ?? 0,
   });
 }
