@@ -82,7 +82,7 @@ export default function ClinicCard({
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <Link href={`/klinika/${clinic.id}`} className="text-[18px] font-extrabold text-ink transition hover:text-aqua-600">
+              <Link href={`/klinika/${clinic.id}`} className="text-[20px] font-extrabold text-ink transition hover:text-aqua-600">
                 {clinic.name}
               </Link>
               {ratingBlock}
@@ -92,7 +92,7 @@ export default function ClinicCard({
                 </span>
               )}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-ink-2">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14.5px] text-ink-2">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-aqua-500" />
                 {clinic.address}
@@ -108,7 +108,7 @@ export default function ClinicCard({
                 {clinic.districtName === "Район не указан" ? "Район уточняется" : clinic.districtName + " район"}
               </span>
             </div>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-mist">
+            <p className="mt-1.5 flex items-center gap-1.5 text-[14px] text-mist">
               <Clock className="h-3.5 w-3.5" />
               {clinic.hours}
             </p>
