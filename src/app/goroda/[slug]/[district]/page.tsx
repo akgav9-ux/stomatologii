@@ -5,7 +5,6 @@ import {
   getCityBySlug,
   getDistrictBySlug,
   getDistrictsWithCounts,
-  getCitiesWithCounts,
   getServiceNameMap,
   getServices,
 } from "@/lib/data";
