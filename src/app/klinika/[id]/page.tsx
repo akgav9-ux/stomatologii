@@ -22,6 +22,7 @@ export async function generateMetadata({
   return {
     title: `${clinic.name} — стоматология в ${clinic.cityName}`,
     description: `${clinic.name}, ${clinic.address}, ${clinic.cityName}. Телефон: ${clinic.phone}.`,
+    alternates: { canonical: `/klinika/${clinic.id}` },
   };
 }
 
