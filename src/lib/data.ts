@@ -89,11 +89,16 @@ type ClinicRow = {
 };
 
 
+function getClinicServices(name: string, stored: string[] | null | undefined): string[] {
+  const verified = VERIFIED_CLINICS.find((item) => item.name === name)?.services ?? [];
+  return [...new Set(["stomatologicheskaya-klinika", ...(stored ?? []), ...verified])];
+}
+
 function toCard(r: ClinicRow): ClinicCardData {
   return {
     ...r,
     rating: Number(r.rating),
-    services: [...new Set(["stomatologicheskaya-klinika", ...(r.services ?? [])])],
+    services: getClinicServices(r.name, r.services),
   };
 }
 
@@ -256,12 +261,12 @@ export const getServiceNameMap = cache(async () => {
 export const getServicesWithCounts = cache(
   async (): Promise<ServiceWithCount[]> => {
     const list = await getServices();
-    const arrays = db ? await db.select({ s: clinics.services }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%")) : staticClinics.map((clinic) => ({ s: clinic.services }));
+    const arrays = db ? await db.select({ s: clinics.services, name: clinics.name }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%")) : staticClinics.map((clinic) => ({ s: clinic.services, name: clinic.name }));
 
     const counts = new Map<string, number>();
 
-    for (const { s } of arrays) {
-      for (const slug of s) {
+    for (const { s, name } of arrays) {
+      for (const slug of getClinicServices(name, s)) {
         counts.set(slug, (counts.get(slug) ?? 0) + 1);
       }
     }
@@ -277,11 +282,11 @@ export const getServicesWithCounts = cache(
 export const getServicesWithCountsForCity = cache(async (cityId: number): Promise<ServiceWithCount[]> => {
   const list = await getServices();
   const rows = db
-    ? await db.select({ s: clinics.services }).from(clinics)
+    ? await db.select({ s: clinics.services, name: clinics.name }).from(clinics)
         .where(and(eq(clinics.cityId, cityId), ilike(clinics.description, "%Источник сведений:%")))
-    : staticClinics.filter((clinic) => clinic.cityId === cityId).map((clinic) => ({ s: clinic.services }));
+    : staticClinics.filter((clinic) => clinic.cityId === cityId).map((clinic) => ({ s: clinic.services, name: clinic.name }));
   const counts = new Map<string, number>();
-  for (const row of rows) for (const slug of row.s) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  for (const row of rows) for (const slug of getClinicServices(row.name, row.s)) counts.set(slug, (counts.get(slug) ?? 0) + 1);
   counts.set("stomatologicheskaya-klinika", rows.length);
   return list.map((service) => ({ ...service, clinicsCount: counts.get(service.slug) ?? 0 }))
     .filter((service) => service.clinicsCount > 0)
@@ -571,7 +576,7 @@ export const getClinicById = cache(async (id: number) => {
 
   return {
     ...r.clinic,
-    services: [...new Set(["stomatologicheskaya-klinika", ...(r.clinic.services ?? [])])],
+    services: getClinicServices(r.clinic.name, r.clinic.services),
     rating: Number(r.clinic.rating),
     cityName: r.cityName,
     citySlug: r.citySlug,
