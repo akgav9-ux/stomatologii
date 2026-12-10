@@ -8,11 +8,13 @@ import {
   getDistrictsWithCounts,
   getServiceNameMap,
   getServices,
+  getServicesWithCountsForCity,
 } from "@/lib/data";
 import { cityLoc } from "@/lib/city-forms";
 import { clinicWord, plural } from "@/lib/format";
 import Breadcrumbs from "@/components/breadcrumbs";
 import ClinicExplorer from "@/components/clinic-explorer";
+import CityDirectorySidebar from "@/components/city-directory-sidebar";
 
 export async function generateMetadata({
   params,
@@ -40,11 +42,12 @@ export default async function CityPage({
   const city = await getCityBySlug(slug);
   if (!city) notFound();
 
-  const [districtsList, servicesList, serviceNames, cityStats] = await Promise.all([
+  const [districtsList, servicesList, serviceNames, cityStats, cityServices] = await Promise.all([
     getDistrictsWithCounts(city.id),
     getServices(),
     getServiceNameMap(),
     getCitiesWithCounts(),
+    getServicesWithCountsForCity(city.id),
   ]);
 
   const total = cityStats.find((item) => item.slug === city.slug)?.clinicsCount
@@ -96,13 +99,23 @@ export default async function CityPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <ClinicExplorer
-          citySlug={city.slug}
-          districts={districtsList}
-          services={[]}
-          serviceNames={serviceNames}
-          initialService={initialService}
-        />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="min-w-0">
+            <ClinicExplorer
+              citySlug={city.slug}
+              districts={districtsList}
+              services={[]}
+              serviceNames={serviceNames}
+              initialService={initialService}
+            />
+          </div>
+          <CityDirectorySidebar
+            city={{ name: city.name, slug: city.slug, region: city.region, clinicsCount: total }}
+            regionCities={cityStats.filter((item) => item.region === city.region)}
+            allCities={cityStats}
+            services={cityServices}
+          />
+        </div>
       </section>
     </div>
   );
