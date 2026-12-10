@@ -26,6 +26,7 @@ export default function BookingCard({
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (window.location.hash === "#booking") setOpen(true);
   }, []);
 
