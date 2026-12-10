@@ -9,6 +9,7 @@ import RegionCityGroup from "@/components/region-city-group";
 export const metadata: Metadata = {
   title: "Стоматологии по городам России — каталог городов и регионов",
   description: "Выберите регион и город для поиска стоматологических клиник. Адреса, контакты и каталог стоматологий.",
+  alternates: { canonical: "/goroda" },
 };
 
 type CitiesPageProps = { searchParams: Promise<{ q?: string }> };
