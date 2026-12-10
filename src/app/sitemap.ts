@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getCitiesWithCounts, getClinicIds, getDistrictsWithCounts, getServicesWithCounts } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
+
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://stomatologii.vercel.app").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
