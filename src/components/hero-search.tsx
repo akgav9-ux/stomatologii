@@ -21,7 +21,7 @@ function Field({
         <span className="text-aqua-600">{icon}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[11px] font-bold uppercase tracking-wider text-mist">{label}</span>
-          <span className={`block truncate text-[15px] ${valueLabel ? "font-extrabold text-ink" : "font-semibold text-mist"}`}>
+          <span className={`block truncate text-[14px] ${valueLabel ? "font-extrabold text-ink" : "font-semibold text-mist"}`}>
             {valueLabel ?? placeholder}
           </span>
         </span>
@@ -69,7 +69,7 @@ export default function HeroSearch({
   return (
     <div ref={rootRef}>
       <form onSubmit={submit} className="flex flex-col gap-1 rounded-[28px] border border-line bg-white p-1.5 shadow-lift sm:flex-row sm:items-stretch sm:divide-x sm:divide-line">
-        <Field icon={<Layers3 className="h-5 w-5" />} label="Область / регион" valueLabel={region} placeholder="Выберите область или регион" open={openField === "region"} onToggle={() => setOpenField(openField === "region" ? null : "region")}>
+        <Field icon={<Layers3 className="h-5 w-5" />} label="Регион" valueLabel={region} placeholder="Выберите регион" open={openField === "region"} onToggle={() => setOpenField(openField === "region" ? null : "region")}>
           <div className="max-h-64 overflow-y-auto p-2">
             <button type="button" onClick={() => { setRegion(null); setCity(null); setOpenField(null); }} className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-2 hover:bg-aqua-50">Все регионы</button>
             {regions.map((r) => <button key={r} type="button" onClick={() => { setRegion(r); setCity(null); setOpenField(null); }} className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${region === r ? "text-aqua-700" : "text-ink-2"}`}>{r}</button>)}
@@ -83,7 +83,7 @@ export default function HeroSearch({
           </div>
         </Field>
 
-        <Field icon={<MapPin className="h-5 w-5" />} label="Район города" valueLabel={district?.name ?? null} placeholder={city ? "Выберите район или пропустите" : "Сначала выберите город"} open={openField === "district"} onToggle={() => setOpenField(openField === "district" ? null : "district")}>
+        <Field icon={<MapPin className="h-5 w-5" />} label="Район" valueLabel={district?.name ?? null} placeholder={city ? "Выберите район" : "Сначала город"} open={openField === "district"} onToggle={() => setOpenField(openField === "district" ? null : "district")}>
           <div className="max-h-64 overflow-y-auto p-2">
             <button type="button" onClick={() => { setDistrict(null); setOpenField(null); }} className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-2 hover:bg-aqua-50">Все районы города</button>
             {city && filteredDistricts.map((d) => <button key={d.slug} type="button" onClick={() => { setDistrict(d); setOpenField(null); }} className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${district?.slug === d.slug ? "text-aqua-700" : "text-ink-2"}`}>{d.name}</button>)}
@@ -92,7 +92,7 @@ export default function HeroSearch({
           </div>
         </Field>
 
-        <Field icon={<Stethoscope className="h-5 w-5" />} label="Категория услуги" valueLabel={service?.name ?? null} placeholder="Что именно вас интересует?" open={openField === "service"} onToggle={() => setOpenField(openField === "service" ? null : "service")}>
+        <Field icon={<Stethoscope className="h-5 w-5" />} label="Услуга" valueLabel={service?.name ?? null} placeholder="Выберите услугу" open={openField === "service"} onToggle={() => setOpenField(openField === "service" ? null : "service")}>
           <div className="max-h-64 overflow-y-auto p-2">
             <button type="button" onClick={() => { setService(null); setOpenField(null); }} className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-2 hover:bg-aqua-50">Любая категория</button>
             {services.map((s) => <button key={s.slug} type="button" onClick={() => { setService(s); setOpenField(null); }} className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-aqua-50 ${service?.slug === s.slug ? "text-aqua-700" : "text-ink-2"}`}>{s.name}</button>)}
@@ -100,7 +100,7 @@ export default function HeroSearch({
         </Field>
 
         <div className="flex items-stretch p-1 sm:pl-2">
-          <button type="submit" className="btn-aqua flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-4 text-[15px] font-extrabold text-white sm:w-auto"><Search className="h-5 w-5" />Найти</button>
+          <button type="submit" className="btn-aqua flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-[14px] font-extrabold text-white sm:w-auto"><Search className="h-5 w-5" />Найти</button>
         </div>
       </form>
 
