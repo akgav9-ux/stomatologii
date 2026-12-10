@@ -60,12 +60,12 @@ const ALL_CITY_DEFS = [
 const CATALOG_SERVICES = CATALOG_SERVICE_DEFS.map(([name, slug, icon, description], index) => ({
   id: -100 - index, name, slug, icon, priceFrom: 0, description,
 }));
-const cityBySlug = new Map(ALL_CITY_DEFS.map((city) => [city.slug, city]));
+const cityBySlug = new Map<string, (typeof ALL_CITY_DEFS)[number]>(ALL_CITY_DEFS.map((city) => [city.slug, city]));
 
 const districtByKey = new Map<string, { id: number; cityId: number; name: string; slug: string }>();
 let nextDistrictId = 1;
 for (const city of ALL_CITY_DEFS) {
-  for (const district of CITY_DISTRICTS[city.slug] ?? []) {
+  for (const district of (CITY_DISTRICTS as Record<string, readonly { name: string; slug: string }[]>)[city.slug] ?? []) {
     districtByKey.set(`${city.slug}:${district.slug}`, { id: nextDistrictId++, cityId: city.id, name: district.name, slug: district.slug });
   }
 }
@@ -153,7 +153,7 @@ export const getCitiesWithCounts = cache(async (): Promise<CityWithCount[]> => {
   const dCounts = await db.select({ cityId: districts.cityId, value: count(districts.id) }).from(districts)
     .where(ne(districts.slug, "raion-ne-ukazan")).groupBy(districts.cityId);
   const dMap = new Map(dCounts.map((d) => [d.cityId, d.value]));
-  const popular = new Set(STATIC_CITY_DEFS.map((c) => c.slug));
+  const popular = new Set<string>(STATIC_CITY_DEFS.map((c) => c.slug));
   const dbMap = new Map(rows.map((r) => [r.slug, r]));
   return ALL_CITY_DEFS.map((city) => {
     const row = dbMap.get(city.slug);
@@ -232,7 +232,7 @@ export const getClinicIds = cache(async (): Promise<number[]> => {
 export const getClinicById = cache(async (id: number) => {
   if (!db) {
     const c = staticClinics.find((item) => item.id === id);
-    return c ? { ...toCard(c, c.services), description: c.description, website: null } : null;
+    return c ? { ...toCard(c, c.services), description: c.description, website: null, source: null } : null;
   }
   const rows = await db.select({
     id: clinics.id, name: clinics.name, address: clinics.address, phone: clinics.phone,
