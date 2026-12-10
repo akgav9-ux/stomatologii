@@ -93,7 +93,7 @@ function toCard(r: ClinicRow): ClinicCardData {
   return {
     ...r,
     rating: Number(r.rating),
-    services: r.services?.length ? r.services : ["stomatologicheskaya-klinika"],
+    services: [...new Set(["stomatologicheskaya-klinika", ...(r.services ?? [])])],
   };
 }
 
@@ -203,7 +203,7 @@ const staticClinics = VERIFIED_CLINICS.map((item, index) => {
     priceFrom: 0,
     hours: "Уточняйте у клиники",
     is24: false,
-    services: ["stomatologicheskaya-klinika"],
+    services: ["stomatologicheskaya-klinika", ...(item.services ?? [])],
     cityName: city.name,
     citySlug: city.slug,
     cityRegion: city.region,
@@ -562,7 +562,7 @@ export const getClinicById = cache(async (id: number) => {
 
   return {
     ...r.clinic,
-    services: r.clinic.services?.length ? r.clinic.services : ["stomatologicheskaya-klinika"],
+    services: [...new Set(["stomatologicheskaya-klinika", ...(r.clinic.services ?? [])])],
     rating: Number(r.clinic.rating),
     cityName: r.cityName,
     citySlug: r.citySlug,
