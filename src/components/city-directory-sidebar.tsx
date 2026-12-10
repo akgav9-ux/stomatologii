@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { CityWithCount, ServiceWithCount } from "@/lib/data";
+import type { CityWithCount, DistrictWithCount, ServiceWithCount } from "@/lib/data";
 type CurrentCity = { name: string; slug: string; region: string; clinicsCount: number };
 
 export default function CityDirectorySidebar({
@@ -8,13 +8,16 @@ export default function CityDirectorySidebar({
   regionCities,
   allCities,
   services,
+  districts,
 }: {
   city: CurrentCity;
   regionCities: CityWithCount[];
   allCities: CityWithCount[];
   services: ServiceWithCount[];
+  districts: DistrictWithCount[];
 }) {
   const otherCities = regionCities.filter((item) => item.slug !== city.slug);
+  const districtsTotal = districts.reduce((sum, item) => sum + item.clinicsCount, 0);
   const topCities = [...allCities]
     .filter((item) => item.slug !== city.slug)
     .sort((a, b) => a.name.localeCompare(b.name, "ru"))
@@ -23,19 +26,19 @@ export default function CityDirectorySidebar({
   return (
     <aside className="space-y-4">
       <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
-        <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">{city.region}</h2>
+        <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">{city.name}</h2>
         <ul className="mt-2 divide-y divide-line">
           <li>
             <Link href={`/goroda/${city.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs font-bold text-aqua-800">
-              <span className="min-w-0 truncate">{city.name}</span>
-              <span className="shrink-0 text-mist">{city.clinicsCount.toLocaleString("ru-RU")}</span>
+              <span className="min-w-0 truncate">Все районы</span>
+              <span className="shrink-0 text-mist">{districtsTotal.toLocaleString("ru-RU")}</span>
             </Link>
           </li>
-          {otherCities.map((item) => (
-            <li key={item.slug}>
-              <Link href={`/goroda/${item.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs text-ink-2 transition hover:text-aqua-700">
-                <span className="min-w-0 truncate">{item.name}</span>
-                <span className="shrink-0 text-mist">{item.clinicsCount.toLocaleString("ru-RU")}</span>
+          {districts.map((district) => (
+            <li key={district.slug}>
+              <Link href={`/goroda/${city.slug}/${district.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs text-ink-2 transition hover:text-aqua-700">
+                <span className="min-w-0 truncate">{district.name}</span>
+                <span className="shrink-0 text-mist">{district.clinicsCount.toLocaleString("ru-RU")}</span>
               </Link>
             </li>
           ))}
