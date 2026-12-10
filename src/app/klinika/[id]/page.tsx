@@ -5,12 +5,6 @@ import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { getClinicById } from "@/lib/data";
 import Breadcrumbs from "@/components/breadcrumbs";
 
-function extractUrl(text: string | null, label: string) {
-  if (!text) return null;
-  const match = text.match(new RegExp(label + ":\\s*(https?:\\/\\/[^\\s]+)"));
-  return match?.[1] ?? null;
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -38,8 +32,8 @@ export default async function ClinicPage({
   const clinic = await getClinicById(clinicId);
   if (!clinic) notFound();
 
-  const website = extractUrl(clinic.description, "Официальный сайт");
-  const source = extractUrl(clinic.description, "Источник сведений");
+  const website = clinic.website;
+  const source = clinic.source;
   const mapLink = `https://yandex.ru/maps/?text=${encodeURIComponent(`${clinic.cityName}, ${clinic.address}`)}`;
 
   return (
