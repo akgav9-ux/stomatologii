@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "./index";
 import { cities, clinics, districts, regions } from "./schema";
 import { VERIFIED_CLINICS } from "../data/verified-clinics";
+import { CITY_DISTRICTS } from "../data/city-districts";
 
 const CITY_CATALOG = [
   { name: "Москва", slug: "moskva", region: "Москва" },
@@ -48,6 +49,23 @@ async function main() {
     }
 
     cityIds.set(item.slug, cityId);
+  }
+
+  // Сначала загружаем полный справочник районов, независимо от наличия клиник.
+  for (const [citySlug, cityDistricts] of Object.entries(CITY_DISTRICTS)) {
+    const cityId = cityIds.get(citySlug);
+    if (!cityId) throw new Error(`Не найден город для районов: ${citySlug}`);
+
+    for (const district of cityDistricts) {
+      const existingDistrict = await db.select({ id: districts.id }).from(districts)
+        .where(and(eq(districts.cityId, cityId), eq(districts.slug, district.slug))).limit(1);
+
+      if (existingDistrict[0]) {
+        await db.update(districts).set({ name: district.name }).where(eq(districts.id, existingDistrict[0].id));
+      } else {
+        await db.insert(districts).values({ cityId, name: district.name, slug: district.slug });
+      }
+    }
   }
 
   let insertedCount = 0;
