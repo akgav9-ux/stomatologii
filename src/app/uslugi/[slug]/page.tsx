@@ -21,11 +21,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getServiceBySlug(slug);
+  const [service, servicesWithCounts] = await Promise.all([getServiceBySlug(slug), getServicesWithCounts()]);
   if (!service) return {};
+  const serviceCount = servicesWithCounts.find((item) => item.slug === slug)?.clinicsCount ?? 0;
   return {
     title: `${service.name} — клиники и контакты | Стоматологии России`,
     description: service.description ?? undefined,
+    robots: serviceCount > 0 ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
 
@@ -102,11 +104,17 @@ export default async function ServicePage({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <ClinicExplorer
+        {count === 0 ? (
+          <div className="rounded-2xl border border-line bg-white p-6 text-center">
+            <h2 className="text-lg font-extrabold text-ink">Пока нет клиник с подтверждённой услугой «{service.name}»</h2>
+            <p className="mt-2 text-sm leading-6 text-mist">Мы не приписываем клиникам услуги без подтверждения. Каталог будет пополняться по мере проверки информации.</p>
+            <Link href="/goroda" className="mt-4 inline-flex rounded-full bg-aqua-600 px-5 py-2.5 text-sm font-bold text-white">Посмотреть клиники по городам</Link>
+          </div>
+        ) : <ClinicExplorer
           services={[]}
           serviceNames={serviceNames}
           lockedService={{ slug: service.slug, name: service.name }}
-        />
+        />}
       </section>
     </div>
   );
