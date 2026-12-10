@@ -5,6 +5,7 @@ import {
   getCityBySlug,
   getDistrictBySlug,
   getDistrictsWithCounts,
+  getCitiesWithCounts,
   getServiceNameMap,
   getServices,
 } from "@/lib/data";
@@ -20,11 +21,13 @@ export async function generateMetadata({
   const { slug, district } = await params;
   const city = await getCityBySlug(slug);
   if (!city) return {};
-  const d = await getDistrictBySlug(city.id, district);
+  const [d, districts] = await Promise.all([getDistrictBySlug(city.id, district), getDistrictsWithCounts(city.id)]);
   if (!d) return {};
+  const districtCount = districts.find((item) => item.slug === district)?.clinicsCount ?? 0;
   return {
     title: `Стоматологии — ${d.name} район, ${city.name}`,
     description: `Адреса и телефоны стоматологических клиник района ${d.name} города ${city.name}.`,
+    robots: districtCount > 0 ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
 
