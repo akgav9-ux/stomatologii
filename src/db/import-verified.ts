@@ -75,7 +75,7 @@ async function main() {
     }
 
     const existingCity = (await db.select({ id: cities.id }).from(cities)
-      .where(and(eq(cities.regionId, region.id), eq(cities.slug, item.slug))).limit(1))[0];
+      .where(eq(cities.slug, item.slug)).limit(1))[0];
     let cityId = existingCity?.id;
     if (!cityId) {
       const inserted = await db.insert(cities).values({
