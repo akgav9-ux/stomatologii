@@ -32,7 +32,7 @@ export default async function CitiesPage({ searchParams }: CitiesPageProps) {
 
   const clinicTotal = cities.reduce((sum, city) => sum + city.clinicsCount, 0);
   const regionTotal = new Set(cities.map((city) => city.region)).size;
-  const popularCities = [...cities].sort((a, b) => b.clinicsCount - a.clinicsCount).slice(0, 20);
+  const popularCities = [...cities].sort((a, b) => b.clinicsCount - a.clinicsCount);
   const popularServices = [...services].sort((a, b) => b.clinicsCount - a.clinicsCount);
 
   return (
@@ -81,7 +81,7 @@ export default async function CitiesPage({ searchParams }: CitiesPageProps) {
                 </Link>
               ))}
             </div>
-            <Link href="#top" className="mt-3 block text-center text-xs font-bold text-aqua-700">Все города ↑</Link>
+            <Link href="#top" className="mt-3 block text-center text-xs font-bold text-aqua-700">К списку регионов ↑</Link>
           </section>
           <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
             <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">Услуги</h2>
