@@ -76,25 +76,10 @@ export default async function CityPage({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Building2 className="h-4 w-4 text-aqua-500" />
-              {clinicWord(total)} · {districtsList.length}{" "}
-              {plural(districtsList.length, ["район", "района", "районов"])}
+              {clinicWord(total)}
             </span>
           </div>
 
-          <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-            {districtsList.map((d) => (
-              <Link
-                key={d.slug}
-                href={`/goroda/${city.slug}/${d.slug}`}
-                className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-bold text-ink-2 shadow-chip transition hover:border-aqua-400 hover:text-aqua-700"
-              >
-                {d.name}
-                <span className="rounded-full bg-frost px-1.5 text-[11px] font-bold text-mist">
-                  {d.clinicsCount}
-                </span>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -103,7 +88,7 @@ export default async function CityPage({
           <div className="min-w-0">
             <ClinicExplorer
               citySlug={city.slug}
-              districts={districtsList}
+              districts={[]}
               services={[]}
               serviceNames={serviceNames}
               initialService={initialService}
@@ -114,6 +99,7 @@ export default async function CityPage({
             regionCities={cityStats.filter((item) => item.region === city.region)}
             allCities={cityStats}
             services={cityServices}
+            districts={districtsList}
           />
         </div>
       </section>
