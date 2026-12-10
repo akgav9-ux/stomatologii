@@ -96,7 +96,6 @@ export default async function CityPage({
           </div>
           <CityDirectorySidebar
             city={{ name: city.name, slug: city.slug, region: city.region, clinicsCount: total }}
-            regionCities={cityStats.filter((item) => item.region === city.region)}
             allCities={cityStats}
             services={cityServices}
             districts={districtsList}
