@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
   const conds = [ilike(clinics.description, "%Источник сведений:%")];
   if (city) conds.push(eq(cities.slug, city));
   if (district) conds.push(eq(districts.slug, district));
-  if (service) conds.push(arrayContains(clinics.services, [service]));
+  if (service && service !== "stomatologicheskaya-klinika") conds.push(arrayContains(clinics.services, [service]));
   if (q) {
     const pattern = `%${q}%`;
     conds.push(or(ilike(clinics.name, pattern), ilike(clinics.address, pattern))!);
