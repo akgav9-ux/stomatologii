@@ -150,7 +150,7 @@ async function main() {
       priceFrom: 0,
       hours: "Уточняйте у клиники",
       is24: false,
-      services: ["stomatologicheskaya-klinika"] as string[],
+      services: [...new Set(["stomatologicheskaya-klinika", ...(item.services ?? [])])],
       description: details,
     };
 
