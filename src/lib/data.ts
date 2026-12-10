@@ -199,7 +199,7 @@ const staticClinics = VERIFIED_CLINICS.map((item, index) => {
     priceFrom: 0,
     hours: "Уточняйте у клиники",
     is24: false,
-    services: [] as string[],
+    services: ["stomatologicheskaya-klinika"],
     cityName: city.name,
     citySlug: city.slug,
     cityRegion: city.region,
@@ -222,7 +222,7 @@ export function searchStaticClinics(filters: {
   let rows = staticClinics.filter((clinic) => {
     if (filters.city && clinic.citySlug !== filters.city) return false;
     if (filters.district && clinic.districtSlug !== filters.district) return false;
-    if (filters.service) return false;
+    if (filters.service && !clinic.services.includes(filters.service)) return false;
     if (q && !`${clinic.name} ${clinic.address} ${clinic.phone}`.toLocaleLowerCase("ru").includes(q)) return false;
     return true;
   });
@@ -252,7 +252,7 @@ export const getServiceNameMap = cache(async () => {
 export const getServicesWithCounts = cache(
   async (): Promise<ServiceWithCount[]> => {
     const list = await getServices();
-    const arrays = db ? await db.select({ s: clinics.services }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%")) : [];
+    const arrays = db ? await db.select({ s: clinics.services }).from(clinics).where(ilike(clinics.description, "%Источник сведений:%")) : staticClinics.map((clinic) => ({ s: clinic.services }));
 
     const counts = new Map<string, number>();
 
@@ -262,6 +262,7 @@ export const getServicesWithCounts = cache(
       }
     }
 
+    counts.set("stomatologicheskaya-klinika", arrays.length);
     return list.map((s) => ({
       ...s,
       clinicsCount: counts.get(s.slug) ?? 0,
@@ -277,6 +278,7 @@ export const getServicesWithCountsForCity = cache(async (cityId: number): Promis
     : staticClinics.filter((clinic) => clinic.cityId === cityId).map((clinic) => ({ s: clinic.services }));
   const counts = new Map<string, number>();
   for (const row of rows) for (const slug of row.s) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  counts.set("stomatologicheskaya-klinika", rows.length);
   return list.map((service) => ({ ...service, clinicsCount: counts.get(service.slug) ?? 0 }))
     .filter((service) => service.clinicsCount > 0)
     .sort((a, b) => b.clinicsCount - a.clinicsCount || a.name.localeCompare(b.name, "ru"));
@@ -427,7 +429,7 @@ export type DistrictSearchOption = {
 export const getDistrictsForSearch = cache(async (): Promise<DistrictSearchOption[]> => {
   if (!db) {
     return [...staticDistrictByKey.values()].flatMap((district) => {
-      const city = STATIC_CITY_DEFS.find((item) => item.id === district.cityId);
+      const city = ALL_CITY_DEFS.find((item) => item.id === district.cityId);
       return city ? [{
         cityId: city.id,
         cityName: city.name,
