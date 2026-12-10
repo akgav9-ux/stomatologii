@@ -11,7 +11,7 @@ import {
   getServicesWithCountsForCity,
 } from "@/lib/data";
 import { cityLoc } from "@/lib/city-forms";
-import { clinicWord, plural } from "@/lib/format";
+import { clinicWord } from "@/lib/format";
 import Breadcrumbs from "@/components/breadcrumbs";
 import ClinicExplorer from "@/components/clinic-explorer";
 import CityDirectorySidebar from "@/components/city-directory-sidebar";
