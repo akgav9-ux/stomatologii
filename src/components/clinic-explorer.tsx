@@ -196,9 +196,11 @@ export default function ClinicExplorer({
         <ChevronDown className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
       </button>
 
-      <aside className={`${filtersOpen ? "block" : "hidden"} w-full shrink-0 lg:block lg:w-72`}>
-        <div className="lg:sticky lg:top-24">{filters}</div>
-      </aside>
+      {(lockedDistrict || districts.length > 0 || services.length > 0) && (
+        <aside className={`${filtersOpen ? "block" : "hidden"} w-full shrink-0 lg:block lg:w-72`}>
+          <div className="lg:sticky lg:top-24">{filters}</div>
+        </aside>
+      )}
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-3 rounded-3xl border border-line bg-white p-3">
