@@ -3,6 +3,7 @@ import { cache } from "react";
 import { and, asc, count, desc, eq, ilike, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { VERIFIED_CLINICS } from "@/data/verified-clinics";
+import { CITY_DISTRICTS } from "@/data/city-districts";
 import { cities, regions, clinics, districts, reviews, services } from "@/db/schema";
 
 export type CityWithCount = {
@@ -110,6 +111,20 @@ const STATIC_CITY_DEFS = [
 const staticCityBySlug = new Map<string, (typeof STATIC_CITY_DEFS)[number]>(STATIC_CITY_DEFS.map((city) => [city.slug, city]));
 const staticDistrictByKey = new Map<string, { id: number; cityId: number; name: string; slug: string }>();
 let nextDistrictId = 1;
+
+for (const city of STATIC_CITY_DEFS) {
+  for (const district of CITY_DISTRICTS[city.slug] ?? []) {
+    const key = `${city.slug}:${district.slug}`;
+    if (!staticDistrictByKey.has(key)) {
+      staticDistrictByKey.set(key, {
+        id: nextDistrictId++,
+        cityId: city.id,
+        name: district.name,
+        slug: district.slug,
+      });
+    }
+  }
+}
 
 for (const item of VERIFIED_CLINICS) {
   const city = staticCityBySlug.get(item.citySlug);
@@ -223,21 +238,15 @@ export const getCitiesWithCounts = cache(
   async (): Promise<CityWithCount[]> => {
     if (!db) {
       const clinicCounts = new Map<number, number>();
-      const districtCounts = new Map<number, Set<number>>();
       for (const clinic of staticClinics) {
         clinicCounts.set(clinic.cityId, (clinicCounts.get(clinic.cityId) ?? 0) + 1);
-        if (clinic.districtSlug !== "raion-ne-ukazan") {
-          const set = districtCounts.get(clinic.cityId) ?? new Set<number>();
-          set.add(clinic.districtId);
-          districtCounts.set(clinic.cityId, set);
-        }
       }
       return STATIC_CITY_DEFS.map((city) => ({
         ...city,
         image: null,
         isPopular: true,
         clinicsCount: clinicCounts.get(city.id) ?? 0,
-        districtsCount: districtCounts.get(city.id)?.size ?? 0,
+        districtsCount: [...staticDistrictByKey.values()].filter((district) => district.cityId === city.id && district.slug !== "raion-ne-ukazan").length,
       }));
     }
 
@@ -261,7 +270,6 @@ export const getCitiesWithCounts = cache(
         value: count(sql`distinct ${districts.id}`),
       })
       .from(districts)
-      .innerJoin(clinics, and(eq(clinics.districtId, districts.id), ilike(clinics.description, "%Источник сведений:%")))
       .where(ne(districts.slug, "raion-ne-ukazan"))
       .groupBy(districts.cityId);
 
