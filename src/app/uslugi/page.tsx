@@ -42,7 +42,7 @@ export default async function ServicesPage() {
               {s.description}
             </p>
             <p className="mt-4 flex items-center gap-1.5 text-[13px] font-bold text-aqua-700">
-              {clinicWord(s.clinicsCount)}
+              {s.clinicsCount > 0 ? clinicWord(s.clinicsCount) : "Нет подтверждённых карточек"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </p>
           </Link>
