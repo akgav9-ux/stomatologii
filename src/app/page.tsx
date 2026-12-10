@@ -99,15 +99,15 @@ export default async function HomePage() {
 
       {visibleServices.length > 0 && <HomeServiceCategories services={visibleServices.map((s) => ({ name: s.name, slug: s.slug, icon: s.icon, clinicsCount: s.clinicsCount }))} />}
 
-      <section className="mx-auto mt-12 max-w-7xl px-4 sm:mt-16 sm:px-6">
+      <section id="stats" className="mx-auto mt-12 max-w-7xl px-4 sm:mt-16 sm:px-6">
         <div className="grid gap-3 rounded-3xl border border-line bg-white p-5 sm:grid-cols-2 sm:p-7">
           <div className="flex items-center gap-4">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
               <Search className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-2xl font-extrabold leading-none text-ink">{formatNumber(stats.reviews)}+</p>
-              <p className="mt-1 text-sm font-semibold text-mist">Отзывов о клиниках</p>
+              <p className="text-2xl font-extrabold leading-none text-ink">{formatNumber(stats.clinics)}</p>
+              <p className="mt-1 text-sm font-semibold text-mist">Карточек клиник в каталоге</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -121,6 +121,13 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      <section id="for-clinics" className="mx-auto mt-12 max-w-7xl scroll-mt-24 px-4 pb-8 sm:px-6">
+        <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-extrabold text-ink">Представителям стоматологических клиник</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-2">
+            Мы формируем справочник клиник и проверяем опубликованные контактные сведения. Возможность самостоятельного добавления и обновления карточек появится после запуска кабинета клиники.
+          </p>
+        </div>
+      </section>
     </>
-  );
 }
