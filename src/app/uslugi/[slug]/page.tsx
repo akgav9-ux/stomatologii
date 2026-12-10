@@ -28,6 +28,7 @@ export async function generateMetadata({
     title: `${service.name} — клиники и контакты | Стоматологии России`,
     description: service.description ?? undefined,
     robots: serviceCount > 0 ? { index: true, follow: true } : { index: false, follow: true },
+    alternates: { canonical: `/uslugi/${slug}` },
   };
 }
 
