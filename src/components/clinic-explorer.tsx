@@ -62,6 +62,7 @@ export default function ClinicExplorer({
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     fetch(buildUrl(0))
       .then((r) => { if (!r.ok) throw new Error("Не удалось загрузить клиники"); return r.json(); })
