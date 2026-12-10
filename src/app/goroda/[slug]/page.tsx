@@ -22,11 +22,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const city = await getCityBySlug(slug);
+  const [city, cities] = await Promise.all([getCityBySlug(slug), getCitiesWithCounts()]);
   if (!city) return {};
+  const clinicCount = cities.find((item) => item.slug === slug)?.clinicsCount ?? 0;
   return {
     title: `Все стоматологии в ${cityLoc(city.slug, city.name)}: адреса, телефоны и услуги`,
-    description: `Каталог стоматологических клиник ${city.name}: адреса, телефоны, районы, услуги и карта,`
+    description: `Каталог стоматологических клиник ${city.name}: адреса, телефоны, районы, услуги и карта.`,
+    robots: clinicCount > 0 ? { index: true, follow: true } : { index: false, follow: true }
   };
 }
 
@@ -103,7 +105,7 @@ export default async function CityPage({
                 {servicesList.map((service) => (
                   <Link key={service.slug} href={`/goroda/${city.slug}?service=${service.slug}`}
                     className={`rounded-full border px-3.5 py-2 text-[13px] font-bold transition ${initialService === service.slug ? "border-aqua-500 bg-aqua-50 text-aqua-800" : "border-line bg-white text-ink-2 hover:border-aqua-400 hover:text-aqua-700"}`}>
-                    {service.name}<span className="ml-1.5 text-mist">{(cityServiceCounts.get(service.slug) ?? 0).toLocaleString("ru-RU")}</span>
+                    {service.name}<span className="ml-1.5 text-mist">{(cityServiceCounts.get(service.slug) ?? 0) > 0 ? (cityServiceCounts.get(service.slug) ?? 0).toLocaleString("ru-RU") : "нет данных"}</span>
                   </Link>
                 ))}
               </div>
