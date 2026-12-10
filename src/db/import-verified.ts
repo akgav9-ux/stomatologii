@@ -1,6 +1,8 @@
-import "dotenv/config";
+import { config } from "dotenv";
+
+config({ path: ".env.local" });
+config();
 import { and, eq, max } from "drizzle-orm";
-import { db } from "./index";
 import { cities, clinics, districts, regions } from "./schema";
 import { VERIFIED_CLINICS } from "../data/verified-clinics";
 import { CITY_DISTRICTS } from "../data/city-districts";
@@ -58,6 +60,7 @@ const CITY_CATALOG = [
 ] as const;
 
 async function main() {
+  const { db } = await import("./index");
   if (!db) throw new Error("DATABASE_URL не задан. Импорт остановлен.");
 
   const cityIds = new Map<string, number>();
