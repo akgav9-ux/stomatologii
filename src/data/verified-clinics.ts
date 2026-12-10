@@ -9,6 +9,7 @@ export type VerifiedClinicImport = {
   phone: string;
   website?: string;
   sourceUrl: string;
+  services?: string[];
 };
 
 // Только отдельные карточки с опубликованными адресами и телефонами.
@@ -16,9 +17,9 @@ export type VerifiedClinicImport = {
 export const VERIFIED_CLINICS: VerifiedClinicImport[] = [
   // Москва — Startsmile
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"ИнВайт Медикал",address:"ул. Мосфильмовская, 53",phone:"+7 (495) 161-20-70",sourceUrl:"https://www.startsmile.ru/stomatologii/"},
-  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Немецкий Имплантологический центр на Киевской",address:"наб. Тараса Шевченко, 1/2",phone:"+7 (495) 126-92-39",sourceUrl:"https://www.startsmile.ru/stomatologii/"},
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Немецкий Имплантологический центр на Киевской",address:"наб. Тараса Шевченко, 1/2",phone:"+7 (495) 126-92-39",sourceUrl:"https://www.startsmile.ru/stomatologii/",services:["implantatsiya-zubov"]},
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Academic Dentistry",address:"Университетский проспект, 16, стр. 1",phone:"+7 (495) 032-52-20",sourceUrl:"https://www.startsmile.ru/stomatologii/"},
-  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Детская стоматология AMBC kids",address:"Наставнический переулок, 17, стр. 1",phone:"+7 (499) 460-01-15",sourceUrl:"https://www.startsmile.ru/stomatologii/"},
+  {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Детская стоматология AMBC kids",address:"Наставнический переулок, 17, стр. 1",phone:"+7 (499) 460-01-15",sourceUrl:"https://www.startsmile.ru/stomatologii/",services:["detskaya-stomatologiya"]},
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"MaxTreat",address:"2-я Черногрязская ул., 6, корп. 2",phone:"+7 (495) 260-08-60",sourceUrl:"https://www.startsmile.ru/stomatologii/"},
   {city:"Москва",citySlug:"moskva",region:"Москва",district:"Район не указан",districtSlug:"raion-ne-ukazan",name:"Стоматология Глотова",address:"Стремянный переулок, 2",phone:"+7 (495) 089-26-14",sourceUrl:"https://www.startsmile.ru/stomatologii/"},
   // Санкт-Петербург — MedOrgInfo
