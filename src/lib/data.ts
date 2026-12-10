@@ -357,7 +357,7 @@ export const getCityBySlug = cache(async (slug: string) => {
     .where(eq(cities.slug, slug))
     .limit(1);
 
-  return rows[0] ?? staticCityBySlug.get(slug) ?? null;
+  return rows[0] ?? (() => { const fallback = staticCityBySlug.get(slug); return fallback ? { ...fallback, id: -fallback.id } : null; })();
 });
 
 export const getServiceBySlug = cache(async (slug: string) => {
