@@ -23,7 +23,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dentpoisk.ru"),
   title: "Стоматологии России — каталог стоматологических клиник",
   description:
-    "Справочник стоматологических клиник: адреса, телефоны и ссылки на источники. Поиск по городам и районам России.",
+    "Найдите стоматологическую клинику в своём городе. Каталог стоматологий России: адреса, телефоны, города и направления лечения.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://dentpoisk.ru/",
+    title: "Стоматологии России — найти стоматологическую клинику",
+    description: "Каталог стоматологических клиник России: поиск по городам, адреса, телефоны и направления лечения.",
+    siteName: "Стоматологии России",
+    locale: "ru_RU",
+  },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
