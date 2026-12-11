@@ -3,7 +3,7 @@ import { getCitiesWithCounts, getClinicIds, getDistrictsWithCounts, getServicesW
 
 export const dynamic = "force-dynamic";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://stomatologii.vercel.app").replace(/\/$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://dentpoisk.ru").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [cities, services, clinicIds] = await Promise.all([
