@@ -20,7 +20,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://stomatologii.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dentpoisk.ru"),
   title: "Стоматологии России — каталог стоматологических клиник",
   description:
     "Справочник стоматологических клиник: адреса, телефоны и ссылки на источники. Поиск по городам и районам России.",
