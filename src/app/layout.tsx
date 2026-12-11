@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { Manrope, Caveat } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
@@ -19,7 +20,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://stomatologii.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dentpoisk.ru"),
   title: "Стоматологии России — каталог стоматологических клиник",
   description:
     "Справочник стоматологических клиник: адреса, телефоны и ссылки на источники. Поиск по городам и районам России.",
@@ -37,6 +38,38 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
         <main className="flex-1">{children}</main>
         <Footer />
+
+        <Script id="yandex-metrika" strategy="afterInteractive">
+          {`(function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j=0; j<document.scripts.length; j++) {
+              if (document.scripts[j].src === r) return;
+            }
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],
+            k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+          })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=115011224", "ym");
+
+          ym(115011224, "init", {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+          });`}
+        </Script>
+        <noscript>
+          <div>
+            <img
+              src="https://mc.yandex.ru/watch/115011224"
+              alt=""
+              style={{ position: "absolute", left: "-9999px" }}
+            />
+          </div>
+        </noscript>
       </body>
     </html>
   );
