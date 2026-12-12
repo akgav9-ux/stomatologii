@@ -30,22 +30,11 @@ function AdSlot({ label }: { label: string }) {
  );
 }
 
-function UzonBanner() {
+function UzonImageBanner({ image, href, label }: { image: string; href: string; label: string }) {
  return (
-  <div className="relative flex min-h-[390px] w-full flex-col overflow-hidden rounded-xl border border-[#7658ff]/40 bg-[#10121B] p-4 text-white shadow-lg">
-   <div className="pointer-events-none absolute -right-12 -top-10 h-36 w-36 rounded-full bg-[#5C33F6]/40 blur-2xl"/>
-   <div className="relative">
-    <span className="inline-flex rounded-md bg-[#5C33F6] px-2.5 py-1 text-xs font-black tracking-[0.16em]">UZON</span>
-    <p className="mt-7 text-xl font-extrabold leading-tight">Твоя лента. Твои видео. Твоё общение.</p>
-    <p className="mt-3 text-sm leading-6 text-slate-300">Открывай интересные публикации, смотри клипы и видео в UZON.</p>
-   </div>
-   <div className="relative mt-auto space-y-2 pt-6">
-    <a href="https://uzon-app.vercel.app/home" target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center justify-center rounded-lg bg-[#5C33F6] px-3 py-2 text-sm font-bold text-white transition hover:bg-[#704fff]">Открыть UZON</a>
-    <a href="https://uzon-app.vercel.app/clips" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/20 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/10">Смотреть клипы</a>
-    <a href="https://uzon-app.vercel.app/videos" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/20 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/10">Смотреть видео</a>
-    <span className="block pt-1 text-center text-[10px] text-slate-400">Собственный проект</span>
-   </div>
-  </div>
+  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="group block w-full overflow-hidden rounded-xl border border-[#315bff]/30 bg-[#080d2b] shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+   <img src={image} alt={label} className="block h-auto w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+  </a>
  );
 }
 
@@ -60,7 +49,7 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
   <div className="relative mx-auto max-w-4xl px-4 py-10 sm:px-6">
    <aside aria-label="Рекламные места слева" className="absolute -left-[232px] top-[230px] hidden w-[200px] space-y-6 xl:block">
     <AdSlot label="Баннер 1"/>
-    <AdSlot label="Баннер 2"/>
+    <UzonImageBanner image="https://i.ibb.co/kVr0LcHY/b.webp" href="https://uzon-app.vercel.app/home" label="UZON — главная"/>
    </aside>
    <article className="w-full min-w-0">
     <Breadcrumbs items={[{label:"Главная",href:"/"},{label:"Публикации",href:"/sovety"},{label:article.title}]}/>
@@ -73,8 +62,8 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
     <Link href="/" className="mt-8 inline-flex rounded-full border border-line bg-white px-5 py-3 text-sm font-bold text-ink-2">На главную</Link>
    </article>
    <aside aria-label="Рекламные места справа" className="absolute -right-[232px] top-[230px] hidden w-[200px] space-y-6 xl:block">
-    <AdSlot label="Баннер 1"/>
-    <UzonBanner/>
+    <UzonImageBanner image="https://i.ibb.co/5x49cX9q/Max-a-600-1170-px.png" href="https://uzon-app.vercel.app/clips" label="UZON — клипы"/>
+    <UzonImageBanner image="https://i.ibb.co/5XZMzyWD/Max-a-600-1170-px.png" href="https://uzon-app.vercel.app/videos" label="UZON — видео"/>
    </aside>
   </div>
  );
