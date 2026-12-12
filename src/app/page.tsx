@@ -1,39 +1,23 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   getCitiesWithCounts,
   getDistrictsForSearch,
   getServicesWithCounts,
-  getStats,
 } from "@/lib/data";
-import { formatNumber } from "@/lib/format";
 import HeroSearch from "@/components/hero-search";
-import HomeRegionDirectory from "@/components/home-region-directory";
-import HomeServiceCategories from "@/components/home-service-categories";
 
 export default async function HomePage() {
-  const [cities, servicesList, stats, districts] = await Promise.all([
+  const [cities, servicesList, districts] = await Promise.all([
     getCitiesWithCounts(),
     getServicesWithCounts(),
-    getStats(),
     getDistrictsForSearch(),
   ]);
 
-  const regionGroups = Array.from(
-    cities.reduce((groups, city) => {
-      const group = groups.get(city.region) ?? [];
-      group.push(city);
-      groups.set(city.region, group);
-      return groups;
-    }, new Map<string, typeof cities>())
-  ).sort(([a], [b]) => a.localeCompare(b, "ru"));
-
-  const visibleServices = servicesList;
-
   return (
     <>
-      <section className="hero-bg overflow-hidden">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pb-16 lg:pt-14">
+      <section className="hero-bg min-h-[560px] overflow-hidden">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pb-16 lg:pt-14">
           <div>
             <h1 className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-[46px] lg:text-[54px]">
               Найдите стоматологию{" "}
@@ -57,82 +41,7 @@ export default async function HomePage() {
               Все города <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
-          <div className="relative mx-auto hidden w-full max-w-[420px] lg:block">
-            <div className="relative aspect-square overflow-hidden rounded-full bg-[#B9E6F4] shadow-lift ring-8 ring-white/70">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-woman.png"
-                alt="Улыбающаяся девушка"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-            <div className="absolute -bottom-2 right-4 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-lift backdrop-blur">
-              <p className="text-[20px] font-extrabold leading-none text-ink">{formatNumber(stats.clinics)}+</p>
-              <p className="mt-1 text-[11.5px] font-semibold text-mist">клиник в каталоге</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="regions" className="mx-auto mt-10 max-w-7xl px-4 sm:mt-16 sm:px-6">
-        <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white shadow-lift">
-            <MapPin className="h-5 w-5" />
-          </span>
-          <div>
-            <h2 className="text-[22px] font-extrabold tracking-tight text-ink sm:text-[26px]">Города России</h2>
-            <p className="mt-0.5 text-sm font-medium text-mist">Выберите регион и город</p>
-          </div>
-        </div>
-
-        {regionGroups.length > 0 ? (
-          <>
-            <HomeRegionDirectory regions={regionGroups.map(([name, regionCities]) => ({ name, cities: regionCities.map((city) => ({ name: city.name, slug: city.slug, clinicsCount: city.clinicsCount })) }))} />
-          </>
-        ) : (
-          <p className="rounded-2xl border border-line bg-white p-5 text-sm text-mist">
-            Города и регионы появятся здесь после загрузки географического каталога.
-          </p>
-        )}
-      </section>
-
-      {visibleServices.length > 0 && <HomeServiceCategories services={visibleServices.map((s) => ({ name: s.name, slug: s.slug, icon: s.icon, clinicsCount: s.clinicsCount }))} />}
-
-      <section className="mx-auto mt-12 max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:p-8">
-          <div><h2 className="text-xl font-extrabold text-ink">Справочник по стоматологии</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-ink-2">Подготовка к приёму, диагностика, этапы лечения и вопросы, которые стоит обсудить с врачом.</p></div>
-          <Link href="/sovety" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-aqua-600 px-5 py-3 text-sm font-bold text-white hover:bg-aqua-700">Читать советы <ArrowRight className="h-4 w-4" /></Link>
-        </div>
-      </section>
-      <section id="stats" className="mx-auto mt-12 max-w-7xl px-4 sm:mt-16 sm:px-6">
-        <div className="grid gap-3 rounded-3xl border border-line bg-white p-5 sm:grid-cols-2 sm:p-7">
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
-              <Search className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-2xl font-extrabold leading-none text-ink">{formatNumber(stats.clinics)}</p>
-              <p className="mt-1 text-sm font-semibold text-mist">Карточек клиник в каталоге</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-aqua-50 text-aqua-600">
-              <MapPin className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-2xl font-extrabold leading-none text-ink">{formatNumber(cities.length)}</p>
-              <p className="mt-1 text-sm font-semibold text-mist">Городов в справочнике</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="for-clinics" className="mx-auto mt-12 max-w-7xl scroll-mt-24 px-4 pb-8 sm:px-6">
-        <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
-          <h2 className="text-xl font-extrabold text-ink">Представителям стоматологических клиник</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-2">
-            Мы формируем справочник клиник и проверяем опубликованные контактные сведения. Возможность самостоятельного добавления и обновления карточек появится после запуска кабинета клиники.
-          </p>
+          {/* Правая колонка намеренно оставлена пустой для будущего блока. */}
         </div>
       </section>
     </>
