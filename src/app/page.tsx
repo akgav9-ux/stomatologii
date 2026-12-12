@@ -53,7 +53,7 @@ export default async function HomePage() {
                   <p className="mt-1 max-w-2xl text-sm leading-6 text-ink-2">Статьи, разборы и интересные материалы о стоматологии.</p>
                 </div>
                 <div className="mt-6 space-y-4">
-                  {articles.slice(0, 3).map((article) => (
+                  {articles.slice(0, 10).map((article) => (
                     <article key={article.id} className="flex min-h-[150px] flex-col overflow-hidden rounded-xl transition duration-200 hover:bg-blue-50/30 hover:shadow-[0_0_18px_rgba(59,130,246,0.14)] sm:flex-row">
                       <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
                         <h3 className="line-clamp-2 text-base font-extrabold leading-snug text-blue-600 sm:text-xl">
