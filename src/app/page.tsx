@@ -31,7 +31,7 @@ export default async function HomePage() {
               Найдите стоматологию{" "}
               <span className="text-gradient">в своём городе</span>
             </h1>
-            <p className="mt-4 max-w-lg text-[16px] font-medium leading-relaxed text-ink-2 sm:text-[17px]">
+            <p className="mt-4 max-w-lg text-[16px] font-medium leading-relaxed text-ink-2">
               Клиники, адреса и контакты в городах России
             </p>
             <div className="mt-7 max-w-3xl">
@@ -44,6 +44,61 @@ export default async function HomePage() {
             <Link href="/goroda" className="mt-5 inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-white px-5 py-2.5 text-sm font-extrabold text-aqua-700 transition hover:border-aqua-400 hover:bg-aqua-50">
               Все города <ArrowRight className="h-4 w-4" />
             </Link>
-          </>
+
+            {articles.length > 0 && (
+              <section className="mt-12 rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-7">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-aqua-700">Журнал DentPoisk</p>
+                    <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Полезное о здоровье зубов</h2>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-2">Статьи, разборы и интересные материалы о стоматологии.</p>
+                  </div>
+                  <Link href="/publikacii" className="inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800">Все публикации <ArrowRight className="h-4 w-4" /></Link>
+                </div>
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                  {articles.slice(0, 2).map((article) => (
+                    <Link key={article.id} href={`/publikacii/${article.slug}`} className="group overflow-hidden rounded-xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-md">
+                      {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt="" className="h-52 w-full object-cover" /> : <div className="flex h-52 items-center justify-center bg-gradient-to-br from-aqua-50 to-sky-100 text-4xl text-aqua-600">✦</div>}
+                      <div className="p-5">
+                        <h3 className="text-xl font-extrabold leading-snug text-ink group-hover:text-aqua-700">{article.title}</h3>
+                        {article.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-6 text-ink-2">{article.excerpt}</p>}
+                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700">Читать <ArrowRight className="h-4 w-4" /></span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+
+          <aside className="space-y-4">
+            <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
+              <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">Города</h2>
+              <div className="mt-2 divide-y divide-slate-100">
+                {popularCities.map((city) => (
+                  <Link key={city.slug} href={`/goroda/${city.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs transition hover:text-aqua-700">
+                    <span className="truncate">{city.name}</span>
+                    <span className="shrink-0 text-[11px] tabular-nums text-mist">{formatNumber(city.clinicsCount)}</span>
+                  </Link>
+                ))}
+              </div>
+              <Link href="/goroda#top" className="mt-3 block text-center text-xs font-bold text-aqua-700">К списку регионов ↑</Link>
+            </section>
+            <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
+              <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">Услуги</h2>
+              <div className="mt-2 divide-y divide-slate-100">
+                {popularServices.map((service) => (
+                  <Link key={service.slug} href={`/uslugi/${service.slug}`} className="flex items-center justify-between gap-2 py-2 text-xs transition hover:text-aqua-700">
+                    <span className="truncate">{service.name}</span>
+                    <span className="shrink-0 text-[11px] tabular-nums text-mist">{service.clinicsCount > 0 ? formatNumber(service.clinicsCount) : "нет данных"}</span>
+                  </Link>
+                ))}
+              </div>
+              <Link href="/uslugi" className="mt-3 flex items-center justify-center gap-1 text-xs font-bold text-aqua-700">Все услуги <ArrowRight className="h-3 w-3" /></Link>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </>
   );
 }
