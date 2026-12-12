@@ -47,10 +47,22 @@ export async function listArticles(publishedOnly = true) {
 
 export async function getArticle(slug: string) {
   await ensureArticlesTable();
+  // Next.js may pass a percent-encoded Cyrillic segment in some runtimes.
+  // Check both the received value and its decoded form so published posts
+  // remain reachable regardless of URL encoding.
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    decodedSlug = slug;
+  }
   const result = await pool!.query(
     `SELECT id, slug, title, excerpt, content, source, source_url, published,
       created_at, updated_at, (cover_data IS NOT NULL) AS has_cover
-     FROM editorial_articles WHERE slug = $1 LIMIT 1`, [slug]
+     FROM editorial_articles
+     WHERE slug = $1 OR slug = $2
+     LIMIT 1`,
+    [slug, decodedSlug]
   );
   return (result.rows[0] as Article | undefined) ?? null;
 }
