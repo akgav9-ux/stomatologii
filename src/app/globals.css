@@ -114,3 +114,23 @@ body {
   border: 2px solid #16b5d2;
   animation: pulse-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
+
+
+.article-content h2 {
+  margin: 2rem 0 0.75rem;
+  color: #13264b;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.article-content p { margin: 0.9rem 0; }
+.article-content strong { color: #13264b; font-weight: 800; }
+.article-content blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid #16b5d2;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #effcfe;
+  padding: 1rem 1.25rem;
+  color: #3e4c74;
+}
+.article-content a { color: #0b7692; text-decoration: underline; text-underline-offset: 3px; }
