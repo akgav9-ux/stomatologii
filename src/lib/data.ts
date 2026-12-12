@@ -57,6 +57,10 @@ const ALL_CITY_DEFS = [
   ...EXTRA_CITY_DEFS.map(([name, slug, region], index) => ({ id: 1000 + index, name, slug, region })),
 ].filter((city, index, all) => all.findIndex((item) => item.slug === city.slug) === index);
 
+export function getNavigationCities() {
+  return ALL_CITY_DEFS;
+}
+
 const CATALOG_SERVICES = CATALOG_SERVICE_DEFS.map(([name, slug, icon, description], index) => ({
   id: -100 - index, name, slug, icon, priceFrom: 0, description,
 }));
