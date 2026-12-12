@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SEO_GUIDES } from "@/data/seo-guides";
+import { listArticles } from "@/lib/posts-db";
 import { getCitiesWithCounts, getClinicIds, getDistrictsWithCounts, getServicesWithCounts } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -7,10 +8,11 @@ export const dynamic = "force-dynamic";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://dentpoisk.ru").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [cities, services, clinicIds] = await Promise.all([
+  const [cities, services, clinicIds, articles] = await Promise.all([
     getCitiesWithCounts(),
     getServicesWithCounts(),
     getClinicIds(),
+    listArticles(true).catch(() => []),
   ]);
 
   const populatedCities = cities.filter((city) => city.clinicsCount > 0);
@@ -55,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...districtGroups.flat(),
     ...serviceEntries,
     ...SEO_GUIDES.map((guide) => ({ url: `${siteUrl}/sovety/${guide.slug}`, changeFrequency: "monthly" as const, priority: 0.55 })),
+    ...articles.map((article) => ({ url: `${siteUrl}/publikacii/${article.slug}`, lastModified: article.updated_at, changeFrequency: "monthly" as const, priority: 0.65 })),
     ...clinicEntries,
   ];
 }
