@@ -74,7 +74,7 @@ export default async function HomePage() {
                         {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full min-h-[150px] w-full object-cover" /> : <div className="flex h-full min-h-[150px] items-center justify-center text-3xl text-aqua-600">✦</div>}
                       </div>
                     </article>
-                  ))}}
+                  ))}
                 </div>
               </section>
             )}
