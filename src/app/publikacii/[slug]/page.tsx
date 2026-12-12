@@ -39,10 +39,9 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
  const {slug}=await params;const article=await getArticle(slug);if(!article||!article.published)notFound();
  return (
   <div className="relative mx-auto max-w-4xl px-4 py-10 sm:px-6">
-   <aside aria-label="Рекламные места слева" className="absolute -left-[156px] top-[230px] hidden w-[124px] space-y-6 xl:block">
+   <aside aria-label="Рекламные места слева" className="absolute -left-[232px] top-[230px] hidden w-[200px] space-y-6 xl:block">
     <AdSlot label="Баннер 1"/>
     <AdSlot label="Баннер 2"/>
-    <AdSlot label="Баннер 3"/>
    </aside>
    <article className="w-full min-w-0">
     <Breadcrumbs items={[{label:"Главная",href:"/"},{label:"Публикации",href:"/sovety"},{label:article.title}]}/>
@@ -54,7 +53,7 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
     {article.source&&<p className="mt-5 text-sm text-ink-2">Источник: {article.source}{article.source_url&&<> · <a href={article.source_url} target="_blank" rel="nofollow noopener noreferrer" className="font-bold text-aqua-700">Перейти к источнику</a></>}</p>}
     <Link href="/" className="mt-8 inline-flex rounded-full border border-line bg-white px-5 py-3 text-sm font-bold text-ink-2">На главную</Link>
    </article>
-   <aside aria-label="Рекламные места справа" className="absolute -right-[156px] top-[230px] hidden w-[124px] space-y-6 xl:block">
+   <aside aria-label="Рекламные места справа" className="absolute -right-[232px] top-[230px] hidden w-[200px] space-y-6 xl:block">
     <AdSlot label="Баннер 1"/>
     <AdSlot label="Баннер 2"/>
    </aside>
