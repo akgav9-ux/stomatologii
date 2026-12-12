@@ -5,7 +5,7 @@ import { Manrope, Caveat } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import { getCitiesWithCounts, getServices } from "@/lib/data";
+import { getNavigationCities, getServices } from "@/lib/data";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [cities, services] = await Promise.all([getCitiesWithCounts(), getServices()]);
+  const [cities, services] = await Promise.all([Promise.resolve(getNavigationCities()), getServices()]);
 
   return (
     <html lang="ru" className={`${manrope.variable} ${caveat.variable}`}>
