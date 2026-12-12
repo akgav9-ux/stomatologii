@@ -57,25 +57,30 @@ export default async function HomePage() {
                 </div>
                 <div className="mt-6 space-y-4">
                   {articles.slice(0, 3).map((article) => (
-                    <article key={article.id} className="flex min-h-[150px] overflow-hidden rounded-xl border border-line bg-white transition hover:shadow-md">
+                    <article key={article.id} className="flex min-h-[150px] flex-col overflow-hidden rounded-xl border border-line bg-white transition hover:shadow-md sm:flex-row">
                       <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
-                        <h3 className="text-lg font-extrabold leading-snug text-ink sm:text-xl">
-                          <Link href={`/publikacii/${article.slug}`} className="transition hover:text-aqua-700">{article.title}</Link>
+                        <h3 className="text-base font-extrabold leading-snug text-ink sm:text-xl sm:text-blue-600">
+                          <Link href={`/publikacii/${article.slug}`} className="transition hover:text-blue-700">{article.title}</Link>
                         </h3>
-                        {article.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink-2">{article.excerpt}</p>}
-                        <Link href={`/publikacii/${article.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800">Читать статью <ArrowRight className="h-4 w-4" /></Link>
+                        <div className="mt-2 flex min-w-0 items-start gap-3 sm:block">
+                          {article.excerpt && <p className="min-w-0 flex-1 line-clamp-2 text-xs leading-5 text-ink-2 sm:line-clamp-3 sm:text-sm sm:leading-6">{article.excerpt}</p>}
+                          <div className="h-[76px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-aqua-50 to-sky-100 sm:hidden">
+                            {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-2xl text-aqua-600">✦</div>}
+                          </div>
+                        </div>
+                        <Link href={`/publikacii/${article.slug}`} className="mt-3 hidden items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800 sm:inline-flex">Читать статью <ArrowRight className="h-4 w-4" /></Link>
                       </div>
-                      <div className="w-[34%] shrink-0 self-stretch bg-gradient-to-br from-aqua-50 to-sky-100 sm:w-[30%]">
+                      <div className="hidden w-[34%] shrink-0 self-stretch bg-gradient-to-br from-aqua-50 to-sky-100 sm:block sm:w-[30%]">
                         {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full min-h-[150px] w-full object-cover" /> : <div className="flex h-full min-h-[150px] items-center justify-center text-3xl text-aqua-600">✦</div>}
                       </div>
                     </article>
-                  ))}
+                  ))}}
                 </div>
               </section>
             )}
           </div>
 
-          <aside className="space-y-4">
+          <aside className="hidden space-y-4 lg:block">
             <section className="rounded-xl border border-line bg-white p-4 shadow-sm">
               <h2 className="border-b-2 border-aqua-500 pb-2 text-sm font-extrabold text-ink">Города</h2>
               <div className="mt-2 divide-y divide-slate-100">
