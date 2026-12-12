@@ -55,16 +55,20 @@ export default async function HomePage() {
                   </div>
                   <Link href="/publikacii" className="inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800">Все публикации <ArrowRight className="h-4 w-4" /></Link>
                 </div>
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  {articles.slice(0, 2).map((article) => (
-                    <Link key={article.id} href={`/publikacii/${article.slug}`} className="group overflow-hidden rounded-xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-md">
-                      {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt="" className="h-52 w-full object-cover" /> : <div className="flex h-52 items-center justify-center bg-gradient-to-br from-aqua-50 to-sky-100 text-4xl text-aqua-600">✦</div>}
-                      <div className="p-5">
-                        <h3 className="text-xl font-extrabold leading-snug text-ink group-hover:text-aqua-700">{article.title}</h3>
-                        {article.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-6 text-ink-2">{article.excerpt}</p>}
-                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700">Читать <ArrowRight className="h-4 w-4" /></span>
+                <div className="mt-6 space-y-4">
+                  {articles.slice(0, 3).map((article) => (
+                    <article key={article.id} className="flex min-h-[150px] overflow-hidden rounded-xl border border-line bg-white transition hover:shadow-md">
+                      <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+                        <h3 className="text-lg font-extrabold leading-snug text-ink sm:text-xl">
+                          <Link href={`/publikacii/${article.slug}`} className="transition hover:text-aqua-700">{article.title}</Link>
+                        </h3>
+                        {article.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink-2">{article.excerpt}</p>}
+                        <Link href={`/publikacii/${article.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800">Читать статью <ArrowRight className="h-4 w-4" /></Link>
                       </div>
-                    </Link>
+                      <div className="w-[34%] shrink-0 self-stretch bg-gradient-to-br from-aqua-50 to-sky-100 sm:w-[30%]">
+                        {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full min-h-[150px] w-full object-cover" /> : <div className="flex h-full min-h-[150px] items-center justify-center text-3xl text-aqua-600">✦</div>}
+                      </div>
+                    </article>
                   ))}
                 </div>
               </section>
