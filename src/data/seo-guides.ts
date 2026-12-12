@@ -6,8 +6,8 @@ export type SeoGuide = {
   serviceSlug: string;
   intent: string;
   intro: string;
-  points: string[];
-  questions: string[];
+  points: readonly string[];
+  questions: readonly string[];
   note: string;
 };
 
