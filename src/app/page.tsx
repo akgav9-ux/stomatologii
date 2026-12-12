@@ -47,13 +47,10 @@ export default async function HomePage() {
 
             {articles.length > 0 && (
               <section className="mt-12 p-1 sm:p-2">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-aqua-700">Журнал DentPoisk</p>
-                    <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Полезное о здоровье зубов</h2>
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-2">Статьи, разборы и интересные материалы о стоматологии.</p>
-                  </div>
-                  <Link href="/publikacii" className="inline-flex items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800">Все публикации <ArrowRight className="h-4 w-4" /></Link>
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-aqua-700">Журнал DentPoisk</p>
+                  <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Полезное о здоровье зубов</h2>
+                  <p className="mt-1 max-w-2xl text-sm leading-6 text-ink-2">Статьи, разборы и интересные материалы о стоматологии.</p>
                 </div>
                 <div className="mt-6 space-y-4">
                   {articles.slice(0, 3).map((article) => (
@@ -63,18 +60,21 @@ export default async function HomePage() {
                           <Link href={`/publikacii/${article.slug}`} className="transition hover:text-blue-700">{article.title}</Link>
                         </h3>
                         <div className="mt-2 flex min-w-0 items-start gap-3 sm:block">
-                          {article.excerpt && <p className="min-w-0 flex-1 line-clamp-2 text-xs leading-5 text-ink-2 sm:line-clamp-3 sm:text-sm sm:leading-6">{article.excerpt}</p>}
+                          {article.excerpt && <p className="min-w-0 flex-1 line-clamp-4 text-xs leading-5 text-ink-2 sm:line-clamp-4 sm:text-sm sm:leading-6">{article.excerpt}</p>}
                           <div className="h-[76px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-aqua-50 to-sky-100 sm:hidden">
                             {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-2xl text-aqua-600">✦</div>}
                           </div>
                         </div>
                         <Link href={`/publikacii/${article.slug}`} className="mt-3 hidden items-center gap-2 text-sm font-extrabold text-aqua-700 hover:text-aqua-800 sm:inline-flex">Читать статью <ArrowRight className="h-4 w-4" /></Link>
                       </div>
-                      <div className="hidden w-[34%] shrink-0 self-stretch bg-gradient-to-br from-aqua-50 to-sky-100 sm:block sm:w-[30%]">
-                        {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full min-h-[150px] w-full object-cover" /> : <div className="flex h-full min-h-[150px] items-center justify-center text-3xl text-aqua-600">✦</div>}
+                      <div className="hidden h-[150px] w-[220px] shrink-0 self-center overflow-hidden rounded-xl bg-gradient-to-br from-aqua-50 to-sky-100 sm:block">
+                        {article.has_cover ? <img src={`/api/articles/${article.slug}/image`} alt={article.title} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-3xl text-aqua-600">✦</div>}
                       </div>
                     </article>
                   ))}
+                </div>
+                <div className="mt-5">
+                  <Link href="/publikacii" className="inline-flex items-center gap-2 text-sm font-extrabold text-blue-600 transition hover:text-blue-700">Все публикации <ArrowRight className="h-4 w-4" /></Link>
                 </div>
               </section>
             )}
