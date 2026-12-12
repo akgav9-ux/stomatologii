@@ -99,6 +99,12 @@ export default async function HomePage() {
 
       {visibleServices.length > 0 && <HomeServiceCategories services={visibleServices.map((s) => ({ name: s.name, slug: s.slug, icon: s.icon, clinicsCount: s.clinicsCount }))} />}
 
+      <section className="mx-auto mt-12 max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+          <div><h2 className="text-xl font-extrabold text-ink">Справочник по стоматологии</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-ink-2">Подготовка к приёму, диагностика, этапы лечения и вопросы, которые стоит обсудить с врачом.</p></div>
+          <Link href="/sovety" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-aqua-600 px-5 py-3 text-sm font-bold text-white hover:bg-aqua-700">Читать советы <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      </section>
       <section id="stats" className="mx-auto mt-12 max-w-7xl px-4 sm:mt-16 sm:px-6">
         <div className="grid gap-3 rounded-3xl border border-line bg-white p-5 sm:grid-cols-2 sm:p-7">
           <div className="flex items-center gap-4">
