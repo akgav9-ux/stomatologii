@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { getCitiesWithCounts } from "@/lib/data";
 import { LogoMark } from "@/components/icons";
 
-export default async function Footer() {
-  const cities = await getCitiesWithCounts();
+export default function Footer() {
+  const cities = [
+    { name: "Москва", slug: "moskva" },
+    { name: "Санкт-Петербург", slug: "sankt-peterburg" },
+    { name: "Краснодар", slug: "krasnodar" },
+    { name: "Екатеринбург", slug: "ekaterinburg" },
+    { name: "Казань", slug: "kazan" },
+    { name: "Новосибирск", slug: "novosibirsk" },
+  ];
 
   return (
     <footer className="mt-20 bg-night text-white">

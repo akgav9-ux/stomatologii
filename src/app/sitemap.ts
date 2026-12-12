@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SEO_GUIDES } from "@/data/seo-guides";
 import { getCitiesWithCounts, getClinicIds, getDistrictsWithCounts, getServicesWithCounts } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cityEntries,
     ...districtGroups.flat(),
     ...serviceEntries,
+    ...SEO_GUIDES.map((guide) => ({ url: `${siteUrl}/sovety/${guide.slug}`, changeFrequency: "monthly" as const, priority: 0.55 })),
     ...clinicEntries,
   ];
 }
