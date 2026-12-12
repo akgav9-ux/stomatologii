@@ -46,7 +46,7 @@ export default async function HomePage() {
             </Link>
 
             {articles.length > 0 && (
-              <section className="mt-12 rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-7">
+              <section className="mt-12 p-1 sm:p-2">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-wider text-aqua-700">Журнал DentPoisk</p>
@@ -57,9 +57,9 @@ export default async function HomePage() {
                 </div>
                 <div className="mt-6 space-y-4">
                   {articles.slice(0, 3).map((article) => (
-                    <article key={article.id} className="flex min-h-[150px] flex-col overflow-hidden rounded-xl border border-line bg-white transition hover:shadow-md sm:flex-row">
+                    <article key={article.id} className="flex min-h-[150px] flex-col overflow-hidden rounded-xl transition duration-200 hover:bg-blue-50/30 hover:shadow-[0_0_18px_rgba(59,130,246,0.14)] sm:flex-row">
                       <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
-                        <h3 className="text-base font-extrabold leading-snug text-ink sm:text-xl sm:text-blue-600">
+                        <h3 className="line-clamp-2 text-base font-extrabold leading-snug text-blue-600 sm:text-xl">
                           <Link href={`/publikacii/${article.slug}`} className="transition hover:text-blue-700">{article.title}</Link>
                         </h3>
                         <div className="mt-2 flex min-w-0 items-start gap-3 sm:block">
