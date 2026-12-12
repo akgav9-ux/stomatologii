@@ -14,7 +14,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     );
     const row = result.rows[0];
     if (!row?.cover_data) return new NextResponse(null, { status: 404 });
-    return new NextResponse(row.cover_data, {
+    return new NextResponse(new Uint8Array(row.cover_data), {
       headers: { "Content-Type": row.cover_type || "image/jpeg", "Cache-Control": "public, max-age=3600" },
     });
   } catch { return new NextResponse(null, { status: 404 }); }
