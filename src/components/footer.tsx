@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, MessageCircle, Send } from "lucide-react";
 import { LogoMark } from "@/components/icons";
 
 export default function Footer() {
@@ -55,12 +55,35 @@ export default function Footer() {
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-aqua-300 hover:text-aqua-200">
               © OpenStreetMap contributors · ODbL <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <Link
-              href="/#for-clinics"
-              className="mt-6 inline-block rounded-full bg-white/10 px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-white/20"
-            >
-              Добавить клинику в каталог
-            </Link>
+
+            <section id="for-clinics" className="mt-7 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
+              <h2 className="text-sm font-extrabold text-white">Добавить клинику в каталог</h2>
+              <p className="mt-2 text-[13px] leading-relaxed text-white/65">
+                Напишите нам в удобном мессенджере — поможем добавить клинику или обновить информацию.
+              </p>
+              <div className="mt-4 flex items-center gap-3">
+                <a
+                  href="https://wa.me/79673448484"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Написать в WhatsApp"
+                  title="WhatsApp"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:scale-105 hover:bg-[#20bd5a]"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                </a>
+                <a
+                  href="https://t.me/OnlineSupportRu"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Написать в Telegram"
+                  title="Telegram"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#229ED9] text-white transition hover:scale-105 hover:bg-[#168ac2]"
+                >
+                  <Send className="h-5 w-5" />
+                </a>
+              </div>
+            </section>
           </div>
         </div>
 
