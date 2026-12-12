@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { getCitiesWithCounts } from "@/lib/data";
+import { getNavigationCities } from "@/lib/data";
 import { LogoMark } from "@/components/icons";
 
-export default async function Footer() {
-  const cities = await getCitiesWithCounts();
+export default function Footer() {
+  const cities = getNavigationCities();
 
   return (
     <footer className="mt-20 bg-night text-white">
