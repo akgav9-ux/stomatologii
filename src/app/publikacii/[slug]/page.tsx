@@ -38,6 +38,25 @@ function UzonImageBanner({ image, href, label }: { image: string; href: string; 
  );
 }
 
+function UzonBanner() {
+ return (
+  <div className="relative flex min-h-[390px] w-full flex-col overflow-hidden rounded-xl border border-[#7658ff]/40 bg-[#10121B] p-4 text-white shadow-lg">
+   <div className="pointer-events-none absolute -right-12 -top-10 h-36 w-36 rounded-full bg-[#5C33F6]/40 blur-2xl"/>
+   <div className="relative">
+    <span className="inline-flex rounded-md bg-[#5C33F6] px-2.5 py-1 text-xs font-black tracking-[0.16em]">UZON</span>
+    <p className="mt-7 text-xl font-extrabold leading-tight">Твоя лента. Твои видео. Твоё общение.</p>
+    <p className="mt-3 text-sm leading-6 text-slate-300">Открывай интересные публикации, смотри клипы и видео в UZON.</p>
+   </div>
+   <div className="relative mt-auto space-y-2 pt-6">
+    <a href="https://uzon-app.vercel.app/home" target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center justify-center rounded-lg bg-[#5C33F6] px-3 py-2 text-sm font-bold text-white transition hover:bg-[#704fff]">Открыть UZON</a>
+    <a href="https://uzon-app.vercel.app/clips" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/20 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/10">Смотреть клипы</a>
+    <a href="https://uzon-app.vercel.app/videos" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/20 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-white/10">Смотреть видео</a>
+    <span className="block pt-1 text-center text-[10px] text-slate-400">Собственный проект</span>
+   </div>
+  </div>
+ );
+}
+
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const {slug}=await params;const article=await getArticle(slug);if(!article||!article.published)return {};
  return {title:article.title+" — DentPoisk",description:article.excerpt||article.title,alternates:{canonical:"/publikacii/"+slug},openGraph:{title:article.title,description:article.excerpt||article.title,images:article.has_cover?["/api/articles/"+slug+"/image"]:[]}};
@@ -48,8 +67,9 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
  return (
   <div className="relative mx-auto max-w-4xl px-4 py-10 sm:px-6">
    <aside aria-label="Рекламные места слева" className="absolute -left-[232px] top-[230px] hidden w-[200px] space-y-6 xl:block">
-    <AdSlot label="Баннер 1"/>
+    <AdSlot label="Свободное место для рекламы клиники"/>
     <UzonImageBanner image="https://i.ibb.co/kVr0LcHY/b.webp" href="https://uzon-app.vercel.app/home" label="UZON — главная"/>
+    <UzonBanner/>
    </aside>
    <article className="w-full min-w-0">
     <Breadcrumbs items={[{label:"Главная",href:"/"},{label:"Публикации",href:"/sovety"},{label:article.title}]}/>
