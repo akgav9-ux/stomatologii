@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { getArticle } from "@/lib/posts-db";
+import FloatingUzonBanners from "@/components/floating-uzon-banners";
 
 export const dynamic = "force-dynamic";
 
@@ -17,33 +18,6 @@ function renderText(source: string) {
   if(line.startsWith("- "))return "<p>• "+inline(line.slice(2))+"</p>";
   return line.trim() ? "<p>"+inline(line)+"</p>" : "";
  }).join("");
-}
-
-function UzonImageBanner({ image, href, label }: { image: string; href: string; label: string }) {
- return (
-  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="group block h-full min-h-0 w-full overflow-hidden rounded-xl border border-[#315bff]/30 bg-[#080d2b] shadow-lg transition hover:shadow-xl">
-   <img src={image} alt={label} className="block h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]" />
-  </a>
- );
-}
-
-function UzonBanner() {
- return (
-  <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border border-[#7658ff]/40 bg-[#10121B] p-3 text-white shadow-lg">
-   <div className="pointer-events-none absolute -right-12 -top-10 h-36 w-36 rounded-full bg-[#5C33F6]/40 blur-2xl"/>
-   <div className="relative">
-    <span className="inline-flex rounded-md bg-[#5C33F6] px-2.5 py-1 text-xs font-black tracking-[0.16em]">UZON</span>
-    <p className="mt-3 text-base font-extrabold leading-tight">Твоя лента. Твои видео. Твоё общение.</p>
-    <p className="mt-2 text-xs leading-5 text-slate-300">Открывай интересные публикации, смотри клипы и видео в UZON.</p>
-   </div>
-   <div className="relative mt-auto space-y-1.5 pt-3">
-    <a href="https://uzon-app.vercel.app/home" target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center justify-center rounded-lg bg-[#5C33F6] px-2 py-2 text-xs font-bold text-white transition hover:bg-[#704fff]">Открыть UZON</a>
-    <a href="https://uzon-app.vercel.app/clips" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/20 px-2 py-1.5 text-center text-[11px] font-semibold text-white transition hover:bg-white/10">Смотреть клипы</a>
-    <a href="https://uzon-app.vercel.app/videos" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/20 px-2 py-1.5 text-center text-[11px] font-semibold text-white transition hover:bg-white/10">Смотреть видео</a>
-    <span className="block pt-1 text-center text-[9px] text-slate-400">Собственный проект</span>
-   </div>
-  </div>
- );
 }
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
@@ -65,14 +39,7 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
     {article.source&&<p className="mt-5 text-sm text-ink-2">Источник: {article.source}{article.source_url&&<> · <a href={article.source_url} target="_blank" rel="nofollow noopener noreferrer" className="font-bold text-aqua-700">Перейти к источнику</a></>}</p>}
     <Link href="/" className="mt-8 inline-flex rounded-full border border-line bg-white px-5 py-3 text-sm font-bold text-ink-2">На главную</Link>
    </article>
-   <aside aria-label="Рекламные места слева" className="fixed left-[calc(50%-680px)] top-20 bottom-4 z-40 hidden w-[200px] grid-rows-2 gap-3 min-[1400px]:grid">
-    <UzonImageBanner image="https://i.ibb.co/kVr0LcHY/b.webp" href="https://uzon-app.vercel.app/home" label="UZON — главная"/>
-    <UzonBanner/>
-   </aside>
-   <aside aria-label="Рекламные места справа" className="fixed right-[calc(50%-680px)] top-20 bottom-4 z-40 hidden w-[200px] grid-rows-2 gap-3 min-[1400px]:grid">
-    <UzonImageBanner image="https://i.ibb.co/5x49cX9q/Max-a-600-1170-px.png" href="https://uzon-app.vercel.app/clips" label="UZON — клипы"/>
-    <UzonImageBanner image="https://i.ibb.co/5XZMzyWD/Max-a-600-1170-px.png" href="https://uzon-app.vercel.app/videos" label="UZON — видео"/>
-   </aside>
+   <FloatingUzonBanners />
   </div>
  );
 }
