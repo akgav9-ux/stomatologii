@@ -130,7 +130,7 @@ export async function GET() {
       <description><![CDATA[${[
         coverUrl ? `<p><img src="${coverUrl}" alt="${escapeHtml(article.title)}"></p>` : "",
         `<p>${escapeHtml(article.excerpt || article.title)}</p>`,
-      ].filter(Boolean).join("\\n").replace(/]]>/g, "]]]]><![CDATA[>")}]]></description>
+      ].filter(Boolean).join("\n").replace(/]]>/g, "]]]]><![CDATA[>")}]]></description>
       <content:encoded><![CDATA[${body.replace(/]]>/g, "]]]]><![CDATA[>")}]]></content:encoded>
     </item>`;
       })
