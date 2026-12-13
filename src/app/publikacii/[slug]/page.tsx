@@ -65,11 +65,11 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
     {article.source&&<p className="mt-5 text-sm text-ink-2">Источник: {article.source}{article.source_url&&<> · <a href={article.source_url} target="_blank" rel="nofollow noopener noreferrer" className="font-bold text-aqua-700">Перейти к источнику</a></>}</p>}
     <Link href="/" className="mt-8 inline-flex rounded-full border border-line bg-white px-5 py-3 text-sm font-bold text-ink-2">На главную</Link>
    </article>
-   <aside aria-label="Рекламные места слева" className="fixed left-[calc(50%-680px)] top-4 bottom-4 z-40 hidden w-[200px] grid-rows-2 gap-3 min-[1400px]:grid">
+   <aside aria-label="Рекламные места слева" className="fixed left-[calc(50%-680px)] top-20 bottom-4 z-40 hidden w-[200px] grid-rows-2 gap-3 min-[1400px]:grid">
     <UzonImageBanner image="https://i.ibb.co/kVr0LcHY/b.webp" href="https://uzon-app.vercel.app/home" label="UZON — главная"/>
     <UzonBanner/>
    </aside>
-   <aside aria-label="Рекламные места справа" className="fixed right-[calc(50%-680px)] top-4 bottom-4 z-40 hidden w-[200px] grid-rows-2 gap-3 min-[1400px]:grid">
+   <aside aria-label="Рекламные места справа" className="fixed right-[calc(50%-680px)] top-20 bottom-4 z-40 hidden w-[200px] grid-rows-2 gap-3 min-[1400px]:grid">
     <UzonImageBanner image="https://i.ibb.co/5x49cX9q/Max-a-600-1170-px.png" href="https://uzon-app.vercel.app/clips" label="UZON — клипы"/>
     <UzonImageBanner image="https://i.ibb.co/5XZMzyWD/Max-a-600-1170-px.png" href="https://uzon-app.vercel.app/videos" label="UZON — видео"/>
    </aside>
