@@ -30,10 +30,6 @@ function inlineMarkdown(value: string) {
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a href="$2">$1</a>'
-    )
-    .replace(
-      /(https?:\/\/[^\s<]+)/g,
-      '<a href="$1">$1</a>'
     );
 }
 
@@ -133,13 +129,12 @@ export async function GET() {
       <pubDate>${pubDate}</pubDate>
       <description>${escapeXml(article.excerpt || article.title)}</description>
       <content:encoded><![CDATA[${body.replace(/]]>/g, "]]]]><![CDATA[>")}]]></content:encoded>
-      ${coverUrl ? `<enclosure url="${escapeXml(coverUrl)}" type="image/jpeg" />` : ""}
     </item>`;
       })
       .join("\n");
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>DentPoisk — стоматологии России</title>
     <link>${escapeXml(siteUrl)}</link>
@@ -147,6 +142,7 @@ export async function GET() {
     <language>ru</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <generator>DentPoisk</generator>
+    <atom:link href="${escapeXml(siteUrl + "/rss.xml")}" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
 </rss>`;
