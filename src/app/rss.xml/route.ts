@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://dentpoisk.ru").replace(/\/$/, "");
+const siteUrl = "https://dentpoisk.ru";
 
 function escapeXml(value: string) {
   return value
