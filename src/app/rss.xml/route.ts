@@ -127,7 +127,10 @@ export async function GET() {
       <link>${escapeXml(articleUrl)}</link>
       <guid isPermaLink="true">${escapeXml(articleUrl)}</guid>
       <pubDate>${pubDate}</pubDate>
-      <description>${escapeXml(article.excerpt || article.title)}</description>
+      <description><![CDATA[${[
+        coverUrl ? `<p><img src="${coverUrl}" alt="${escapeHtml(article.title)}"></p>` : "",
+        `<p>${escapeHtml(article.excerpt || article.title)}</p>`,
+      ].filter(Boolean).join("\\n").replace(/]]>/g, "]]]]><![CDATA[>")}]]></description>
       <content:encoded><![CDATA[${body.replace(/]]>/g, "]]]]><![CDATA[>")}]]></content:encoded>
     </item>`;
       })
